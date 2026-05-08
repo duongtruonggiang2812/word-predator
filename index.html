@@ -705,6 +705,17 @@
       }
     }
 
+    /* ── LOADING SCREEN ── */
+    #loading-screen { background: var(--bg); }
+    .loading-spinner {
+      width: 52px; height: 52px;
+      border: 5px solid #e0e7ff;
+      border-top-color: var(--blue-mid);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     /* ── LIBRARY SCREEN ── */
     #library-screen {
       overflow-y: auto;
@@ -866,8 +877,15 @@
 <!-- Level up toast -->
 <div id="level-toast">🎉 Topic mới rồi!</div>
 
+<!-- LOADING SCREEN -->
+<div class="screen" id="loading-screen" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;">
+  <div class="loading-spinner"></div>
+  <div style="font-size:1rem; color:var(--blue-dark); font-weight:600;">Đang tải từ vựng…</div>
+  <div id="loading-error" style="display:none; color:#ef4444; font-size:0.85rem; text-align:center; padding:0 24px;"></div>
+</div>
+
 <!-- LIBRARY SCREEN -->
-<div class="screen" id="library-screen">
+<div class="screen" id="library-screen" style="display:none;">
   <div class="screen-logo">
     <svg viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="2" y="2" width="54" height="48" rx="16" fill="#0057FF"/>
@@ -1155,9 +1173,9 @@ function sfxGameOver() {
 // ─────────────────────────────────────────────
 //  WORD DATA
 // ─────────────────────────────────────────────
-//  LIBRARY — 10 lĩnh vực IELTS, 40 chủ đề, 480 từ
+//  LIBRARY — 10 lĩnh vực IELTS, 40 chủ đề, 480 từ (built-in fallback)
 // ─────────────────────────────────────────────
-const LIBRARY = [
+let LIBRARY = [
   // ──────────────────────────────────────────
   //  1. PSYCHOLOGY
   // ──────────────────────────────────────────
@@ -1931,9 +1949,16 @@ const LIBRARY = [
 ];      // close LIBRARY
 
 // ─────────────────────────────────────────────
-//  BACKWARD COMPAT — flat topic list
+//  FLAT TOPIC LIST (rebuilt after each library load)
 // ─────────────────────────────────────────────
-const TOPICS = LIBRARY.flatMap(f => f.topics);
+let TOPICS = LIBRARY.flatMap(f => f.topics);
+
+// ─────────────────────────────────────────────
+//  GOOGLE SHEETS CONFIG
+//  Dán URL CSV của Google Sheet vào đây.
+//  Để trống ('') → dùng dữ liệu built-in.
+// ─────────────────────────────────────────────
+const SHEET_CSV_URL = '';
 
 // ─────────────────────────────────────────────
 //  GAME STATE
@@ -1978,14 +2003,16 @@ const startScreen    = document.getElementById('start-screen');
 const gameoverScreen = document.getElementById('gameover-screen');
 const libraryScreen  = document.getElementById('library-screen');
 const fieldScreen    = document.getElementById('field-screen');
+const loadingScreen  = document.getElementById('loading-screen');
 
 // ─────────────────────────────────────────────
 //  SCREEN NAVIGATION
 // ─────────────────────────────────────────────
-const ALL_SCREENS = [libraryScreen, fieldScreen, startScreen, gameoverScreen];
+const ALL_SCREENS = [loadingScreen, libraryScreen, fieldScreen, startScreen, gameoverScreen];
 
 function showScreen(name) {
   ALL_SCREENS.forEach(s => s.style.display = 'none');
+  if (name === 'loading') loadingScreen.style.display = 'flex';
   if (name === 'library') libraryScreen.style.display = 'flex';
   if (name === 'field')   fieldScreen.style.display   = 'flex';
   if (name === 'start')   startScreen.style.display   = 'flex';
@@ -2555,10 +2582,128 @@ document.addEventListener('keydown', e => {
 });
 
 // ─────────────────────────────────────────────
+//  CSV PARSER (handles quoted fields with commas)
+// ─────────────────────────────────────────────
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQ = false;
+  const push = () => { row.push(field); field = ''; };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i+1] === '"') { field += '"'; i++; }
+      else if (ch === '"') { inQ = false; }
+      else { field += ch; }
+    } else {
+      if (ch === '"') { inQ = true; }
+      else if (ch === ',') { push(); }
+      else if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && text[i+1] === '\n') i++;
+        push();
+        if (row.some(f => f.trim())) rows.push(row);
+        row = [];
+      } else { field += ch; }
+    }
+  }
+  push();
+  if (row.some(f => f.trim())) rows.push(row);
+  return rows;
+}
+
+// ─────────────────────────────────────────────
+//  LOAD LIBRARY FROM GOOGLE SHEETS CSV
+//  Columns: field_id | field_name | field_vi | field_icon | field_color |
+//           field_desc | topic_name | word | level | ipa | def | vi |
+//           example | synonyms | antonyms
+// ─────────────────────────────────────────────
+async function loadLibraryFromSheet(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text();
+  const rows = parseCSV(text);
+  if (rows.length < 2) throw new Error('Sheet trống hoặc sai định dạng');
+
+  const fieldMap = new Map();
+  const fieldOrder = [];
+
+  rows.slice(1).forEach(r => {
+    const [fid, fname, fvi, ficon, fcolor, fdesc, tname,
+           word, level, ipa, def, vi, example, syns, ants] = r.map(s => s.trim());
+    if (!fid || !word) return;
+
+    if (!fieldMap.has(fid)) {
+      fieldMap.set(fid, { id: fid, name: fname, vi: fvi, icon: ficon,
+                          color: fcolor, desc: fdesc, topics: [] });
+      fieldOrder.push(fid);
+    }
+    const field = fieldMap.get(fid);
+    let topic = field.topics.find(t => t.name === tname);
+    if (!topic) { topic = { name: tname, words: [] }; field.topics.push(topic); }
+
+    topic.words.push({
+      word, level, ipa, def, vi, example,
+      synonyms: syns ? syns.split('|').map(s => s.trim()).filter(Boolean) : [],
+      antonyms: ants ? ants.split('|').map(s => s.trim()).filter(Boolean) : [],
+    });
+  });
+
+  return fieldOrder.map(id => fieldMap.get(id));
+}
+
+// ─────────────────────────────────────────────
+//  EXPORT BUILT-IN LIBRARY → CSV  (chạy từ console)
+//  window.exportLibraryCSV() → tải file CSV
+// ─────────────────────────────────────────────
+window.exportLibraryCSV = function() {
+  const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+  const header = ['field_id','field_name','field_vi','field_icon','field_color',
+                  'field_desc','topic_name','word','level','ipa','def','vi',
+                  'example','synonyms','antonyms'];
+  const lines = [header.join(',')];
+  LIBRARY.forEach(f => {
+    f.topics.forEach(t => {
+      t.words.forEach(w => {
+        lines.push([
+          esc(f.id), esc(f.name), esc(f.vi), esc(f.icon), esc(f.color), esc(f.desc),
+          esc(t.name), esc(w.word), esc(w.level), esc(w.ipa), esc(w.def), esc(w.vi),
+          esc(w.example),
+          esc((w.synonyms||[]).join('|')),
+          esc((w.antonyms||[]).join('|')),
+        ].join(','));
+      });
+    });
+  });
+  const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'word-predator-library.csv';
+  a.click();
+  console.log(`Exported ${lines.length - 1} words.`);
+};
+
+// ─────────────────────────────────────────────
 //  INIT
 // ─────────────────────────────────────────────
-renderLibrary();
-showScreen('library');
+async function initGame() {
+  if (SHEET_CSV_URL) {
+    showScreen('loading');
+    try {
+      const sheetData = await loadLibraryFromSheet(SHEET_CSV_URL);
+      LIBRARY = sheetData;
+      TOPICS  = LIBRARY.flatMap(f => f.topics);
+    } catch (err) {
+      console.warn('⚠ Không thể tải Google Sheet, dùng dữ liệu built-in:', err);
+      const errEl = document.getElementById('loading-error');
+      errEl.textContent = `Không tải được Sheet (${err.message}). Đang dùng dữ liệu mặc định…`;
+      errEl.style.display = 'block';
+      await new Promise(r => setTimeout(r, 2000));
+    }
+  }
+  renderLibrary();
+  showScreen('library');
+}
+
+initGame();
 </script>
 </body>
 </html>
