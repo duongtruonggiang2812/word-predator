@@ -1155,7 +1155,7 @@ function sfxGameOver() {
 // ─────────────────────────────────────────────
 //  WORD DATA
 // ─────────────────────────────────────────────
-//  LIBRARY — 10 lĩnh vực IELTS, 20 chủ đề, 160 từ
+//  LIBRARY — 10 lĩnh vực IELTS, 40 chủ đề, 480 từ
 // ─────────────────────────────────────────────
 const LIBRARY = [
   // ──────────────────────────────────────────
@@ -1167,144 +1167,74 @@ const LIBRARY = [
     topics: [
       {
         name: "Emotions",
-    words: [
-      {
-        word: "joyful", level: "B1", ipa: "/ˈdʒɔɪfəl/",
-        def: "feeling great happiness",
-        vi: "vui mừng",
-        example: "She was joyful when she heard the good news.",
-        synonyms: ["happy", "elated", "cheerful"],
-        antonyms: ["sad", "miserable"],
+        words: [
+          { word:"joyful",        level:"B1", ipa:"/ˈdʒɔɪfəl/",     def:"feeling great happiness",                           vi:"vui mừng",             example:"She was joyful when she heard the good news.",            synonyms:["happy","elated","cheerful"],          antonyms:["sad","miserable"] },
+          { word:"anxious",       level:"B1", ipa:"/ˈæŋkʃəs/",      def:"worried and nervous about something",               vi:"lo lắng, hồi hộp",     example:"He felt anxious before the big exam.",                    synonyms:["worried","nervous","uneasy"],         antonyms:["calm","relaxed"] },
+          { word:"furious",       level:"B2", ipa:"/ˈfjʊəriəs/",     def:"extremely angry",                                   vi:"tức giận dữ dội",      example:"She was furious when she found out he had lied.",         synonyms:["enraged","livid","irate"],            antonyms:["calm","pleased"] },
+          { word:"melancholy",    level:"C1", ipa:"/ˈmelənkɒli/",    def:"a deep, long-lasting feeling of sadness",           vi:"buồn man mác, u sầu",  example:"Rainy afternoons always brought a sense of melancholy.",  synonyms:["sadness","gloom","sorrow"],           antonyms:["joy","cheerfulness"] },
+          { word:"content",       level:"B1", ipa:"/kənˈtent/",      def:"satisfied and happy with what you have",            vi:"hài lòng, mãn nguyện", example:"He was content with his simple life in the countryside.", synonyms:["satisfied","pleased","fulfilled"],    antonyms:["dissatisfied","restless"] },
+          { word:"envious",       level:"B2", ipa:"/ˈenviəs/",       def:"wanting something that someone else has",           vi:"ghen tị, đố kị",       example:"She was envious of her friend's new car.",                synonyms:["jealous","covetous","resentful"],     antonyms:["content","generous"] },
+          { word:"ecstatic",      level:"C1", ipa:"/ɪkˈstætɪk/",     def:"overwhelmingly happy and excited",                  vi:"vô cùng vui sướng",    example:"The fans were ecstatic when their team won.",             synonyms:["overjoyed","elated","thrilled"],      antonyms:["devastated","miserable"] },
+          { word:"gloomy",        level:"B2", ipa:"/ˈɡluːmi/",       def:"dark, sad, and without hope",                       vi:"ảm đạm, u sầu",        example:"He had a gloomy expression after the bad news.",          synonyms:["sad","dreary","depressed"],           antonyms:["cheerful","bright"] },
+          { word:"compassionate", level:"B2", ipa:"/kəmˈpæʃənət/",  def:"feeling or showing sympathy for others",            vi:"đồng cảm, trắc ẩn",   example:"A compassionate nurse always listens to her patients.",   synonyms:["caring","empathetic","kind"],         antonyms:["cold","indifferent"] },
+          { word:"resentful",     level:"C1", ipa:"/rɪˈzentfəl/",    def:"feeling bitterness about unfair treatment",         vi:"oán giận, bực bội",    example:"She felt resentful after being passed over for promotion.",synonyms:["bitter","aggrieved","indignant"],    antonyms:["forgiving","content"] },
+          { word:"nostalgic",     level:"B2", ipa:"/nɒˈstældʒɪk/",  def:"feeling a sentimental longing for the past",        vi:"hoài niệm",            example:"Old photos made him feel deeply nostalgic.",              synonyms:["sentimental","wistful","longing"],   antonyms:["forward-looking","indifferent"] },
+          { word:"serene",        level:"C1", ipa:"/səˈriːn/",        def:"calm, peaceful, and untroubled",                    vi:"thanh thản, bình yên", example:"Her face was serene even in the middle of chaos.",         synonyms:["peaceful","tranquil","calm"],         antonyms:["agitated","troubled"] },
+        ]
       },
       {
-        word: "anxious", level: "B1", ipa: "/ˈæŋkʃəs/",
-        def: "worried and nervous about something",
-        vi: "lo lắng, hồi hộp",
-        example: "He felt anxious before the big exam.",
-        synonyms: ["worried", "nervous", "uneasy"],
-        antonyms: ["calm", "relaxed"],
+        name: "Personality",
+        words: [
+          { word:"stubborn",      level:"B1", ipa:"/ˈstʌbən/",       def:"refusing to change your opinion or behaviour",      vi:"bướng bỉnh, cứng đầu", example:"He was too stubborn to admit he was wrong.",              synonyms:["obstinate","headstrong","persistent"],antonyms:["flexible","open-minded"] },
+          { word:"generous",      level:"B1", ipa:"/ˈdʒenərəs/",     def:"willing to give more than expected",                vi:"hào phóng, rộng lượng",example:"She was generous enough to donate half her salary.",      synonyms:["charitable","giving","kind"],         antonyms:["selfish","stingy"] },
+          { word:"timid",         level:"B2", ipa:"/ˈtɪmɪd/",        def:"shy and easily frightened",                         vi:"nhút nhát, rụt rè",    example:"The timid child hid behind his mother.",                  synonyms:["shy","fearful","meek"],               antonyms:["bold","confident"] },
+          { word:"arrogant",      level:"B2", ipa:"/ˈærəɡənt/",      def:"believing you are better or more important than others",vi:"kiêu ngạo, tự phụ",example:"His arrogant attitude made him unpopular at work.",       synonyms:["conceited","haughty","smug"],         antonyms:["humble","modest"] },
+          { word:"diligent",      level:"B2", ipa:"/ˈdɪlɪdʒənt/",   def:"hardworking and giving careful attention to tasks", vi:"chăm chỉ, cần cù",     example:"A diligent student always reviews notes after class.",    synonyms:["hardworking","industrious","dedicated"],antonyms:["lazy","careless"] },
+          { word:"witty",         level:"C1", ipa:"/ˈwɪti/",          def:"clever and funny in a quick, sharp way",            vi:"dí dỏm, hài hước",     example:"Her witty remarks kept everyone laughing all evening.",   synonyms:["clever","humorous","sharp"],          antonyms:["dull","boring"] },
+          { word:"modest",        level:"B2", ipa:"/ˈmɒdɪst/",       def:"not talking too proudly about your abilities",      vi:"khiêm tốn",            example:"Despite his success, he remained modest.",                synonyms:["humble","unassuming","reserved"],    antonyms:["arrogant","boastful"] },
+          { word:"cunning",       level:"C1", ipa:"/ˈkʌnɪŋ/",        def:"clever at getting what you want by deceiving people",vi:"xảo quyệt, ranh mãnh",example:"The cunning fox tricked the other animals.",               synonyms:["sly","crafty","devious"],             antonyms:["naive","honest"] },
+          { word:"ambitious",     level:"B2", ipa:"/æmˈbɪʃəs/",      def:"having a strong desire to succeed",                 vi:"tham vọng",            example:"She was ambitious and worked hard to reach the top.",     synonyms:["driven","determined","aspiring"],    antonyms:["unmotivated","complacent"] },
+          { word:"resilient",     level:"C1", ipa:"/rɪˈzɪliənt/",    def:"able to recover quickly from difficulties",         vi:"kiên cường",           example:"Resilient people adapt well to life's challenges.",       synonyms:["tough","adaptable","strong"],         antonyms:["fragile","vulnerable"] },
+          { word:"meticulous",    level:"C1", ipa:"/mɪˈtɪkjʊləs/",  def:"giving very careful attention to every detail",     vi:"tỉ mỉ, cẩn thận",     example:"The meticulous editor caught every spelling mistake.",    synonyms:["careful","thorough","precise"],       antonyms:["careless","sloppy"] },
+          { word:"assertive",     level:"C1", ipa:"/əˈsɜːtɪv/",      def:"confident and direct in expressing your opinions",  vi:"quyết đoán, tự tin",   example:"Being assertive helps you negotiate better outcomes.",     synonyms:["confident","direct","firm"],          antonyms:["passive","submissive"] },
+        ]
       },
       {
-        word: "furious", level: "B2", ipa: "/ˈfjʊəriəs/",
-        def: "extremely angry",
-        vi: "tức giận dữ dội",
-        example: "She was furious when she found out he had lied.",
-        synonyms: ["enraged", "livid", "irate"],
-        antonyms: ["calm", "pleased"],
+        name: "Cognitive Processes",
+        words: [
+          { word:"perceive",      level:"B2", ipa:"/pəˈsiːv/",        def:"to become aware of something through the senses",   vi:"cảm nhận, nhận thức",  example:"We perceive colour differently depending on the light.",  synonyms:["sense","detect","notice"],            antonyms:["ignore","miss"] },
+          { word:"rationalize",   level:"C1", ipa:"/ˈræʃənəlaɪz/",   def:"to explain or justify using reasons",               vi:"lý giải, biện hộ",     example:"He rationalized his decision by listing its benefits.",   synonyms:["justify","explain","reason"],         antonyms:["deny","ignore"] },
+          { word:"stereotype",    level:"B2", ipa:"/ˈsteriətaɪp/",   def:"a fixed, oversimplified image of a type of person", vi:"định kiến khuôn mẫu",  example:"Stereotypes prevent us seeing people as individuals.",    synonyms:["cliche","generalization","bias"],     antonyms:["individuality","nuance"] },
+          { word:"motivation",    level:"B1", ipa:"/ˌməʊtɪˈveɪʃən/",def:"the reason or desire that drives someone to act",   vi:"động lực",             example:"Intrinsic motivation leads to longer-lasting effort.",   synonyms:["drive","incentive","ambition"],       antonyms:["apathy","indifference"] },
+          { word:"subconscious",  level:"C1", ipa:"/ˌsʌbˈkɒnʃəs/",  def:"the part of the mind not fully in awareness",       vi:"tiềm thức",            example:"Our subconscious shapes many of our daily decisions.",   synonyms:["unconscious","innate","instinctive"], antonyms:["conscious","deliberate"] },
+          { word:"intuition",     level:"C1", ipa:"/ˌɪntjuˈɪʃən/",  def:"understanding something without conscious reasoning",vi:"trực giác",            example:"Her intuition told her something was wrong.",            synonyms:["instinct","gut feeling","hunch"],    antonyms:["logic","reasoning"] },
+          { word:"cognition",     level:"C1", ipa:"/kɒɡˈnɪʃən/",     def:"the mental process of gaining knowledge",           vi:"nhận thức",            example:"Language skills are linked to early cognition development.",synonyms:["thinking","reasoning","awareness"], antonyms:[] },
+          { word:"bias",          level:"B2", ipa:"/ˈbaɪəs/",         def:"an unfair tendency to favour one side",             vi:"thiên kiến",           example:"Confirmation bias makes us ignore contradicting facts.", synonyms:["prejudice","partiality","skew"],      antonyms:["objectivity","fairness"] },
+          { word:"perception",    level:"B2", ipa:"/pəˈsepʃən/",      def:"the way something is understood or interpreted",    vi:"nhận thức, cảm nhận",  example:"Public perception of the brand improved after the rebrand.",synonyms:["view","impression","understanding"],antonyms:[] },
+          { word:"compulsive",    level:"C1", ipa:"/kəmˈpʌlsɪv/",    def:"doing something repeatedly and hard to control",    vi:"bắt buộc, không kiểm soát",example:"He had a compulsive need to check his phone.",        synonyms:["obsessive","uncontrollable","habitual"],antonyms:["restrained","controlled"] },
+          { word:"empathy",       level:"B2", ipa:"/ˈempəθi/",        def:"the ability to understand and share others' feelings",vi:"sự đồng cảm",         example:"Empathy is the foundation of strong relationships.",     synonyms:["compassion","understanding","sensitivity"],antonyms:["indifference","coldness"] },
+          { word:"reflex",        level:"B1", ipa:"/ˈriːfleks/",       def:"an automatic, involuntary physical response",       vi:"phản xạ",              example:"Blinking is a natural reflex to protect the eye.",       synonyms:["instinct","reaction","response"],    antonyms:["deliberate action"] },
+        ]
       },
       {
-        word: "melancholy", level: "C1", ipa: "/ˈmelənkɒli/",
-        def: "a deep, long-lasting feeling of sadness",
-        vi: "buồn man mác, u sầu",
-        example: "Rainy afternoons always brought a sense of melancholy.",
-        synonyms: ["sadness", "gloom", "sorrow"],
-        antonyms: ["joy", "cheerfulness"],
+        name: "Social Behaviour",
+        words: [
+          { word:"conform",       level:"C1", ipa:"/kənˈfɔːm/",       def:"to behave according to social norms or rules",      vi:"tuân thủ, làm theo",   example:"Teenagers often feel pressure to conform to peer norms.",synonyms:["comply","obey","follow"],             antonyms:["rebel","deviate"] },
+          { word:"manipulate",    level:"C1", ipa:"/məˈnɪpjʊleɪt/",  def:"to control someone cleverly and unfairly",          vi:"thao túng",            example:"She manipulated her colleagues to take all the credit.",  synonyms:["control","exploit","scheme"],         antonyms:["respect","support"] },
+          { word:"altruistic",    level:"C1", ipa:"/ˌæltruˈɪstɪk/", def:"caring about others more than yourself",            vi:"vị tha",               example:"Her altruistic donation helped fund the hospital wing.", synonyms:["selfless","generous","philanthropic"],antonyms:["selfish","self-centred"] },
+          { word:"rapport",       level:"C1", ipa:"/ræˈpɔː/",          def:"a close, friendly relationship with good understanding",vi:"sự đồng điệu",      example:"She quickly built rapport with her new students.",        synonyms:["bond","connection","harmony"],        antonyms:["hostility","tension"] },
+          { word:"inhibit",       level:"C1", ipa:"/ɪnˈhɪbɪt/",       def:"to prevent or slow down a process or behaviour",    vi:"kiềm chế, ngăn cản",   example:"Fear of failure can inhibit creativity.",                 synonyms:["restrain","suppress","block"],        antonyms:["encourage","facilitate"] },
+          { word:"bystander",     level:"B2", ipa:"/ˈbaɪstændə/",     def:"a person present but not involved in an event",     vi:"người ngoài cuộc",     example:"The bystander effect means people hesitate to help.",    synonyms:["onlooker","witness","spectator"],    antonyms:["participant","actor"] },
+          { word:"reciprocal",    level:"C1", ipa:"/rɪˈsɪprəkəl/",   def:"given and received equally by both sides",          vi:"tương hỗ, có đi có lại",example:"A healthy relationship involves reciprocal respect.",   synonyms:["mutual","shared","equal"],            antonyms:["one-sided","unequal"] },
+          { word:"hierarchy",     level:"B2", ipa:"/ˈhaɪərɑːki/",     def:"a system with levels ranked above each other",      vi:"cấp bậc, thứ bậc",     example:"The corporate hierarchy had five management levels.",    synonyms:["ranking","order","chain of command"], antonyms:["equality","flat structure"] },
+          { word:"assertiveness", level:"C1", ipa:"/əˈsɜːtɪvnəs/",   def:"the quality of being confident and direct",         vi:"sự quyết đoán",        example:"Assertiveness training helps people voice their needs.", synonyms:["confidence","directness","firmness"], antonyms:["passivity","submissiveness"] },
+          { word:"ostracize",     level:"C1", ipa:"/ˈɒstrəsaɪz/",     def:"to exclude someone from a group",                   vi:"tẩy chay, cô lập",     example:"He was ostracized by classmates after speaking out.",    synonyms:["exclude","shun","isolate"],           antonyms:["include","welcome"] },
+          { word:"solidarity",    level:"C1", ipa:"/ˌsɒlɪˈdærɪti/",  def:"unity and agreement among a group",                vi:"đoàn kết",             example:"Workers showed solidarity by going on strike together.", synonyms:["unity","cohesion","togetherness"],   antonyms:["division","conflict"] },
+          { word:"empowerment",   level:"C1", ipa:"/ɪmˈpaʊəmənt/",    def:"giving someone the power and confidence to act",    vi:"trao quyền",           example:"Education is the greatest tool for women's empowerment.",synonyms:["enablement","freedom","authority"],  antonyms:["oppression","disempowerment"] },
+        ]
       },
-      {
-        word: "content", level: "B1", ipa: "/kənˈtent/",
-        def: "satisfied and happy with what you have",
-        vi: "hài lòng, mãn nguyện",
-        example: "He was content with his simple life in the countryside.",
-        synonyms: ["satisfied", "pleased", "fulfilled"],
-        antonyms: ["dissatisfied", "restless"],
-      },
-      {
-        word: "envious", level: "B2", ipa: "/ˈenviəs/",
-        def: "wanting something that someone else has",
-        vi: "ghen tị, đố kị",
-        example: "She was envious of her friend's new car.",
-        synonyms: ["jealous", "covetous", "resentful"],
-        antonyms: ["content", "generous"],
-      },
-      {
-        word: "ecstatic", level: "C1", ipa: "/ɪkˈstætɪk/",
-        def: "overwhelmingly happy and excited",
-        vi: "vô cùng vui sướng, phấn khích tột độ",
-        example: "The fans were ecstatic when their team won the championship.",
-        synonyms: ["overjoyed", "elated", "thrilled"],
-        antonyms: ["devastated", "miserable"],
-      },
-      {
-        word: "gloomy", level: "B2", ipa: "/ˈɡluːmi/",
-        def: "dark, sad, and without hope",
-        vi: "ảm đạm, u sầu",
-        example: "He had a gloomy expression after hearing the bad news.",
-        synonyms: ["sad", "dreary", "depressed"],
-        antonyms: ["cheerful", "bright"],
-      },
-    ]
+    ],
   },
-  {
-    name: "Personality",
-    words: [
-      {
-        word: "stubborn", level: "B1", ipa: "/ˈstʌbən/",
-        def: "refusing to change your opinion or behaviour",
-        vi: "bướng bỉnh, cứng đầu",
-        example: "He was too stubborn to admit he was wrong.",
-        synonyms: ["obstinate", "headstrong", "persistent"],
-        antonyms: ["flexible", "open-minded"],
-      },
-      {
-        word: "generous", level: "B1", ipa: "/ˈdʒenərəs/",
-        def: "willing to give more than expected",
-        vi: "hào phóng, rộng lượng",
-        example: "She was generous enough to donate half her salary.",
-        synonyms: ["charitable", "giving", "kind"],
-        antonyms: ["selfish", "stingy"],
-      },
-      {
-        word: "timid", level: "B2", ipa: "/ˈtɪmɪd/",
-        def: "shy and easily frightened",
-        vi: "nhút nhát, rụt rè",
-        example: "The timid child hid behind his mother.",
-        synonyms: ["shy", "fearful", "meek"],
-        antonyms: ["bold", "confident"],
-      },
-      {
-        word: "arrogant", level: "B2", ipa: "/ˈærəɡənt/",
-        def: "believing you are better or more important than others",
-        vi: "kiêu ngạo, tự phụ",
-        example: "His arrogant attitude made him unpopular at work.",
-        synonyms: ["conceited", "haughty", "smug"],
-        antonyms: ["humble", "modest"],
-      },
-      {
-        word: "diligent", level: "B2", ipa: "/ˈdɪlɪdʒənt/",
-        def: "hardworking and giving careful attention to tasks",
-        vi: "chăm chỉ, cần cù",
-        example: "A diligent student always reviews notes after class.",
-        synonyms: ["hardworking", "industrious", "dedicated"],
-        antonyms: ["lazy", "careless"],
-      },
-      {
-        word: "witty", level: "C1", ipa: "/ˈwɪti/",
-        def: "clever and funny in a quick, sharp way",
-        vi: "dí dỏm, hài hước thông minh",
-        example: "Her witty remarks kept everyone laughing all evening.",
-        synonyms: ["clever", "humorous", "sharp"],
-        antonyms: ["dull", "boring"],
-      },
-      {
-        word: "modest", level: "B2", ipa: "/ˈmɒdɪst/",
-        def: "not talking too proudly about your abilities",
-        vi: "khiêm tốn",
-        example: "Despite his success, he remained modest and down-to-earth.",
-        synonyms: ["humble", "unassuming", "reserved"],
-        antonyms: ["arrogant", "boastful"],
-      },
-      {
-        word: "cunning", level: "C1", ipa: "/ˈkʌnɪŋ/",
-        def: "clever at getting what you want, often by deceiving people",
-        vi: "xảo quyệt, ranh mãnh",
-        example: "The cunning fox tricked the other animals.",
-        synonyms: ["sly", "crafty", "devious"],
-        antonyms: ["naive", "honest"],
-      },
-    ] // end Personality words
-  },  // end Personality topic
-    ],  // close psychology topics[]
-  },    // close psychology field
   // ──────────────────────────────────────────
   //  2. ENVIRONMENT
   // ──────────────────────────────────────────
@@ -1314,87 +1244,73 @@ const LIBRARY = [
     topics: [
       {
         name: "Nature",
-    words: [
-      {
-        word: "humid", level: "B1", ipa: "/ˈhjuːmɪd/",
-        def: "warm and containing a lot of water in the air",
-        vi: "ẩm ướt, nóng ẩm",
-        example: "The jungle is extremely humid during the rainy season.",
-        synonyms: ["damp", "muggy", "moist"],
-        antonyms: ["dry", "arid"],
+        words: [
+          { word:"humid",       level:"B1", ipa:"/ˈhjuːmɪd/",      def:"warm and containing a lot of water in the air",     vi:"ẩm ướt, nóng ẩm",    example:"The jungle is extremely humid during the rainy season.",  synonyms:["damp","muggy","moist"],              antonyms:["dry","arid"] },
+          { word:"breezy",      level:"B2", ipa:"/ˈbriːzi/",        def:"pleasantly windy and fresh",                        vi:"có gió mát, thoáng",  example:"It was a breezy spring afternoon perfect for a picnic.", synonyms:["windy","airy","fresh"],              antonyms:["still","stuffy"] },
+          { word:"scorching",   level:"C1", ipa:"/ˈskɔːtʃɪŋ/",     def:"extremely and uncomfortably hot",                   vi:"nóng bỏng rát",       example:"The scorching sun made it impossible to stay outside.",  synonyms:["blazing","sweltering","burning"],    antonyms:["freezing","chilly"] },
+          { word:"frigid",      level:"C1", ipa:"/ˈfrɪdʒɪd/",      def:"very cold, almost at freezing point",               vi:"giá lạnh, băng giá",  example:"Explorers must endure frigid temperatures in Antarctica.",synonyms:["freezing","icy","bitter"],           antonyms:["warm","scorching"] },
+          { word:"lush",        level:"B2", ipa:"/lʌʃ/",            def:"growing thickly and strongly, very green and healthy",vi:"xanh tốt, um tùm",  example:"The lush rainforest was full of exotic wildlife.",        synonyms:["verdant","rich","thriving"],         antonyms:["barren","dry"] },
+          { word:"murky",       level:"C1", ipa:"/ˈmɜːki/",         def:"dark, dirty, and hard to see through",              vi:"tối tăm, đục ngầu",   example:"The murky water of the river made swimming dangerous.",   synonyms:["cloudy","dark","foggy"],             antonyms:["clear","transparent"] },
+          { word:"rugged",      level:"B2", ipa:"/ˈrʌɡɪd/",         def:"having a rough, uneven, and wild surface",          vi:"gồ ghề, hiểm trở",    example:"The hikers navigated the rugged mountain terrain.",       synonyms:["rough","rocky","uneven"],            antonyms:["smooth","flat"] },
+          { word:"fertile",     level:"B2", ipa:"/ˈfɜːtaɪl/",       def:"able to produce abundant vegetation or crops",      vi:"màu mỡ, phì nhiêu",   example:"The Mekong Delta has some of the world's most fertile soil.",synonyms:["productive","rich","fruitful"],   antonyms:["barren","infertile"] },
+          { word:"arid",        level:"B2", ipa:"/ˈærɪd/",           def:"having little or no rainfall; very dry",            vi:"khô cằn, khô hạn",    example:"Few plants can survive in the arid desert environment.",  synonyms:["dry","parched","barren"],            antonyms:["fertile","humid"] },
+          { word:"pristine",    level:"C1", ipa:"/ˈprɪstiːn/",      def:"clean and unspoilt; in original condition",         vi:"nguyên sơ, trong lành",example:"The national park preserved a pristine wilderness.",      synonyms:["pure","unspoilt","immaculate"],      antonyms:["polluted","contaminated"] },
+          { word:"temperate",   level:"B2", ipa:"/ˈtempərət/",      def:"having mild temperatures without extremes",         vi:"ôn đới, ôn hòa",      example:"Britain has a temperate climate with mild winters.",       synonyms:["mild","moderate","balanced"],        antonyms:["extreme","tropical"] },
+          { word:"habitat",     level:"B1", ipa:"/ˈhæbɪtæt/",       def:"the natural environment where an animal lives",     vi:"môi trường sống",     example:"Deforestation is destroying the natural habitat of orangutans.",synonyms:["environment","home","ecosystem"],antonyms:[] },
+        ]
       },
       {
-        word: "breezy", level: "B2", ipa: "/ˈbriːzi/",
-        def: "pleasantly windy and fresh",
-        vi: "có gió mát, thoáng đãng",
-        example: "It was a breezy spring afternoon perfect for a picnic.",
-        synonyms: ["windy", "airy", "fresh"],
-        antonyms: ["still", "stuffy"],
+        name: "Climate Change",
+        words: [
+          { word:"emit",           level:"B2", ipa:"/ɪˈmɪt/",              def:"to send out gas, heat or light into the air",       vi:"phát thải",           example:"Factories emit large amounts of CO2 every day.",          synonyms:["release","discharge","give off"],    antonyms:["absorb","capture"] },
+          { word:"renewable",      level:"B2", ipa:"/rɪˈnjuːəbl/",         def:"able to be replaced naturally and not run out",      vi:"tái tạo được",        example:"Solar power is a clean, renewable energy source.",        synonyms:["sustainable","green","inexhaustible"],antonyms:["finite","fossil"] },
+          { word:"sustainable",    level:"B2", ipa:"/səˈsteɪnəbl/",        def:"able to continue without damaging the environment",  vi:"bền vững",            example:"We need sustainable farming to feed future generations.", synonyms:["eco-friendly","viable","lasting"],   antonyms:["wasteful","destructive"] },
+          { word:"drought",        level:"B2", ipa:"/draʊt/",              def:"a long period with little or no rainfall",           vi:"hạn hán",             example:"The prolonged drought destroyed crops across the region.", synonyms:["dry spell","water shortage","aridness"],antonyms:["flood","rainfall"] },
+          { word:"deforestation",  level:"B2", ipa:"/ˌdiːˌfɒrɪˈsteɪʃən/", def:"the clearing of forests on a large scale",           vi:"nạn phá rừng",        example:"Deforestation is a leading cause of species extinction.",  synonyms:["logging","clearance","tree felling"],antonyms:["reforestation","afforestation"] },
+          { word:"glacier",        level:"B2", ipa:"/ˈɡleɪsiə/",           def:"a large slow-moving mass of ice",                    vi:"sông băng",           example:"Rising temperatures are causing glaciers to melt rapidly.",synonyms:["ice sheet","ice field","snowpack"],  antonyms:[] },
+          { word:"carbon",         level:"B1", ipa:"/ˈkɑːbən/",            def:"the chemical element central to greenhouse gases",   vi:"carbon",              example:"Reducing carbon emissions is crucial to fighting climate change.",synonyms:["CO2","greenhouse gas","emission"],antonyms:[] },
+          { word:"extinct",        level:"B1", ipa:"/ɪkˈstɪŋkt/",          def:"no longer existing as a species",                    vi:"tuyệt chủng",         example:"The dodo became extinct due to human activity.",          synonyms:["vanished","died out","gone"],        antonyms:["thriving","surviving"] },
+          { word:"biodiversity",   level:"B2", ipa:"/ˌbaɪəʊdaɪˈvɜːsɪti/", def:"the variety of plant and animal life in an area",    vi:"đa dạng sinh học",    example:"Tropical rainforests contain the highest biodiversity.",   synonyms:["variety","richness","species diversity"],antonyms:["monoculture","uniformity"] },
+          { word:"erosion",        level:"B2", ipa:"/ɪˈrəʊʒən/",           def:"gradual wearing away of land by water or wind",      vi:"xói mòn",             example:"Coastal erosion threatens many seaside communities.",     synonyms:["wearing away","degradation","weathering"],antonyms:["deposition","buildup"] },
+          { word:"methane",        level:"C1", ipa:"/ˈmiːθeɪn/",           def:"a powerful greenhouse gas produced by livestock and landfills",vi:"khí metan",   example:"Methane is far more potent than CO2 as a greenhouse gas.",synonyms:["natural gas","greenhouse gas"],       antonyms:[] },
+          { word:"ecosystem",      level:"B2", ipa:"/ˈiːkəʊˌsɪstəm/",      def:"a system of living things and their environment",    vi:"hệ sinh thái",        example:"Coral reefs are one of the most diverse ecosystems.",     synonyms:["biome","environment","habitat"],     antonyms:[] },
+        ]
       },
       {
-        word: "scorching", level: "C1", ipa: "/ˈskɔːtʃɪŋ/",
-        def: "extremely and uncomfortably hot",
-        vi: "nóng bỏng rát",
-        example: "The scorching sun made it impossible to stay outside.",
-        synonyms: ["blazing", "sweltering", "burning"],
-        antonyms: ["freezing", "chilly"],
+        name: "Conservation",
+        words: [
+          { word:"preserve",     level:"B2", ipa:"/prɪˈzɜːv/",      def:"to protect something from damage or destruction",   vi:"bảo tồn, gìn giữ",    example:"It's vital to preserve rainforests for future generations.",synonyms:["protect","conserve","safeguard"],   antonyms:["destroy","neglect"] },
+          { word:"sanctuary",    level:"B2", ipa:"/ˈsæŋktʃuəri/",   def:"a protected area for wildlife",                     vi:"khu bảo tồn",         example:"The bird sanctuary attracts thousands of migratory species.",synonyms:["reserve","refuge","haven"],         antonyms:[] },
+          { word:"endangered",   level:"B2", ipa:"/ɪnˈdeɪndʒəd/",   def:"at risk of becoming extinct",                       vi:"có nguy cơ tuyệt chủng",example:"The giant panda is an endangered species.",              synonyms:["threatened","vulnerable","at risk"], antonyms:["thriving","abundant"] },
+          { word:"migrate",      level:"B2", ipa:"/maɪˈɡreɪt/",     def:"to move from one region to another seasonally",     vi:"di cư",               example:"Many birds migrate south for the winter months.",         synonyms:["move","travel","relocate"],          antonyms:["settle","remain"] },
+          { word:"contaminate",  level:"B2", ipa:"/kənˈtæmɪneɪt/",  def:"to make something impure or poisonous",             vi:"ô nhiễm, làm bẩn",    example:"Chemicals from the factory contaminated the river.",      synonyms:["pollute","taint","infect"],          antonyms:["purify","clean"] },
+          { word:"recycle",      level:"A2", ipa:"/ˌriːˈsaɪkəl/",   def:"to convert waste into reusable material",           vi:"tái chế",             example:"Recycling aluminium uses 95% less energy than producing new.",synonyms:["reuse","recover","repurpose"],      antonyms:["waste","discard"] },
+          { word:"compost",      level:"B2", ipa:"/ˈkɒmpɒst/",       def:"decayed organic matter used to fertilize soil",     vi:"phân hữu cơ, ủ phân", example:"Composting food scraps reduces landfill waste significantly.",synonyms:["fertilizer","organic matter","mulch"],antonyms:[] },
+          { word:"landfill",     level:"B2", ipa:"/ˈlændfɪl/",       def:"a site where waste material is buried underground", vi:"bãi chôn lấp rác",    example:"Reducing landfill use requires better recycling habits.",  synonyms:["dump","waste site","tip"],           antonyms:[] },
+          { word:"biodegradable",level:"B2", ipa:"/ˌbaɪəʊdɪˈɡreɪdəbl/",def:"able to be broken down naturally by bacteria", vi:"có thể phân hủy sinh học",example:"Biodegradable packaging reduces plastic pollution.",    synonyms:["decomposable","natural","organic"],  antonyms:["synthetic","non-degradable"] },
+          { word:"reforestation",level:"B2", ipa:"/ˌriːˌfɒrɪˈsteɪʃən/",def:"the process of replanting trees in cleared areas",vi:"tái trồng rừng",      example:"Reforestation helps restore lost ecosystems.",           synonyms:["replanting","afforestation","greening"],antonyms:["deforestation","logging"] },
+          { word:"ecotourism",   level:"B2", ipa:"/ˈiːkəʊˌtʊərɪzəm/",def:"responsible travel to natural areas that conserves the environment",vi:"du lịch sinh thái",example:"Ecotourism funds conservation in Costa Rica.",    synonyms:["green tourism","sustainable travel"], antonyms:["mass tourism"] },
+          { word:"poach",        level:"C1", ipa:"/pəʊtʃ/",          def:"to illegally hunt or fish protected animals",       vi:"săn trộm",            example:"Rangers arrested poachers trying to kill rhinos for horn.", synonyms:["hunt illegally","steal","trap"],     antonyms:["protect","conserve"] },
+        ]
       },
       {
-        word: "frigid", level: "C1", ipa: "/ˈfrɪdʒɪd/",
-        def: "very cold, almost at freezing point",
-        vi: "giá lạnh, băng giá",
-        example: "Explorers must endure frigid temperatures in Antarctica.",
-        synonyms: ["freezing", "icy", "bitter"],
-        antonyms: ["warm", "scorching"],
+        name: "Natural Phenomena",
+        words: [
+          { word:"avalanche",   level:"B2", ipa:"/ˈævəlɑːntʃ/",    def:"a large mass of snow and ice sliding down a mountain",vi:"tuyết lở",           example:"The avalanche buried the ski resort under metres of snow.", synonyms:["snowslide","landslide","cascade"],  antonyms:[] },
+          { word:"tsunami",     level:"B1", ipa:"/tsuːˈnɑːmi/",     def:"a huge ocean wave caused by an earthquake",         vi:"sóng thần",           example:"The 2004 tsunami devastated coastlines across Asia.",     synonyms:["tidal wave","surge","flood wave"],   antonyms:[] },
+          { word:"volcanic",    level:"B2", ipa:"/vɒlˈkænɪk/",      def:"relating to or produced by a volcano",              vi:"núi lửa, thuộc về núi lửa",example:"Volcanic ash can disrupt air travel for weeks.",      synonyms:["eruptive","igneous","molten"],       antonyms:[] },
+          { word:"hurricane",   level:"B1", ipa:"/ˈhʌrɪkən/",       def:"a tropical storm with extremely strong winds",      vi:"bão cuồng phong",     example:"The hurricane destroyed thousands of homes along the coast.",synonyms:["typhoon","cyclone","storm"],        antonyms:[] },
+          { word:"blizzard",    level:"B2", ipa:"/ˈblɪzəd/",         def:"a severe snowstorm with strong winds",              vi:"bão tuyết",           example:"The blizzard grounded all flights at the airport.",       synonyms:["snowstorm","whiteout","squall"],    antonyms:[] },
+          { word:"tornado",     level:"B1", ipa:"/tɔːˈneɪdəʊ/",     def:"a violent rotating column of air",                  vi:"lốc xoáy",            example:"The tornado levelled an entire neighbourhood in minutes.", synonyms:["twister","whirlwind","funnel cloud"],antonyms:[] },
+          { word:"tremor",      level:"B2", ipa:"/ˈtremə/",          def:"a small earthquake or shaking of the ground",       vi:"rung chấn nhẹ",       example:"Residents felt several tremors before the main earthquake.",synonyms:["quake","shake","vibration"],        antonyms:[] },
+          { word:"magnitude",   level:"B2", ipa:"/ˈmæɡnɪtjuːd/",   def:"the size or strength of an earthquake on a scale",  vi:"cường độ động đất",   example:"The earthquake had a magnitude of 7.2 on the Richter scale.",synonyms:["intensity","scale","strength"],     antonyms:[] },
+          { word:"subside",     level:"C1", ipa:"/səbˈsaɪd/",        def:"to sink or settle to a lower level; become less intense",vi:"lắng xuống, giảm bớt",example:"Floodwaters finally subsided after three days.",       synonyms:["settle","decrease","recede"],        antonyms:["rise","escalate"] },
+          { word:"torrent",     level:"C1", ipa:"/ˈtɒrənt/",         def:"a strong, fast-moving stream of water or rain",     vi:"dòng nước xiết",      example:"A torrent of rain flooded the city streets within hours.", synonyms:["flood","deluge","downpour"],         antonyms:["trickle","drizzle"] },
+          { word:"drought",     level:"B2", ipa:"/draʊt/",           def:"a prolonged period of abnormally low rainfall",     vi:"hạn hán kéo dài",     example:"Years of drought have turned the farmland to dust.",       synonyms:["dry spell","water shortage","aridness"],antonyms:["flood","downpour"] },
+          { word:"gust",        level:"B2", ipa:"/ɡʌst/",            def:"a sudden strong rush of wind",                      vi:"cơn gió giật",        example:"A gust of wind knocked over the market stalls.",          synonyms:["blast","squall","burst"],            antonyms:["calm","breeze"] },
+        ]
       },
-      {
-        word: "lush", level: "B2", ipa: "/lʌʃ/",
-        def: "growing thickly and strongly, very green and healthy",
-        vi: "xanh tốt, um tùm",
-        example: "The lush rainforest was full of exotic wildlife.",
-        synonyms: ["verdant", "rich", "thriving"],
-        antonyms: ["barren", "dry"],
-      },
-      {
-        word: "murky", level: "C1", ipa: "/ˈmɜːki/",
-        def: "dark, dirty, and hard to see through",
-        vi: "tối tăm, đục ngầu",
-        example: "The murky water of the river made swimming dangerous.",
-        synonyms: ["cloudy", "dark", "foggy"],
-        antonyms: ["clear", "transparent"],
-      },
-      {
-        word: "serene", level: "C1", ipa: "/səˈriːn/",
-        def: "calm, peaceful, and untroubled",
-        vi: "thanh bình, tĩnh lặng",
-        example: "The lake was serene in the early morning light.",
-        synonyms: ["peaceful", "tranquil", "calm"],
-        antonyms: ["agitated", "turbulent"],
-      },
-      {
-        word: "rugged", level: "B2", ipa: "/ˈrʌɡɪd/",
-        def: "having a rough, uneven, and wild surface",
-        vi: "gồ ghề, hiểm trở",
-        example: "The hikers navigated the rugged mountain terrain.",
-        synonyms: ["rough", "rocky", "uneven"],
-        antonyms: ["smooth", "flat"],
-      },
-    ]
-  },
-  {
-    name: "Climate Change",
-    words: [
-      { word: "emit",          level:"B2", ipa:"/ɪˈmɪt/",           def:"to send out gas, heat or light into the air",    vi:"phát thải",           example:"Factories emit large amounts of CO2 every day.",            synonyms:["release","discharge","give off"],   antonyms:["absorb","capture"] },
-      { word: "renewable",     level:"B2", ipa:"/rɪˈnjuːəbl/",      def:"able to be replaced naturally and not run out",   vi:"tái tạo được",        example:"Solar power is a clean, renewable energy source.",          synonyms:["sustainable","green","inexhaustible"], antonyms:["finite","fossil"] },
-      { word: "sustainable",   level:"B2", ipa:"/səˈsteɪnəbl/",     def:"able to continue without damaging the environment",vi:"bền vững",           example:"We need sustainable farming to feed future generations.",   synonyms:["eco-friendly","viable","lasting"],  antonyms:["wasteful","destructive"] },
-      { word: "drought",       level:"B2", ipa:"/draʊt/",           def:"a long period with little or no rainfall",        vi:"hạn hán",             example:"The prolonged drought destroyed crops across the region.",  synonyms:["dry spell","water shortage","aridness"], antonyms:["flood","rainfall"] },
-      { word: "deforestation", level:"B2", ipa:"/ˌdiːˌfɒrɪˈsteɪʃən/",def:"the clearing of forests on a large scale",    vi:"nạn phá rừng",        example:"Deforestation is a leading cause of species extinction.",   synonyms:["logging","clearance","tree felling"], antonyms:["reforestation","afforestation"] },
-      { word: "glacier",       level:"B2", ipa:"/ˈɡleɪsiə/",        def:"a large slow-moving mass of ice",                vi:"sông băng",           example:"Rising temperatures are causing glaciers to melt rapidly.", synonyms:["ice sheet","ice field","snowpack"],  antonyms:[] },
-      { word: "carbon",        level:"B1", ipa:"/ˈkɑːbən/",         def:"the chemical element that forms CO2 and fossil fuels",vi:"carbon",           example:"Reducing carbon emissions is crucial to fighting climate change.", synonyms:["carbon dioxide","CO2","greenhouse gas"], antonyms:[] },
-      { word: "extinct",       level:"B1", ipa:"/ɪkˈstɪŋkt/",       def:"no longer existing as a species",                vi:"tuyệt chủng",         example:"The dodo became extinct due to human activity.",            synonyms:["vanished","died out","gone"],       antonyms:["thriving","surviving"] },
-    ]
-  },
-  ] // end Environment topics
+    ],
   },
   // ──────────────────────────────────────────
   //  3. HEALTH
@@ -1406,30 +1322,72 @@ const LIBRARY = [
       {
         name:"Disease & Treatment",
         words: [
-          { word:"diagnose",   level:"B2", ipa:"/ˈdaɪəɡnəʊz/",   def:"to identify a disease by examining symptoms",      vi:"chẩn đoán",           example:"The doctor diagnosed her with pneumonia.",               synonyms:["identify","detect","determine"],  antonyms:[] },
-          { word:"symptom",    level:"B1", ipa:"/ˈsɪmptəm/",      def:"a sign of illness experienced by a patient",       vi:"triệu chứng",         example:"Fever is a common symptom of infection.",                synonyms:["sign","indication","manifestation"], antonyms:[] },
-          { word:"chronic",    level:"B2", ipa:"/ˈkrɒnɪk/",       def:"lasting for a long time or constantly recurring",  vi:"mãn tính",            example:"He has lived with chronic back pain for years.",          synonyms:["persistent","long-term","recurring"], antonyms:["acute","temporary"] },
-          { word:"vaccine",    level:"B1", ipa:"/ˈvæksiːn/",       def:"a substance that protects against a disease",      vi:"vaccine",             example:"The flu vaccine is recommended every year.",             synonyms:["immunization","jab","shot"],      antonyms:[] },
-          { word:"contagious", level:"B2", ipa:"/kənˈteɪdʒəs/",   def:"spreading easily from one person to another",      vi:"lây truyền",          example:"The virus was highly contagious in crowded spaces.",      synonyms:["infectious","spreading","transmissible"], antonyms:["non-infectious","contained"] },
-          { word:"immune",     level:"B2", ipa:"/ɪˈmjuːn/",        def:"protected against a disease or harmful substance", vi:"miễn dịch",           example:"People who recover often become immune to the virus.",    synonyms:["resistant","protected","invulnerable"], antonyms:["susceptible","vulnerable"] },
-          { word:"remedy",     level:"B2", ipa:"/ˈremədi/",        def:"a treatment or cure for a disease or problem",     vi:"phương thuốc",        example:"Honey and lemon is a popular home remedy for colds.",     synonyms:["cure","treatment","antidote"],    antonyms:["ailment","disease"] },
-          { word:"surgery",    level:"B1", ipa:"/ˈsɜːdʒəri/",      def:"medical treatment involving cutting into the body", vi:"phẫu thuật",          example:"She underwent surgery to remove the tumour.",            synonyms:["operation","procedure","intervention"], antonyms:[] },
+          { word:"diagnose",    level:"B2", ipa:"/ˈdaɪəɡnəʊz/",   def:"to identify a disease by examining symptoms",       vi:"chẩn đoán",            example:"The doctor diagnosed her with pneumonia.",               synonyms:["identify","detect","determine"],     antonyms:[] },
+          { word:"symptom",     level:"B1", ipa:"/ˈsɪmptəm/",      def:"a sign of illness experienced by a patient",        vi:"triệu chứng",          example:"Fever is a common symptom of infection.",                synonyms:["sign","indication","manifestation"], antonyms:[] },
+          { word:"chronic",     level:"B2", ipa:"/ˈkrɒnɪk/",       def:"lasting for a long time or constantly recurring",   vi:"mãn tính",             example:"He has lived with chronic back pain for years.",          synonyms:["persistent","long-term","recurring"],antonyms:["acute","temporary"] },
+          { word:"vaccine",     level:"B1", ipa:"/ˈvæksiːn/",       def:"a substance that protects against a disease",       vi:"vaccine",              example:"The flu vaccine is recommended every year.",             synonyms:["immunization","jab","shot"],         antonyms:[] },
+          { word:"contagious",  level:"B2", ipa:"/kənˈteɪdʒəs/",   def:"spreading easily from one person to another",       vi:"lây truyền",           example:"The virus was highly contagious in crowded spaces.",      synonyms:["infectious","spreading","transmissible"],antonyms:["non-infectious","contained"] },
+          { word:"immune",      level:"B2", ipa:"/ɪˈmjuːn/",        def:"protected against a disease or harmful substance",  vi:"miễn dịch",            example:"People who recover often become immune to the virus.",    synonyms:["resistant","protected","invulnerable"],antonyms:["susceptible","vulnerable"] },
+          { word:"remedy",      level:"B2", ipa:"/ˈremədi/",        def:"a treatment or cure for a disease or problem",      vi:"phương thuốc",         example:"Honey and lemon is a popular home remedy for colds.",     synonyms:["cure","treatment","antidote"],       antonyms:["ailment","disease"] },
+          { word:"surgery",     level:"B1", ipa:"/ˈsɜːdʒəri/",      def:"medical treatment involving cutting into the body", vi:"phẫu thuật",           example:"She underwent surgery to remove the tumour.",            synonyms:["operation","procedure","intervention"],antonyms:[] },
+          { word:"prescribe",   level:"B2", ipa:"/prɪˈskraɪb/",    def:"to advise a patient to take a specific medicine",   vi:"kê đơn thuốc",         example:"The doctor prescribed antibiotics for the infection.",   synonyms:["recommend","order","advise"],        antonyms:[] },
+          { word:"prognosis",   level:"C1", ipa:"/prɒɡˈnəʊsɪs/",  def:"the likely course of a disease or recovery",        vi:"tiên lượng bệnh",      example:"The prognosis for early-stage cancer is generally good.", synonyms:["forecast","outlook","prediction"],   antonyms:[] },
+          { word:"infectious",  level:"B2", ipa:"/ɪnˈfekʃəs/",     def:"caused by or capable of spreading microorganisms",  vi:"truyền nhiễm",         example:"Measles is one of the most infectious diseases known.",  synonyms:["contagious","transmissible","spreading"],antonyms:["non-infectious"] },
+          { word:"dosage",      level:"B2", ipa:"/ˈdəʊsɪdʒ/",      def:"the amount of medicine taken at one time",          vi:"liều lượng",           example:"Take the medication at the prescribed dosage twice daily.",synonyms:["dose","amount","measure"],           antonyms:[] },
         ]
       },
       {
         name:"Mental Health",
         words: [
-          { word:"resilient",  level:"C1", ipa:"/rɪˈzɪliənt/",    def:"able to recover quickly from difficulties",        vi:"có khả năng phục hồi", example:"Resilient people adapt well to adversity.",             synonyms:["tough","adaptable","strong"],     antonyms:["fragile","vulnerable"] },
-          { word:"trauma",     level:"B2", ipa:"/ˈtrɔːmə/",        def:"a deeply distressing or disturbing experience",    vi:"chấn thương tâm lý",  example:"She sought therapy to process her childhood trauma.",     synonyms:["shock","distress","wound"],       antonyms:["healing","recovery"] },
-          { word:"therapy",    level:"B1", ipa:"/ˈθerəpi/",         def:"treatment for physical or mental health problems", vi:"liệu pháp",           example:"Cognitive therapy helped him manage his anxiety.",        synonyms:["counseling","treatment","healing"], antonyms:[] },
-          { word:"burnout",    level:"B2", ipa:"/ˈbɜːnaʊt/",        def:"physical and mental exhaustion from overwork",     vi:"kiệt sức",            example:"Working 80-hour weeks led to complete burnout.",          synonyms:["exhaustion","fatigue","collapse"], antonyms:["energy","vitality"] },
-          { word:"mindful",    level:"C1", ipa:"/ˈmaɪndfəl/",       def:"conscious and aware of the present moment",        vi:"tỉnh thức",           example:"Being mindful helps reduce stress and anxiety.",          synonyms:["aware","attentive","present"],    antonyms:["distracted","oblivious"] },
-          { word:"anxiety",    level:"B1", ipa:"/æŋˈzaɪɪti/",       def:"a feeling of worry, nervousness and unease",       vi:"lo âu",               example:"Test anxiety affects many students' performance.",        synonyms:["worry","stress","apprehension"], antonyms:["calm","serenity"] },
-          { word:"depression", level:"B1", ipa:"/dɪˈpreʃən/",       def:"a serious mental health condition of extreme sadness",vi:"trầm cảm",          example:"Depression is one of the most common mental disorders.",  synonyms:["despair","gloom","melancholy"],   antonyms:["happiness","elation"] },
-          { word:"cope",       level:"B1", ipa:"/kəʊp/",             def:"to deal with something difficult successfully",    vi:"đương đầu, vượt qua", example:"She learned to cope with stress through meditation.",     synonyms:["manage","handle","endure"],       antonyms:["crumble","collapse"] },
+          { word:"trauma",      level:"B2", ipa:"/ˈtrɔːmə/",        def:"a deeply distressing or disturbing experience",     vi:"chấn thương tâm lý",   example:"She sought therapy to process her childhood trauma.",     synonyms:["shock","distress","wound"],          antonyms:["healing","recovery"] },
+          { word:"therapy",     level:"B1", ipa:"/ˈθerəpi/",         def:"treatment for physical or mental health problems",  vi:"liệu pháp",            example:"Cognitive therapy helped him manage his anxiety.",        synonyms:["counseling","treatment","healing"],  antonyms:[] },
+          { word:"burnout",     level:"B2", ipa:"/ˈbɜːnaʊt/",        def:"physical and mental exhaustion from overwork",      vi:"kiệt sức",             example:"Working 80-hour weeks led to complete burnout.",          synonyms:["exhaustion","fatigue","collapse"],   antonyms:["energy","vitality"] },
+          { word:"mindful",     level:"C1", ipa:"/ˈmaɪndfəl/",       def:"conscious and aware of the present moment",         vi:"tỉnh thức",            example:"Being mindful helps reduce stress and anxiety.",          synonyms:["aware","attentive","present"],       antonyms:["distracted","oblivious"] },
+          { word:"anxiety",     level:"B1", ipa:"/æŋˈzaɪɪti/",       def:"a feeling of worry, nervousness and unease",        vi:"lo âu",                example:"Test anxiety affects many students' performance.",        synonyms:["worry","stress","apprehension"],     antonyms:["calm","serenity"] },
+          { word:"depression",  level:"B1", ipa:"/dɪˈpreʃən/",       def:"a serious mental health condition of extreme sadness",vi:"trầm cảm",           example:"Depression is one of the most common mental disorders.", synonyms:["despair","gloom","melancholy"],       antonyms:["happiness","elation"] },
+          { word:"cope",        level:"B1", ipa:"/kəʊp/",             def:"to deal with something difficult successfully",     vi:"đương đầu, vượt qua",  example:"She learned to cope with stress through meditation.",     synonyms:["manage","handle","endure"],          antonyms:["crumble","collapse"] },
+          { word:"resilient",   level:"C1", ipa:"/rɪˈzɪliənt/",     def:"able to recover quickly from difficulties",         vi:"kiên cường, bền bỉ",   example:"Resilient people adapt well to adversity.",               synonyms:["tough","adaptable","strong"],        antonyms:["fragile","vulnerable"] },
+          { word:"phobia",      level:"B2", ipa:"/ˈfəʊbiə/",         def:"an extreme, irrational fear of something",          vi:"nỗi ám ảnh sợ hãi",    example:"She has a severe phobia of enclosed spaces.",            synonyms:["fear","dread","aversion"],           antonyms:["attraction","courage"] },
+          { word:"disorder",    level:"B2", ipa:"/dɪsˈɔːdə/",        def:"a disruption of normal physical or mental function",vi:"rối loạn",             example:"ADHD is a neurodevelopmental disorder affecting attention.",synonyms:["condition","illness","dysfunction"],antonyms:["health","wellness"] },
+          { word:"stigma",      level:"C1", ipa:"/ˈstɪɡmə/",         def:"a mark of shame or social disapproval",             vi:"kỳ thị, định kiến xã hội",example:"Mental health stigma prevents many people from seeking help.",synonyms:["shame","disgrace","prejudice"],   antonyms:["acceptance","respect"] },
+          { word:"meditation",  level:"B1", ipa:"/ˌmedɪˈteɪʃən/",   def:"the practice of focused mindfulness for calm",      vi:"thiền định",           example:"Daily meditation improved her concentration significantly.",synonyms:["mindfulness","contemplation","yoga"],antonyms:[] },
         ]
       },
-    ]
+      {
+        name:"Fitness & Lifestyle",
+        words: [
+          { word:"sedentary",   level:"C1", ipa:"/ˈsedəntri/",      def:"doing little physical activity; mostly sitting",    vi:"ít vận động, thụ động",example:"A sedentary lifestyle increases the risk of heart disease.",synonyms:["inactive","stationary","idle"],     antonyms:["active","vigorous"] },
+          { word:"nutritious",  level:"B2", ipa:"/njuːˈtrɪʃəs/",    def:"containing vitamins and minerals needed for health",vi:"bổ dưỡng",             example:"A nutritious breakfast helps students concentrate better.",synonyms:["healthy","wholesome","nourishing"],  antonyms:["junk","unhealthy"] },
+          { word:"calorie",     level:"B1", ipa:"/ˈkæləri/",         def:"a unit measuring the energy value of food",         vi:"calo",                 example:"Exercise burns calories and helps maintain body weight.", synonyms:["energy unit","kilojoule"],           antonyms:[] },
+          { word:"endurance",   level:"B2", ipa:"/ɪnˈdjʊərəns/",    def:"the ability to do something difficult for a long time",vi:"sức bền",            example:"Marathon runners need exceptional physical endurance.",   synonyms:["stamina","fitness","perseverance"],  antonyms:["weakness","frailty"] },
+          { word:"hydration",   level:"B2", ipa:"/haɪˈdreɪʃən/",    def:"the process of providing adequate water to the body",vi:"bù nước, giữ nước",   example:"Proper hydration is essential during intense exercise.",  synonyms:["fluid intake","watering","moisture"],antonyms:["dehydration"] },
+          { word:"obesity",     level:"B2", ipa:"/əʊˈbiːsɪti/",     def:"the condition of being dangerously overweight",     vi:"béo phì",              example:"Obesity increases the risk of diabetes and heart disease.",synonyms:["overweight","excess weight","fatness"],antonyms:["fitness","leanness"] },
+          { word:"vigorous",    level:"B2", ipa:"/ˈvɪɡərəs/",        def:"strong, healthy, and full of energy",               vi:"mạnh mẽ, sôi nổi",    example:"Vigorous exercise for 30 minutes daily improves health.", synonyms:["energetic","intense","active"],       antonyms:["gentle","mild"] },
+          { word:"posture",     level:"B2", ipa:"/ˈpɒstʃə/",         def:"the position in which someone holds their body",    vi:"tư thế, dáng đứng",   example:"Poor posture from sitting at a desk causes back pain.",   synonyms:["stance","position","bearing"],       antonyms:[] },
+          { word:"supplement",  level:"B2", ipa:"/ˈsʌplɪmənt/",     def:"a product taken to add nutrients to the diet",      vi:"thực phẩm bổ sung",   example:"Many athletes take protein supplements after training.",  synonyms:["addition","vitamin","nutrient"],     antonyms:[] },
+          { word:"metabolism",  level:"C1", ipa:"/mɪˈtæbəlɪzəm/",  def:"the process by which the body converts food to energy",vi:"trao đổi chất",      example:"A fast metabolism means burning calories more quickly.",  synonyms:["metabolic rate","energy conversion"],antonyms:[] },
+          { word:"insomnia",    level:"B2", ipa:"/ɪnˈsɒmniə/",      def:"the chronic inability to fall or stay asleep",      vi:"chứng mất ngủ",        example:"Stress and screen time are common causes of insomnia.",  synonyms:["sleeplessness","wakefulness"],        antonyms:["sleep","rest"] },
+          { word:"flexibility", level:"B2", ipa:"/ˌfleksɪˈbɪlɪti/",def:"the ability to move joints and muscles easily",     vi:"tính linh hoạt, dẻo dai",example:"Yoga improves flexibility and reduces injury risk.",     synonyms:["suppleness","agility","stretch"],    antonyms:["stiffness","rigidity"] },
+        ]
+      },
+      {
+        name:"Medical System",
+        words: [
+          { word:"diagnosis",   level:"B2", ipa:"/ˌdaɪəɡˈnəʊsɪs/", def:"the identification of a disease or condition",      vi:"chẩn đoán",            example:"Early diagnosis greatly improves cancer survival rates.", synonyms:["identification","assessment","finding"],antonyms:[] },
+          { word:"epidemic",    level:"B2", ipa:"/ˌepɪˈdemɪk/",     def:"a rapid spread of disease in a community",          vi:"dịch bệnh",            example:"The flu epidemic affected thousands across the country.", synonyms:["outbreak","plague","spread"],         antonyms:[] },
+          { word:"pandemic",    level:"B2", ipa:"/pænˈdemɪk/",      def:"a disease epidemic that spreads globally",          vi:"đại dịch toàn cầu",    example:"COVID-19 was declared a global pandemic in March 2020.", synonyms:["global epidemic","worldwide outbreak"],antonyms:[] },
+          { word:"quarantine",  level:"B2", ipa:"/ˈkwɒrəntiːn/",    def:"isolation to prevent the spread of disease",        vi:"cách ly",              example:"All travellers were placed in quarantine for 14 days.",  synonyms:["isolation","containment","lockdown"],antonyms:[] },
+          { word:"sterilize",   level:"C1", ipa:"/ˈsterɪlaɪz/",     def:"to make something free of bacteria or viruses",     vi:"khử trùng, tiệt trùng",example:"Surgical instruments must be sterilized before use.",     synonyms:["disinfect","sanitize","decontaminate"],antonyms:["contaminate","infect"] },
+          { word:"triage",      level:"C1", ipa:"/ˈtriːɑːʒ/",       def:"sorting patients by urgency of their condition",    vi:"phân loại ưu tiên cấp cứu",example:"Triage nurses assess which patients need immediate care.",synonyms:["sorting","prioritizing","assessment"],antonyms:[] },
+          { word:"physician",   level:"B1", ipa:"/fɪˈzɪʃən/",       def:"a qualified doctor of medicine",                    vi:"bác sĩ",               example:"The physician recommended further tests for the patient.",synonyms:["doctor","clinician","medic"],         antonyms:[] },
+          { word:"pharmaceutical",level:"C1",ipa:"/ˌfɑːməˈsuːtɪkəl/",def:"relating to medicinal drugs",                   vi:"dược phẩm",            example:"The pharmaceutical industry spends billions on research.", synonyms:["medicinal","drug-related","clinical"],antonyms:[] },
+          { word:"rehabilitation",level:"B2",ipa:"/ˌriːəˌbɪlɪˈteɪʃən/",def:"recovery and restoration of health or ability",vi:"phục hồi chức năng",   example:"Physical rehabilitation helped him walk again after the accident.",synonyms:["recovery","therapy","restoration"],antonyms:[] },
+          { word:"antibiotics", level:"B1", ipa:"/ˌæntibaɪˈɒtɪks/", def:"medicines that kill or stop growth of bacteria",    vi:"kháng sinh",           example:"Overuse of antibiotics leads to drug-resistant bacteria.",synonyms:["medication","drugs","antimicrobials"],antonyms:[] },
+          { word:"malpractice", level:"C1", ipa:"/mælˈpræktɪs/",    def:"negligence or misconduct by a professional",        vi:"sai sót y tế",         example:"The surgeon was sued for malpractice after the error.",  synonyms:["negligence","misconduct","incompetence"],antonyms:["best practice","due care"] },
+          { word:"clinical",    level:"B2", ipa:"/ˈklɪnɪkəl/",      def:"relating to the examination and treatment of patients",vi:"lâm sàng",           example:"Clinical trials test new drugs before public approval.",  synonyms:["medical","therapeutic","diagnostic"], antonyms:[] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  4. EDUCATION
@@ -1441,30 +1399,72 @@ const LIBRARY = [
       {
         name:"Academic Life",
         words: [
-          { word:"curriculum",  level:"B2", ipa:"/kəˈrɪkjʊləm/",   def:"the subjects and courses taught at a school",     vi:"chương trình học",   example:"The new curriculum includes coding and critical thinking.", synonyms:["syllabus","programme","coursework"], antonyms:[] },
-          { word:"thesis",      level:"B2", ipa:"/ˈθiːsɪs/",        def:"a long essay written for a university degree",    vi:"luận văn",           example:"She spent two years writing her doctoral thesis.",         synonyms:["dissertation","paper","essay"],  antonyms:[] },
-          { word:"scholarship", level:"B1", ipa:"/ˈskɒləʃɪp/",      def:"money awarded to a student to fund their education",vi:"học bổng",          example:"He won a full scholarship to study abroad.",              synonyms:["grant","bursary","award"],       antonyms:[] },
-          { word:"plagiarism",  level:"C1", ipa:"/ˈpleɪdʒərɪzəm/",  def:"copying someone's work and passing it off as your own",vi:"đạo văn",        example:"Plagiarism can result in expulsion from university.",     synonyms:["copying","theft","fraud"],       antonyms:["originality","integrity"] },
-          { word:"assessment",  level:"B2", ipa:"/əˈsesmənt/",       def:"an evaluation of a student's performance",        vi:"đánh giá",           example:"Continuous assessment is fairer than one final exam.",    synonyms:["evaluation","appraisal","test"], antonyms:[] },
-          { word:"seminar",     level:"B1", ipa:"/ˈsemɪnɑː/",        def:"a small group class for discussion and learning",  vi:"hội thảo học thuật", example:"The professor held a seminar on climate policy.",         synonyms:["workshop","tutorial","class"],   antonyms:[] },
-          { word:"graduate",    level:"A2", ipa:"/ˈɡrædʒueɪt/",      def:"to successfully complete a university degree",    vi:"tốt nghiệp",         example:"She graduated with honours from Oxford.",                synonyms:["qualify","finish","complete"],   antonyms:["drop out","fail"] },
-          { word:"lecture",     level:"A2", ipa:"/ˈlektʃə/",          def:"a formal educational talk to a large group",      vi:"bài giảng",          example:"The lecture on quantum physics was fascinating.",         synonyms:["talk","address","presentation"], antonyms:[] },
+          { word:"curriculum",  level:"B2", ipa:"/kəˈrɪkjʊləm/",   def:"the subjects and courses taught at a school",         vi:"chương trình học",    example:"The new curriculum includes coding and critical thinking.", synonyms:["syllabus","programme","coursework"],  antonyms:[] },
+          { word:"thesis",      level:"B2", ipa:"/ˈθiːsɪs/",        def:"a long essay written for a university degree",        vi:"luận văn",            example:"She spent two years writing her doctoral thesis.",          synonyms:["dissertation","paper","essay"],      antonyms:[] },
+          { word:"scholarship", level:"B1", ipa:"/ˈskɒləʃɪp/",      def:"money awarded to a student to fund their education",  vi:"học bổng",            example:"He won a full scholarship to study abroad.",               synonyms:["grant","bursary","award"],           antonyms:[] },
+          { word:"plagiarism",  level:"C1", ipa:"/ˈpleɪdʒərɪzəm/",  def:"copying someone's work and passing it off as your own",vi:"đạo văn",            example:"Plagiarism can result in expulsion from university.",      synonyms:["copying","theft","fraud"],           antonyms:["originality","integrity"] },
+          { word:"assessment",  level:"B2", ipa:"/əˈsesmənt/",       def:"an evaluation of a student's performance",            vi:"đánh giá",            example:"Continuous assessment is fairer than one final exam.",     synonyms:["evaluation","appraisal","test"],     antonyms:[] },
+          { word:"seminar",     level:"B1", ipa:"/ˈsemɪnɑː/",        def:"a small group class for discussion and learning",     vi:"hội thảo học thuật",  example:"The professor held a seminar on climate policy.",          synonyms:["workshop","tutorial","class"],       antonyms:[] },
+          { word:"graduate",    level:"A2", ipa:"/ˈɡrædʒueɪt/",      def:"to successfully complete a university degree",        vi:"tốt nghiệp",          example:"She graduated with honours from Oxford.",                  synonyms:["qualify","finish","complete"],       antonyms:["drop out","fail"] },
+          { word:"lecture",     level:"A2", ipa:"/ˈlektʃə/",          def:"a formal educational talk to a large group",          vi:"bài giảng",           example:"The lecture on quantum physics was fascinating.",           synonyms:["talk","address","presentation"],     antonyms:[] },
+          { word:"tuition",     level:"B2", ipa:"/tjuˈɪʃən/",         def:"teaching given to individual or small group students",vi:"học phí; dạy kèm",    example:"Private tuition helped her pass the entrance exam.",       synonyms:["teaching","coaching","instruction"], antonyms:[] },
+          { word:"enrol",       level:"B1", ipa:"/ɪnˈrəʊl/",          def:"to register as a member of a course or school",       vi:"ghi danh, đăng ký",   example:"She enrolled in an online English course last month.",     synonyms:["register","sign up","join"],         antonyms:["withdraw","drop out"] },
+          { word:"compulsory",  level:"B2", ipa:"/kəmˈpʌlsəri/",     def:"required by law or rules; not optional",              vi:"bắt buộc",            example:"Physical education is compulsory in most secondary schools.",synonyms:["mandatory","required","obligatory"], antonyms:["optional","voluntary"] },
+          { word:"accreditation",level:"C1",ipa:"/əˌkredɪˈteɪʃən/", def:"official recognition that a school meets standards",   vi:"kiểm định chất lượng",example:"The university received international accreditation.",     synonyms:["certification","recognition","approval"],antonyms:[] },
         ]
       },
       {
         name:"Critical Thinking",
         words: [
-          { word:"analyze",    level:"B2", ipa:"/ˈænəlaɪz/",       def:"to examine something in detail to understand it",  vi:"phân tích",          example:"You must analyze both sides before drawing a conclusion.", synonyms:["examine","evaluate","study"],    antonyms:["ignore","overlook"] },
-          { word:"hypothesis", level:"C1", ipa:"/haɪˈpɒθɪsɪs/",   def:"a proposed explanation to be tested by research",  vi:"giả thuyết",         example:"The scientist formed a hypothesis about bacterial growth.", synonyms:["theory","assumption","premise"], antonyms:["fact","proof"] },
-          { word:"evidence",   level:"B1", ipa:"/ˈevɪdəns/",       def:"facts or signs that prove something is true",      vi:"bằng chứng",         example:"The jury needs strong evidence to reach a verdict.",      synonyms:["proof","data","support"],       antonyms:["speculation","assumption"] },
-          { word:"conclude",   level:"B1", ipa:"/kənˈkluːd/",      def:"to reach a decision after considering facts",      vi:"kết luận",           example:"We can conclude that diet affects mental health.",        synonyms:["infer","deduce","determine"],   antonyms:["begin","introduce"] },
-          { word:"perspective",level:"B2", ipa:"/pəˈspektɪv/",     def:"a particular way of thinking about something",    vi:"quan điểm",          example:"Reading widely gives you a broader perspective.",         synonyms:["viewpoint","standpoint","angle"],antonyms:[] },
-          { word:"argument",   level:"B1", ipa:"/ˈɑːɡjʊmənt/",    def:"a set of reasons given to support an idea",       vi:"lập luận",           example:"Her argument for free education was very convincing.",    synonyms:["reasoning","case","claim"],     antonyms:["agreement","acceptance"] },
-          { word:"critique",   level:"C1", ipa:"/krɪˈtiːk/",       def:"a detailed analysis and assessment of something",  vi:"phê bình, đánh giá", example:"The professor wrote a critique of the student's essay.",  synonyms:["review","appraisal","analysis"],antonyms:["praise","endorsement"] },
-          { word:"imply",      level:"B2", ipa:"/ɪmˈplaɪ/",         def:"to suggest something without saying it directly",  vi:"ngụ ý",              example:"Her silence seemed to imply agreement.",                  synonyms:["suggest","hint","indicate"],    antonyms:["state","declare"] },
+          { word:"analyze",     level:"B2", ipa:"/ˈænəlaɪz/",       def:"to examine something in detail to understand it",     vi:"phân tích",           example:"You must analyze both sides before drawing a conclusion.", synonyms:["examine","evaluate","study"],        antonyms:["ignore","overlook"] },
+          { word:"hypothesis",  level:"C1", ipa:"/haɪˈpɒθɪsɪs/",   def:"a proposed explanation to be tested by research",     vi:"giả thuyết",          example:"The scientist formed a hypothesis about bacterial growth.", synonyms:["theory","assumption","premise"],     antonyms:["fact","proof"] },
+          { word:"evidence",    level:"B1", ipa:"/ˈevɪdəns/",       def:"facts or signs that prove something is true",         vi:"bằng chứng",          example:"The jury needs strong evidence to reach a verdict.",       synonyms:["proof","data","support"],           antonyms:["speculation","assumption"] },
+          { word:"conclude",    level:"B1", ipa:"/kənˈkluːd/",      def:"to reach a decision after considering facts",         vi:"kết luận",            example:"We can conclude that diet affects mental health.",         synonyms:["infer","deduce","determine"],       antonyms:["begin","introduce"] },
+          { word:"perspective", level:"B2", ipa:"/pəˈspektɪv/",     def:"a particular way of thinking about something",        vi:"quan điểm",           example:"Reading widely gives you a broader perspective.",          synonyms:["viewpoint","standpoint","angle"],   antonyms:[] },
+          { word:"argument",    level:"B1", ipa:"/ˈɑːɡjʊmənt/",    def:"a set of reasons given to support an idea",           vi:"lập luận",            example:"Her argument for free education was very convincing.",     synonyms:["reasoning","case","claim"],         antonyms:["agreement","acceptance"] },
+          { word:"critique",    level:"C1", ipa:"/krɪˈtiːk/",       def:"a detailed analysis and assessment of something",     vi:"phê bình, đánh giá",  example:"The professor wrote a critique of the student's essay.",   synonyms:["review","appraisal","analysis"],    antonyms:["praise","endorsement"] },
+          { word:"imply",       level:"B2", ipa:"/ɪmˈplaɪ/",         def:"to suggest something without saying it directly",     vi:"ngụ ý",               example:"Her silence seemed to imply agreement.",                   synonyms:["suggest","hint","indicate"],        antonyms:["state","declare"] },
+          { word:"contradict",  level:"B2", ipa:"/ˌkɒntrəˈdɪkt/",  def:"to say the opposite of what someone else has said",   vi:"phản bác, mâu thuẫn", example:"The new data contradicts the original findings.",          synonyms:["deny","oppose","refute"],           antonyms:["confirm","support"] },
+          { word:"inference",   level:"C1", ipa:"/ˈɪnfərəns/",      def:"a conclusion reached by reasoning from evidence",     vi:"suy luận, suy diễn",  example:"Inference skills allow readers to read between the lines.", synonyms:["deduction","conclusion","reasoning"],antonyms:["assumption","speculation"] },
+          { word:"objective",   level:"B2", ipa:"/əbˈdʒektɪv/",     def:"not influenced by personal feelings; based on facts", vi:"khách quan",          example:"A good scientist must remain objective in research.",     synonyms:["impartial","unbiased","fair"],       antonyms:["subjective","biased"] },
+          { word:"synthesize",  level:"C1", ipa:"/ˈsɪnθəsaɪz/",    def:"to combine ideas or information into a whole",        vi:"tổng hợp",            example:"Good essays synthesize multiple sources effectively.",    synonyms:["combine","integrate","merge"],       antonyms:["separate","divide"] },
         ]
       },
-    ]
+      {
+        name:"Learning & Skills",
+        words: [
+          { word:"literacy",    level:"B2", ipa:"/ˈlɪtərəsi/",      def:"the ability to read and write",                       vi:"khả năng đọc viết",   example:"Digital literacy is now as important as reading and writing.",synonyms:["reading","writing","fluency"],     antonyms:["illiteracy"] },
+          { word:"retention",   level:"C1", ipa:"/rɪˈtenʃən/",      def:"the ability to remember information learned",         vi:"ghi nhớ, lưu giữ",    example:"Active recall improves information retention significantly.",synonyms:["memory","recall","storage"],        antonyms:["forgetting","loss"] },
+          { word:"aptitude",    level:"C1", ipa:"/ˈæptɪtjuːd/",    def:"a natural ability or talent for something",           vi:"năng khiếu",          example:"She showed a great aptitude for languages from an early age.",synonyms:["talent","ability","gift"],         antonyms:["inability","incompetence"] },
+          { word:"collaborate", level:"B2", ipa:"/kəˈlæbəreɪt/",   def:"to work jointly with others on a task",               vi:"cộng tác",            example:"Students collaborate on group projects to solve problems.",synonyms:["cooperate","partner","team up"],    antonyms:["compete","hinder"] },
+          { word:"comprehend",  level:"B2", ipa:"/ˌkɒmprɪˈhend/",  def:"to understand something fully",                       vi:"hiểu rõ, lĩnh hội",   example:"Students must comprehend the core concept before applying it.",synonyms:["understand","grasp","absorb"],   antonyms:["misunderstand","confuse"] },
+          { word:"memorize",    level:"B1", ipa:"/ˈmemərаɪz/",      def:"to learn something so you can remember it exactly",   vi:"ghi nhớ, học thuộc",  example:"She memorized all the vocabulary words before the test.",  synonyms:["learn by heart","recall","retain"], antonyms:["forget","overlook"] },
+          { word:"mentor",      level:"B2", ipa:"/ˈmentɔː/",         def:"an experienced person who advises a less experienced one",vi:"người hướng dẫn",   example:"Her mentor helped guide her career in academia.",          synonyms:["advisor","coach","guide"],          antonyms:["student","mentee"] },
+          { word:"proficient",  level:"C1", ipa:"/prəˈfɪʃənt/",     def:"highly competent and skilled at something",           vi:"thành thạo, thông thạo",example:"She became proficient in Mandarin after two years of study.",synonyms:["skilled","expert","competent"],    antonyms:["incompetent","novice"] },
+          { word:"curriculum",  level:"B2", ipa:"/kəˈrɪkjʊləm/",   def:"the overall content and design of a course of study", vi:"chương trình học tổng thể",example:"The curriculum was updated to include 21st-century skills.",synonyms:["programme","syllabus","plan"],    antonyms:[] },
+          { word:"interactive", level:"B2", ipa:"/ˌɪntərˈæktɪv/",  def:"allowing two-way communication or participation",     vi:"tương tác",           example:"Interactive lessons engage students more than passive lectures.",synonyms:["engaging","participatory","hands-on"],antonyms:["passive","one-way"] },
+          { word:"autonomous",  level:"C1", ipa:"/ɔːˈtɒnəməs/",    def:"independent and self-directing",                      vi:"tự chủ, độc lập",     example:"Autonomous learners take charge of their own education.", synonyms:["independent","self-reliant","free"], antonyms:["dependent","controlled"] },
+          { word:"cognitive",   level:"C1", ipa:"/ˈkɒɡnɪtɪv/",     def:"relating to mental processes of learning and knowing",vi:"nhận thức",           example:"Cognitive development accelerates rapidly in early childhood.",synonyms:["mental","intellectual","reasoning"],antonyms:[] },
+        ]
+      },
+      {
+        name:"Education Reform",
+        words: [
+          { word:"inclusive",   level:"B2", ipa:"/ɪnˈkluːsɪv/",    def:"not excluding any person or group",                   vi:"hòa nhập, bao gồm tất cả",example:"Inclusive education ensures disabled students are supported.",synonyms:["welcoming","accessible","broad"],  antonyms:["exclusive","selective"] },
+          { word:"standardize", level:"B2", ipa:"/ˈstændədaɪz/",   def:"to make something conform to a fixed standard",       vi:"tiêu chuẩn hóa",      example:"Standardized testing is criticized for limiting creativity.",synonyms:["normalize","regulate","unify"],     antonyms:["diversify","individualize"] },
+          { word:"vocational",  level:"B2", ipa:"/vəˈkeɪʃənəl/",   def:"relating to practical skills for a specific job",     vi:"nghề nghiệp, dạy nghề",example:"Vocational courses train students for skilled trades.",    synonyms:["practical","technical","occupational"],antonyms:["academic","theoretical"] },
+          { word:"pedagogy",    level:"C1", ipa:"/ˈpedəɡɒdʒi/",    def:"the art and science of teaching",                     vi:"phương pháp giảng dạy",example:"Modern pedagogy emphasizes student-centred learning.",     synonyms:["teaching method","instruction","didactics"],antonyms:[] },
+          { word:"equity",      level:"C1", ipa:"/ˈekwɪti/",         def:"fairness and justice in the way people are treated",  vi:"công bằng, bình đẳng",example:"Educational equity means giving every child equal opportunities.",synonyms:["fairness","justice","equality"],  antonyms:["inequality","bias"] },
+          { word:"dropout",     level:"B1", ipa:"/ˈdrɒpaʊt/",        def:"a person who leaves school before completing it",      vi:"bỏ học",              example:"High dropout rates signal problems in the education system.",synonyms:["school leaver","quitter"],          antonyms:["graduate","achiever"] },
+          { word:"accredit",    level:"C1", ipa:"/əˈkredɪt/",        def:"to officially recognise an institution or course",     vi:"công nhận chất lượng", example:"The programme was accredited by an international body.",   synonyms:["certify","recognize","approve"],    antonyms:["reject","discredit"] },
+          { word:"bilingual",   level:"B2", ipa:"/baɪˈlɪŋɡwəl/",   def:"able to speak two languages fluently",                vi:"song ngữ",             example:"Bilingual education helps children master two languages.",synonyms:["dual-language","multilingual"],      antonyms:["monolingual"] },
+          { word:"facilitate",  level:"C1", ipa:"/fəˈsɪlɪteɪt/",   def:"to make a process easier or more achievable",         vi:"tạo điều kiện, hỗ trợ",example:"Technology facilitates access to education worldwide.",    synonyms:["enable","assist","support"],         antonyms:["hinder","obstruct"] },
+          { word:"disparity",   level:"C1", ipa:"/dɪˈspærɪti/",     def:"a great difference in quality or opportunity",        vi:"chênh lệch, bất bình đẳng",example:"There is a wide disparity in school funding between regions.",synonyms:["gap","difference","inequality"],  antonyms:["equality","parity"] },
+          { word:"mandate",     level:"C1", ipa:"/ˈmændeɪt/",        def:"an official order or policy requirement",              vi:"quy định bắt buộc",   example:"The government mandated free primary education for all.",  synonyms:["requirement","order","directive"],   antonyms:["suggestion","option"] },
+          { word:"critical",    level:"B2", ipa:"/ˈkrɪtɪkəl/",      def:"involving careful analysis and judgment",             vi:"phê phán, tư duy phản biện",example:"Critical thinking is the most valued graduate skill.",  synonyms:["analytical","evaluative","sharp"],   antonyms:["uncritical","accepting"] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  5. BUSINESS
@@ -1476,30 +1476,72 @@ const LIBRARY = [
       {
         name:"Finance & Economy",
         words: [
-          { word:"revenue",      level:"B2", ipa:"/ˈrevənjuː/",       def:"the total income earned by a company",           vi:"doanh thu",          example:"The company's annual revenue exceeded one billion dollars.", synonyms:["income","earnings","turnover"],  antonyms:["expenditure","loss"] },
-          { word:"invest",       level:"B1", ipa:"/ɪnˈvest/",          def:"to put money into something to gain profit later",vi:"đầu tư",            example:"She decided to invest her savings in renewable energy.",  synonyms:["fund","finance","back"],        antonyms:["withdraw","divest"] },
-          { word:"inflation",    level:"B2", ipa:"/ɪnˈfleɪʃən/",       def:"a general rise in prices over time",             vi:"lạm phát",           example:"High inflation reduces the purchasing power of consumers.", synonyms:["price rise","increase","surge"], antonyms:["deflation","decrease"] },
-          { word:"recession",    level:"B2", ipa:"/rɪˈseʃən/",          def:"a period of economic decline and reduced activity",vi:"suy thoái kinh tế", example:"The 2008 recession led to millions of job losses.",       synonyms:["downturn","slump","depression"],antonyms:["boom","growth"] },
-          { word:"deficit",      level:"C1", ipa:"/ˈdefɪsɪt/",          def:"when spending exceeds income or revenue",         vi:"thâm hụt",           example:"The government ran a large budget deficit this year.",    synonyms:["shortfall","debt","loss"],      antonyms:["surplus","profit"] },
-          { word:"merger",       level:"C1", ipa:"/ˈmɜːdʒə/",           def:"the combining of two companies into one",         vi:"sáp nhập",           example:"The merger created the world's largest airline.",         synonyms:["consolidation","union","fusion"],antonyms:["split","separation"] },
-          { word:"profit",       level:"A2", ipa:"/ˈprɒfɪt/",           def:"money gained after all costs are paid",           vi:"lợi nhuận",          example:"The startup turned a profit in its second year.",         synonyms:["gain","surplus","earnings"],    antonyms:["loss","deficit"] },
-          { word:"entrepreneur", level:"B2", ipa:"/ˌɒntrəprəˈnɜː/",    def:"someone who starts and runs their own business",  vi:"doanh nhân",         example:"Young entrepreneurs are disrupting traditional industries.", synonyms:["founder","innovator","pioneer"],antonyms:[] },
+          { word:"revenue",      level:"B2", ipa:"/ˈrevənjuː/",       def:"the total income earned by a company",               vi:"doanh thu",           example:"The company's annual revenue exceeded one billion dollars.", synonyms:["income","earnings","turnover"],      antonyms:["expenditure","loss"] },
+          { word:"invest",       level:"B1", ipa:"/ɪnˈvest/",          def:"to put money into something to gain profit later",   vi:"đầu tư",              example:"She decided to invest her savings in renewable energy.",   synonyms:["fund","finance","back"],            antonyms:["withdraw","divest"] },
+          { word:"inflation",    level:"B2", ipa:"/ɪnˈfleɪʃən/",       def:"a general rise in prices over time",                 vi:"lạm phát",            example:"High inflation reduces the purchasing power of consumers.", synonyms:["price rise","increase","surge"],    antonyms:["deflation","decrease"] },
+          { word:"recession",    level:"B2", ipa:"/rɪˈseʃən/",          def:"a period of economic decline and reduced activity",   vi:"suy thoái kinh tế",   example:"The 2008 recession led to millions of job losses.",        synonyms:["downturn","slump","depression"],    antonyms:["boom","growth"] },
+          { word:"deficit",      level:"C1", ipa:"/ˈdefɪsɪt/",          def:"when spending exceeds income or revenue",             vi:"thâm hụt",            example:"The government ran a large budget deficit this year.",     synonyms:["shortfall","debt","loss"],          antonyms:["surplus","profit"] },
+          { word:"merger",       level:"C1", ipa:"/ˈmɜːdʒə/",           def:"the combining of two companies into one",             vi:"sáp nhập",            example:"The merger created the world's largest airline.",          synonyms:["consolidation","union","fusion"],   antonyms:["split","separation"] },
+          { word:"profit",       level:"A2", ipa:"/ˈprɒfɪt/",           def:"money gained after all costs are paid",               vi:"lợi nhuận",           example:"The startup turned a profit in its second year.",          synonyms:["gain","surplus","earnings"],        antonyms:["loss","deficit"] },
+          { word:"entrepreneur", level:"B2", ipa:"/ˌɒntrəprəˈnɜː/",    def:"someone who starts and runs their own business",      vi:"doanh nhân",          example:"Young entrepreneurs are disrupting traditional industries.", synonyms:["founder","innovator","pioneer"],   antonyms:[] },
+          { word:"dividend",     level:"C1", ipa:"/ˈdɪvɪdend/",          def:"a share of profits paid to company shareholders",    vi:"cổ tức",              example:"Shareholders received a generous dividend this quarter.",  synonyms:["payout","return","share"],          antonyms:[] },
+          { word:"liquidity",    level:"C1", ipa:"/lɪˈkwɪdɪti/",        def:"the ease with which assets can be converted to cash", vi:"tính thanh khoản",    example:"Banks maintain high liquidity to meet customer withdrawals.",synonyms:["cash flow","solvency","availability"],antonyms:["illiquidity","insolvency"] },
+          { word:"commodity",    level:"C1", ipa:"/kəˈmɒdɪti/",         def:"a raw material or primary agricultural product",      vi:"hàng hóa cơ bản",     example:"Oil is the world's most traded commodity.",               synonyms:["goods","product","resource"],        antonyms:[] },
+          { word:"subsidy",      level:"B2", ipa:"/ˈsʌbsɪdi/",           def:"money given by government to support an industry",   vi:"trợ cấp",             example:"Agricultural subsidies help keep food prices stable.",     synonyms:["grant","allowance","support"],       antonyms:["tax","levy"] },
         ]
       },
       {
         name:"Work & Career",
         words: [
-          { word:"collaborate", level:"B2", ipa:"/kəˈlæbəreɪt/",   def:"to work with others to achieve a common goal",   vi:"cộng tác",           example:"The two teams collaborated on the product launch.",       synonyms:["cooperate","partner","team up"], antonyms:["compete","hinder"] },
-          { word:"negotiate",  level:"B2", ipa:"/nɪˈɡəʊʃieɪt/",   def:"to discuss in order to reach a mutual agreement", vi:"đàm phán",           example:"They negotiated a better salary before accepting the job.", synonyms:["bargain","discuss","mediate"],  antonyms:["dictate","demand"] },
-          { word:"deadline",   level:"A2", ipa:"/ˈdedlaɪn/",        def:"the latest time by which a task must be done",    vi:"hạn chót",           example:"The deadline for applications is Friday at 5pm.",         synonyms:["due date","time limit","cutoff"],antonyms:[] },
-          { word:"recruit",    level:"B2", ipa:"/rɪˈkruːt/",        def:"to find and hire new employees for a company",    vi:"tuyển dụng",         example:"They are actively recruiting software engineers.",        synonyms:["hire","employ","headhunt"],     antonyms:["dismiss","fire"] },
-          { word:"promote",    level:"B1", ipa:"/prəˈməʊt/",        def:"to raise someone to a higher position or rank",   vi:"thăng chức",         example:"She was promoted to senior manager after three years.",   synonyms:["advance","elevate","upgrade"],  antonyms:["demote","downgrade"] },
-          { word:"resign",     level:"B1", ipa:"/rɪˈzaɪn/",         def:"to voluntarily leave a job or position",          vi:"từ chức",            example:"He resigned after disagreeing with company policy.",      synonyms:["quit","leave","step down"],     antonyms:["join","accept"] },
-          { word:"delegate",   level:"C1", ipa:"/ˈdelɪɡeɪt/",       def:"to assign a task to someone else to handle",      vi:"ủy thác, phân công", example:"Good managers delegate tasks effectively.",               synonyms:["assign","entrust","transfer"],  antonyms:["micromanage","retain"] },
-          { word:"redundant",  level:"C1", ipa:"/rɪˈdʌndənt/",      def:"no longer needed; made unemployed due to cuts",   vi:"dư thừa, bị sa thải", example:"Hundreds of workers were made redundant after the merger.", synonyms:["laid off","dismissed","surplus"],antonyms:["essential","employed"] },
+          { word:"negotiate",    level:"B2", ipa:"/nɪˈɡəʊʃieɪt/",   def:"to discuss in order to reach a mutual agreement",     vi:"đàm phán",            example:"They negotiated a better salary before accepting the job.", synonyms:["bargain","discuss","mediate"],     antonyms:["dictate","demand"] },
+          { word:"deadline",     level:"A2", ipa:"/ˈdedlaɪn/",        def:"the latest time by which a task must be done",        vi:"hạn chót",            example:"The deadline for applications is Friday at 5pm.",          synonyms:["due date","time limit","cutoff"],  antonyms:[] },
+          { word:"recruit",      level:"B2", ipa:"/rɪˈkruːt/",        def:"to find and hire new employees for a company",        vi:"tuyển dụng",          example:"They are actively recruiting software engineers.",         synonyms:["hire","employ","headhunt"],        antonyms:["dismiss","fire"] },
+          { word:"promote",      level:"B1", ipa:"/prəˈməʊt/",        def:"to raise someone to a higher position or rank",       vi:"thăng chức",          example:"She was promoted to senior manager after three years.",    synonyms:["advance","elevate","upgrade"],     antonyms:["demote","downgrade"] },
+          { word:"resign",       level:"B1", ipa:"/rɪˈzaɪn/",         def:"to voluntarily leave a job or position",              vi:"từ chức",             example:"He resigned after disagreeing with company policy.",       synonyms:["quit","leave","step down"],        antonyms:["join","accept"] },
+          { word:"delegate",     level:"C1", ipa:"/ˈdelɪɡeɪt/",       def:"to assign a task to someone else to handle",          vi:"ủy thác, phân công",  example:"Good managers delegate tasks effectively.",                synonyms:["assign","entrust","transfer"],     antonyms:["micromanage","retain"] },
+          { word:"redundant",    level:"C1", ipa:"/rɪˈdʌndənt/",      def:"no longer needed; made unemployed due to cuts",       vi:"dư thừa, bị sa thải", example:"Hundreds of workers were made redundant after the merger.", synonyms:["laid off","dismissed","surplus"],  antonyms:["essential","employed"] },
+          { word:"collaborate",  level:"B2", ipa:"/kəˈlæbəreɪt/",   def:"to work with others to achieve a common goal",        vi:"cộng tác",            example:"The two teams collaborated on the product launch.",        synonyms:["cooperate","partner","team up"],  antonyms:["compete","hinder"] },
+          { word:"appraisal",    level:"C1", ipa:"/əˈpreɪzəl/",       def:"a formal review of an employee's performance",        vi:"đánh giá hiệu suất",  example:"Her annual appraisal resulted in a significant pay rise.", synonyms:["review","assessment","evaluation"],antonyms:[] },
+          { word:"incentive",    level:"B2", ipa:"/ɪnˈsentɪv/",       def:"something that motivates someone to do something",    vi:"động cơ, phần thưởng",example:"Bonuses are a powerful incentive for high performance.",   synonyms:["reward","motivation","stimulus"],  antonyms:["disincentive","penalty"] },
+          { word:"outsource",    level:"C1", ipa:"/ˈaʊtsɔːs/",         def:"to hire an outside company to do work",               vi:"thuê ngoài",          example:"Many firms outsource their IT support to reduce costs.",   synonyms:["subcontract","offshore","delegate"],antonyms:["in-house","insource"] },
+          { word:"probation",    level:"B2", ipa:"/prəˈbeɪʃən/",      def:"a trial period for a new employee",                   vi:"thử việc",            example:"New staff work three months on probation before being confirmed.",synonyms:["trial","test period","evaluation"],antonyms:["permanent","confirmed"] },
         ]
       },
-    ]
+      {
+        name:"Marketing & Strategy",
+        words: [
+          { word:"brand",        level:"B1", ipa:"/brænd/",            def:"a name or identity that distinguishes a product",     vi:"thương hiệu",         example:"Apple is one of the world's most valuable brands.",        synonyms:["trademark","label","identity"],    antonyms:[] },
+          { word:"niche",        level:"C1", ipa:"/niːʃ/",              def:"a specialized segment of the market",                 vi:"thị trường ngách",    example:"The company found a niche in eco-friendly packaging.",     synonyms:["segment","specialty","corner"],    antonyms:["mass market"] },
+          { word:"campaign",     level:"B2", ipa:"/kæmˈpeɪn/",         def:"an organized series of activities to achieve a goal", vi:"chiến dịch quảng cáo",example:"The marketing campaign tripled website traffic.",          synonyms:["drive","promotion","initiative"],  antonyms:[] },
+          { word:"demographics", level:"C1", ipa:"/ˌdeməˈɡræfɪks/",  def:"statistical data about a population group",           vi:"nhân khẩu học",       example:"The target demographics for this app are 18-to-30-year-olds.",synonyms:["population data","statistics","profile"],antonyms:[] },
+          { word:"leverage",     level:"C1", ipa:"/ˈliːvərɪdʒ/",      def:"the use of something to maximum advantage",           vi:"đòn bẩy",             example:"They leveraged social media to reach a global audience.",  synonyms:["use","exploit","capitalize on"],   antonyms:[] },
+          { word:"penetrate",    level:"C1", ipa:"/ˈpenɪtreɪt/",      def:"to successfully enter a new market",                  vi:"thâm nhập thị trường",example:"The company struggled to penetrate the Asian market.",     synonyms:["enter","break into","access"],     antonyms:["withdraw","exit"] },
+          { word:"viral",        level:"B2", ipa:"/ˈvaɪrəl/",          def:"spreading very quickly via the internet",             vi:"lan truyền nhanh",    example:"Their video went viral and gained millions of views.",     synonyms:["trending","widespread","popular"], antonyms:["obscure","ignored"] },
+          { word:"benchmark",    level:"C1", ipa:"/ˈbentʃmɑːk/",      def:"a standard used to measure performance",              vi:"tiêu chuẩn so sánh",  example:"They set a sales benchmark of one million units per year.",synonyms:["standard","reference","measure"],  antonyms:[] },
+          { word:"scalable",     level:"C1", ipa:"/ˈskeɪləbl/",        def:"able to grow in proportion to increased demand",      vi:"có thể mở rộng quy mô",example:"A scalable business model can handle rapid growth.",      synonyms:["expandable","flexible","adaptable"],antonyms:["rigid","limited"] },
+          { word:"target",       level:"B1", ipa:"/ˈtɑːɡɪt/",          def:"a specific group or goal aimed at",                   vi:"mục tiêu",            example:"The campaign targets young professionals aged 25-35.",    synonyms:["aim","goal","objective"],           antonyms:[] },
+          { word:"pitch",        level:"C1", ipa:"/pɪtʃ/",              def:"a persuasive presentation to attract clients or funding",vi:"bài thuyết trình bán hàng",example:"Her pitch impressed the investors so much they funded the startup.",synonyms:["presentation","proposal","sales talk"],antonyms:[] },
+          { word:"disruptive",   level:"C1", ipa:"/dɪsˈrʌptɪv/",      def:"causing major changes to an existing industry",       vi:"đột phá, gây gián đoạn",example:"Disruptive technology transforms how entire industries work.",synonyms:["revolutionary","innovative","game-changing"],antonyms:["conservative","traditional"] },
+        ]
+      },
+      {
+        name:"Global Trade",
+        words: [
+          { word:"tariff",       level:"B2", ipa:"/ˈtærɪf/",           def:"a tax on imported goods",                             vi:"thuế quan",           example:"New tariffs on steel raised prices for manufacturers.",   synonyms:["duty","tax","levy"],               antonyms:["subsidy","rebate"] },
+          { word:"export",       level:"B1", ipa:"/ˈekspɔːt/",         def:"to sell goods or services to another country",        vi:"xuất khẩu",           example:"Vietnam exports large quantities of coffee and electronics.",synonyms:["sell abroad","ship out","trade"],  antonyms:["import","buy in"] },
+          { word:"import",       level:"B1", ipa:"/ˈɪmpɔːt/",          def:"to buy goods from another country",                   vi:"nhập khẩu",           example:"The country imports most of its oil from the Middle East.",synonyms:["bring in","purchase abroad"],       antonyms:["export","produce"] },
+          { word:"supply chain", level:"B2", ipa:"/ˈsʌplaɪ tʃeɪn/",   def:"the network of businesses involved in producing a product",vi:"chuỗi cung ứng",   example:"COVID disrupted global supply chains significantly.",     synonyms:["logistics","network","pipeline"],  antonyms:[] },
+          { word:"sanctions",    level:"C1", ipa:"/ˈsæŋkʃənz/",        def:"penalties imposed on a country to change behaviour",  vi:"lệnh trừng phạt",     example:"Economic sanctions were placed on the country after the conflict.",synonyms:["penalties","restrictions","embargo"],antonyms:["incentives","aid"] },
+          { word:"globalisation",level:"B2", ipa:"/ˌɡləʊbəlaɪˈzeɪʃən/",def:"the process of international integration of economies",vi:"toàn cầu hóa",       example:"Globalisation has connected markets across the world.",   synonyms:["internationalization","integration"],antonyms:["isolationism","protectionism"] },
+          { word:"surplus",      level:"C1", ipa:"/ˈsɜːpləs/",          def:"an amount left over when needs have been met",        vi:"thặng dư",            example:"The country posted a trade surplus for the fifth year running.",synonyms:["excess","remainder","profit"],    antonyms:["deficit","shortfall"] },
+          { word:"embargo",      level:"C1", ipa:"/ɪmˈbɑːɡəʊ/",        def:"an official ban on trade with a country",             vi:"lệnh cấm vận",        example:"A trade embargo was placed on the nation for human rights violations.",synonyms:["ban","blockade","restriction"],antonyms:["free trade","open market"] },
+          { word:"bilateral",    level:"C1", ipa:"/ˌbaɪˈlætərəl/",     def:"involving two parties or countries",                  vi:"song phương",         example:"The two nations signed a bilateral trade agreement.",     synonyms:["two-way","mutual","reciprocal"],   antonyms:["unilateral","multilateral"] },
+          { word:"quota",        level:"C1", ipa:"/ˈkwəʊtə/",           def:"a fixed limit on quantity of goods traded",           vi:"hạn ngạch",           example:"The fishing quota limits how much each country can catch.", synonyms:["limit","cap","allowance"],         antonyms:["unlimited","free trade"] },
+          { word:"venture",      level:"B2", ipa:"/ˈventʃə/",           def:"a risky new business undertaking",                    vi:"liên doanh, mạo hiểm kinh doanh",example:"They launched a joint venture with a Chinese firm.",  synonyms:["enterprise","project","initiative"],antonyms:[] },
+          { word:"yield",        level:"C1", ipa:"/jiːld/",              def:"the financial return on an investment",               vi:"lợi suất, năng suất", example:"Government bonds offer a lower but safer yield.",          synonyms:["return","profit","output"],         antonyms:["loss","deficit"] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  6. SOCIETY
@@ -1511,30 +1553,72 @@ const LIBRARY = [
       {
         name:"Social Issues",
         words: [
-          { word:"inequality",      level:"B2", ipa:"/ˌɪnɪˈkwɒlɪti/",      def:"unfair differences in wealth or opportunity",   vi:"bất bình đẳng",      example:"Income inequality continues to widen in many countries.",  synonyms:["disparity","imbalance","gap"],    antonyms:["equality","fairness"] },
-          { word:"poverty",         level:"B1", ipa:"/ˈpɒvəti/",             def:"the state of being extremely poor",              vi:"nghèo đói",          example:"One in five children lives in poverty worldwide.",         synonyms:["deprivation","hardship","need"], antonyms:["wealth","prosperity"] },
-          { word:"discrimination",  level:"B2", ipa:"/dɪˌskrɪmɪˈneɪʃən/",   def:"unjust treatment of a group of people",          vi:"phân biệt đối xử",   example:"Discrimination based on race is illegal in most countries.",synonyms:["bias","prejudice","unfairness"], antonyms:["equality","fairness"] },
-          { word:"welfare",         level:"B2", ipa:"/ˈwelfeə/",              def:"government support provided to those in need",   vi:"phúc lợi xã hội",   example:"Welfare programmes help lift families out of poverty.",    synonyms:["benefits","aid","assistance"],   antonyms:[] },
-          { word:"integrate",       level:"B2", ipa:"/ˈɪntɪɡreɪt/",          def:"to combine groups into a unified whole",         vi:"hội nhập",           example:"Schools help integrate immigrant children into society.",   synonyms:["merge","include","assimilate"],  antonyms:["segregate","exclude"] },
-          { word:"diversity",       level:"B2", ipa:"/daɪˈvɜːsɪti/",         def:"the variety of people, ideas or things",         vi:"sự đa dạng",         example:"Diversity in the workplace improves creativity.",          synonyms:["variety","range","mixture"],     antonyms:["uniformity","sameness"] },
-          { word:"prejudice",       level:"B2", ipa:"/ˈpredʒʊdɪs/",          def:"an unfair opinion formed without real knowledge",vi:"định kiến",          example:"Prejudice against minorities remains a serious problem.",  synonyms:["bias","stereotype","intolerance"],antonyms:["fairness","open-mindedness"] },
-          { word:"protest",         level:"B1", ipa:"/ˈprəʊtest/",            def:"to publicly oppose or object to something",      vi:"phản đối, biểu tình",example:"Thousands gathered to protest the new education cuts.",    synonyms:["demonstrate","object","oppose"],antonyms:["support","approve"] },
+          { word:"inequality",     level:"B2", ipa:"/ˌɪnɪˈkwɒlɪti/",      def:"unfair differences in wealth or opportunity",       vi:"bất bình đẳng",       example:"Income inequality continues to widen in many countries.",  synonyms:["disparity","imbalance","gap"],      antonyms:["equality","fairness"] },
+          { word:"poverty",        level:"B1", ipa:"/ˈpɒvəti/",             def:"the state of being extremely poor",                 vi:"nghèo đói",           example:"One in five children lives in poverty worldwide.",          synonyms:["deprivation","hardship","need"],    antonyms:["wealth","prosperity"] },
+          { word:"discrimination", level:"B2", ipa:"/dɪˌskrɪmɪˈneɪʃən/",   def:"unjust treatment of a group of people",             vi:"phân biệt đối xử",    example:"Discrimination based on race is illegal in most countries.", synonyms:["bias","prejudice","unfairness"],    antonyms:["equality","fairness"] },
+          { word:"welfare",        level:"B2", ipa:"/ˈwelfeə/",              def:"government support provided to those in need",      vi:"phúc lợi xã hội",    example:"Welfare programmes help lift families out of poverty.",     synonyms:["benefits","aid","assistance"],      antonyms:[] },
+          { word:"integrate",      level:"B2", ipa:"/ˈɪntɪɡreɪt/",          def:"to combine groups into a unified whole",             vi:"hội nhập",            example:"Schools help integrate immigrant children into society.",   synonyms:["merge","include","assimilate"],     antonyms:["segregate","exclude"] },
+          { word:"diversity",      level:"B2", ipa:"/daɪˈvɜːsɪti/",         def:"the variety of people, ideas or things",             vi:"sự đa dạng",          example:"Diversity in the workplace improves creativity.",           synonyms:["variety","range","mixture"],        antonyms:["uniformity","sameness"] },
+          { word:"prejudice",      level:"B2", ipa:"/ˈpredʒʊdɪs/",          def:"an unfair opinion formed without real knowledge",    vi:"định kiến",           example:"Prejudice against minorities remains a serious problem.",   synonyms:["bias","stereotype","intolerance"],  antonyms:["fairness","open-mindedness"] },
+          { word:"protest",        level:"B1", ipa:"/ˈprəʊtest/",            def:"to publicly oppose or object to something",          vi:"phản đối, biểu tình", example:"Thousands gathered to protest the new education cuts.",     synonyms:["demonstrate","object","oppose"],    antonyms:["support","approve"] },
+          { word:"marginalise",    level:"C1", ipa:"/ˈmɑːdʒɪnəlaɪz/",       def:"to treat a group as unimportant or powerless",       vi:"gạt ra ngoài lề",     example:"Homeless people are often marginalised by mainstream society.",synonyms:["exclude","sideline","overlook"],  antonyms:["include","empower"] },
+          { word:"activism",       level:"B2", ipa:"/ˈæktɪvɪzəm/",           def:"campaigning to bring about political change",        vi:"chủ nghĩa tích cực xã hội",example:"Youth activism has driven major environmental reforms.",  synonyms:["campaigning","advocacy","protest"], antonyms:["apathy","inaction"] },
+          { word:"stereotype",     level:"B2", ipa:"/ˈsteriətaɪp/",          def:"a fixed, oversimplified idea about a type of person",vi:"khuôn mẫu định kiến", example:"Stereotypes prevent fair treatment of individuals.",        synonyms:["cliche","generalisation","bias"],   antonyms:["individuality","nuance"] },
+          { word:"disenfranchise", level:"C1", ipa:"/ˌdɪsɪnˈfræntʃaɪz/",    def:"to deprive someone of the right to vote or participate",vi:"tước quyền bầu cử", example:"Voter ID laws may disenfranchise poorer communities.",     synonyms:["exclude","deprive","deny rights"],  antonyms:["enfranchise","empower"] },
         ]
       },
       {
         name:"Law & Justice",
         words: [
-          { word:"legislation", level:"C1", ipa:"/ˌledʒɪˈsleɪʃən/", def:"laws made by a government or parliament",         vi:"pháp chế, luật pháp",example:"New legislation was passed to tackle online fraud.",       synonyms:["law","statute","regulation"],    antonyms:[] },
-          { word:"enforce",     level:"B2", ipa:"/ɪnˈfɔːs/",         def:"to make sure a rule or law is obeyed",             vi:"thực thi",           example:"Police are responsible for enforcing traffic laws.",       synonyms:["uphold","implement","apply"],    antonyms:["ignore","waive"] },
-          { word:"corrupt",     level:"B2", ipa:"/kəˈrʌpt/",          def:"dishonestly using power or position for personal gain",vi:"tham nhũng",       example:"A corrupt official was caught taking bribes.",            synonyms:["dishonest","fraudulent","crooked"],antonyms:["honest","upright"] },
-          { word:"verdict",     level:"B2", ipa:"/ˈvɜːdɪkt/",         def:"a decision reached by a court or jury",            vi:"phán quyết",         example:"The jury delivered a not-guilty verdict after deliberation.",synonyms:["decision","ruling","judgment"],  antonyms:[] },
-          { word:"penalty",     level:"B1", ipa:"/ˈpenəlti/",          def:"a punishment for breaking a law or rule",          vi:"hình phạt",          example:"The penalty for drink-driving includes a large fine.",    synonyms:["punishment","fine","sentence"],  antonyms:["reward","pardon"] },
-          { word:"sanction",    level:"C1", ipa:"/ˈsæŋkʃən/",          def:"an official restriction or punishment",            vi:"chế tài",            example:"Economic sanctions were imposed on the country.",         synonyms:["penalty","restriction","ban"],   antonyms:["approval","reward"] },
-          { word:"testify",     level:"B2", ipa:"/ˈtestɪfaɪ/",         def:"to give evidence or a statement in court",         vi:"làm chứng",          example:"The witness was called to testify about what she saw.",    synonyms:["swear","attest","witness"],      antonyms:[] },
-          { word:"acquit",      level:"C1", ipa:"/əˈkwɪt/",            def:"to officially declare someone not guilty of a crime",vi:"tuyên trắng án",   example:"The defendant was acquitted due to lack of evidence.",    synonyms:["clear","exonerate","absolve"],   antonyms:["convict","sentence"] },
+          { word:"legislation",  level:"C1", ipa:"/ˌledʒɪˈsleɪʃən/", def:"laws made by a government or parliament",               vi:"pháp chế, luật pháp", example:"New legislation was passed to tackle online fraud.",        synonyms:["law","statute","regulation"],       antonyms:[] },
+          { word:"enforce",      level:"B2", ipa:"/ɪnˈfɔːs/",         def:"to make sure a rule or law is obeyed",                   vi:"thực thi",            example:"Police are responsible for enforcing traffic laws.",        synonyms:["uphold","implement","apply"],       antonyms:["ignore","waive"] },
+          { word:"corrupt",      level:"B2", ipa:"/kəˈrʌpt/",          def:"dishonestly using power or position for personal gain",   vi:"tham nhũng",          example:"A corrupt official was caught taking bribes.",             synonyms:["dishonest","fraudulent","crooked"], antonyms:["honest","upright"] },
+          { word:"verdict",      level:"B2", ipa:"/ˈvɜːdɪkt/",         def:"a decision reached by a court or jury",                  vi:"phán quyết",          example:"The jury delivered a not-guilty verdict after deliberation.",synonyms:["decision","ruling","judgment"],    antonyms:[] },
+          { word:"penalty",      level:"B1", ipa:"/ˈpenəlti/",          def:"a punishment for breaking a law or rule",                vi:"hình phạt",           example:"The penalty for drink-driving includes a large fine.",     synonyms:["punishment","fine","sentence"],     antonyms:["reward","pardon"] },
+          { word:"sanction",     level:"C1", ipa:"/ˈsæŋkʃən/",          def:"an official restriction or punishment",                  vi:"chế tài",             example:"Economic sanctions were imposed on the country.",          synonyms:["penalty","restriction","ban"],      antonyms:["approval","reward"] },
+          { word:"testify",      level:"B2", ipa:"/ˈtestɪfaɪ/",         def:"to give evidence or a statement in court",               vi:"làm chứng",           example:"The witness was called to testify about what she saw.",    synonyms:["swear","attest","witness"],         antonyms:[] },
+          { word:"acquit",       level:"C1", ipa:"/əˈkwɪt/",            def:"to officially declare someone not guilty of a crime",     vi:"tuyên trắng án",      example:"The defendant was acquitted due to lack of evidence.",     synonyms:["clear","exonerate","absolve"],      antonyms:["convict","sentence"] },
+          { word:"prosecute",    level:"C1", ipa:"/ˈprɒsɪkjuːt/",       def:"to bring legal proceedings against someone",             vi:"truy tố",             example:"He was prosecuted for tax evasion.",                       synonyms:["charge","indict","sue"],            antonyms:["defend","acquit"] },
+          { word:"liable",       level:"C1", ipa:"/ˈlaɪəbl/",            def:"legally responsible for something",                      vi:"chịu trách nhiệm pháp lý",example:"The company was found liable for the environmental damage.", synonyms:["responsible","accountable","guilty"],antonyms:["exempt","immune"] },
+          { word:"tribunal",     level:"C1", ipa:"/traɪˈbjuːnəl/",      def:"a court or committee that judges a special issue",        vi:"tòa án đặc biệt",     example:"The employment tribunal ruled in favour of the worker.",   synonyms:["court","panel","committee"],        antonyms:[] },
+          { word:"immunity",     level:"C1", ipa:"/ɪˈmjuːnɪti/",        def:"protection from prosecution granted by law",             vi:"quyền miễn trừ",      example:"Diplomats have immunity from prosecution in foreign countries.",synonyms:["exemption","protection","privilege"],antonyms:["liability","exposure"] },
         ]
       },
-    ]
+      {
+        name:"Government & Politics",
+        words: [
+          { word:"democracy",    level:"B1", ipa:"/dɪˈmɒkrəsi/",      def:"a system of government elected by the people",           vi:"dân chủ",             example:"Democracy requires an informed and engaged citizenry.",    synonyms:["republic","self-governance"],       antonyms:["dictatorship","autocracy"] },
+          { word:"bureaucracy",  level:"C1", ipa:"/bjʊəˈrɒkrəsi/",    def:"excessive official rules and procedures",                vi:"bộ máy quan liêu",    example:"Entrepreneurs struggle with government bureaucracy.",     synonyms:["red tape","administration","system"],antonyms:[] },
+          { word:"referendum",   level:"B2", ipa:"/ˌrefəˈrendəm/",     def:"a vote by the public on a specific political question",   vi:"trưng cầu dân ý",     example:"The country held a referendum on independence.",           synonyms:["public vote","ballot","plebiscite"],antonyms:[] },
+          { word:"constitution", level:"B2", ipa:"/ˌkɒnstɪˈtjuːʃən/", def:"the fundamental laws and principles of a nation",        vi:"hiến pháp",           example:"The constitution guarantees freedom of speech.",           synonyms:["charter","law","framework"],        antonyms:[] },
+          { word:"sovereign",    level:"C1", ipa:"/ˈsɒvrɪn/",          def:"having supreme, independent political power",            vi:"có chủ quyền",        example:"A sovereign nation controls its own laws and borders.",    synonyms:["independent","autonomous","supreme"],antonyms:["dependent","colonial"] },
+          { word:"coalition",    level:"C1", ipa:"/ˌkəʊəˈlɪʃən/",     def:"a temporary alliance of political parties",              vi:"liên minh chính trị", example:"No party won a majority, so a coalition was formed.",     synonyms:["alliance","union","partnership"],   antonyms:["opposition","rivalry"] },
+          { word:"parliament",   level:"B1", ipa:"/ˈpɑːləmənt/",       def:"the highest law-making body of a country",               vi:"quốc hội",            example:"The new bill was debated and passed by parliament.",       synonyms:["congress","legislature","assembly"],antonyms:[] },
+          { word:"ideology",     level:"C1", ipa:"/ˌaɪdiˈɒlədʒi/",    def:"a system of ideas behind a political or social movement", vi:"hệ tư tưởng",         example:"The party's ideology was built on social equality.",       synonyms:["beliefs","doctrine","worldview"],   antonyms:[] },
+          { word:"partisan",     level:"C1", ipa:"/ˈpɑːtɪzæn/",        def:"strongly supporting one party or viewpoint",             vi:"đảng phái, thiên vị", example:"Partisan politics make it hard to pass bipartisan laws.", synonyms:["biased","one-sided","political"],   antonyms:["neutral","bipartisan"] },
+          { word:"transparency", level:"B2", ipa:"/trænsˈpærənsi/",    def:"openness and accountability in decision-making",         vi:"tính minh bạch",      example:"Citizens demand greater transparency from their government.",synonyms:["openness","honesty","clarity"],     antonyms:["secrecy","opacity"] },
+          { word:"authoritarian",level:"C1", ipa:"/ɔːˌθɒrɪˈteəriən/", def:"favouring strict obedience to authority over freedom",   vi:"chuyên quyền, độc đoán",example:"Authoritarian regimes suppress free speech and protest.", synonyms:["autocratic","dictatorial","oppressive"],antonyms:["democratic","liberal"] },
+          { word:"policy",       level:"B1", ipa:"/ˈpɒlɪsi/",          def:"a course of action adopted by a government or party",    vi:"chính sách",          example:"The new housing policy aims to tackle affordability.",     synonyms:["plan","strategy","guideline"],      antonyms:[] },
+        ]
+      },
+      {
+        name:"Human Rights",
+        words: [
+          { word:"oppression",   level:"C1", ipa:"/əˈpreʃən/",         def:"prolonged cruel or unjust treatment of a group",         vi:"áp bức",              example:"The movement fought against decades of political oppression.",synonyms:["tyranny","persecution","suppression"],antonyms:["freedom","liberation"] },
+          { word:"refugee",      level:"B1", ipa:"/ˌrefjʊˈdʒiː/",      def:"a person forced to leave their country for safety",      vi:"người tị nạn",        example:"Millions of refugees fled the conflict zone.",             synonyms:["asylum seeker","displaced person","exile"],antonyms:[] },
+          { word:"asylum",       level:"B2", ipa:"/əˈsaɪləm/",          def:"protection granted to those fleeing persecution",        vi:"nơi trú ẩn, tị nạn",  example:"She applied for asylum after escaping political imprisonment.",synonyms:["refuge","shelter","sanctuary"],    antonyms:[] },
+          { word:"emancipate",   level:"C1", ipa:"/ɪˈmænsɪpeɪt/",     def:"to free from legal, social or political restrictions",   vi:"giải phóng",          example:"The movement aimed to emancipate enslaved peoples.",       synonyms:["free","liberate","release"],         antonyms:["enslave","oppress"] },
+          { word:"suffrage",     level:"C1", ipa:"/ˈsʌfrɪdʒ/",          def:"the right to vote in political elections",               vi:"quyền bầu cử",        example:"Women's suffrage was achieved in the early 20th century.", synonyms:["vote","franchise","enfranchisement"],antonyms:[] },
+          { word:"censorship",   level:"C1", ipa:"/ˈsensəʃɪp/",         def:"the suppression of speech or media by authorities",      vi:"kiểm duyệt",          example:"Censorship of the press is a hallmark of authoritarianism.",synonyms:["suppression","control","ban"],      antonyms:["freedom","openness"] },
+          { word:"accountability",level:"B2",ipa:"/əˌkaʊntəˈbɪlɪti/", def:"the obligation to accept responsibility for one's actions",vi:"trách nhiệm giải trình",example:"Leaders must be held to account for their decisions.",  synonyms:["responsibility","answerability","liability"],antonyms:["impunity","exemption"] },
+          { word:"dignity",      level:"B2", ipa:"/ˈdɪɡnɪti/",          def:"the quality of being worthy of respect",                 vi:"phẩm giá",            example:"Every person deserves to be treated with dignity.",        synonyms:["self-respect","honour","worth"],    antonyms:["humiliation","shame"] },
+          { word:"humanitarian", level:"B2", ipa:"/hjuːˌmænɪˈteəriən/",def:"concerned with reducing human suffering",               vi:"nhân đạo",            example:"Humanitarian aid was rushed to the disaster zone.",        synonyms:["charitable","compassionate","benevolent"],antonyms:["callous","inhumane"] },
+          { word:"persecute",    level:"C1", ipa:"/ˈpɜːsɪkjuːt/",      def:"to treat someone unfairly over a long period",           vi:"bức hại, đàn áp",     example:"Minorities were persecuted for their religious beliefs.",  synonyms:["oppress","victimize","torment"],    antonyms:["protect","support"] },
+          { word:"ratify",       level:"C1", ipa:"/ˈrætɪfaɪ/",          def:"to formally approve an agreement or treaty",             vi:"phê chuẩn",           example:"Parliament ratified the international human rights treaty.",synonyms:["approve","endorse","confirm"],      antonyms:["reject","veto"] },
+          { word:"convention",   level:"B2", ipa:"/kənˈvenʃən/",        def:"an international agreement between countries",           vi:"công ước quốc tế",    example:"The UN convention protects children's rights worldwide.",  synonyms:["treaty","agreement","charter"],     antonyms:[] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  7. SCIENCE & TECHNOLOGY
@@ -1546,30 +1630,72 @@ const LIBRARY = [
       {
         name:"Technology",
         words: [
-          { word:"algorithm",   level:"B2", ipa:"/ˈælɡərɪðəm/",    def:"a set of rules for solving a problem or calculation", vi:"thuật toán",          example:"Search engines use complex algorithms to rank results.",  synonyms:["formula","procedure","method"],  antonyms:[] },
-          { word:"automation",  level:"B2", ipa:"/ˌɔːtəˈmeɪʃən/",  def:"using machines to perform tasks with little human input",vi:"tự động hóa",       example:"Automation is replacing many factory jobs.",              synonyms:["mechanization","AI","robotics"], antonyms:["manual work","labour"] },
-          { word:"disrupt",     level:"B2", ipa:"/dɪsˈrʌpt/",       def:"to radically change an industry or process",         vi:"phá vỡ, cách mạng hóa",example:"Smartphones disrupted the camera and music industries.", synonyms:["revolutionize","overturn","shake up"],antonyms:["maintain","preserve"] },
-          { word:"innovation",  level:"B1", ipa:"/ˌɪnəˈveɪʃən/",   def:"a new method, idea or product",                      vi:"đổi mới sáng tạo",   example:"Continuous innovation keeps companies competitive.",       synonyms:["invention","breakthrough","novelty"],antonyms:["stagnation","tradition"] },
-          { word:"simulate",    level:"B2", ipa:"/ˈsɪmjʊleɪt/",    def:"to create a computer model of a real process",        vi:"mô phỏng",            example:"Pilots simulate emergencies in training programmes.",      synonyms:["model","replicate","imitate"],   antonyms:[] },
-          { word:"patent",      level:"B2", ipa:"/ˈpeɪtənt/",       def:"a legal right protecting an inventor's creation",     vi:"bằng sáng chế",      example:"She filed a patent for her new battery design.",          synonyms:["copyright","licence","protection"],antonyms:[] },
-          { word:"artificial",  level:"B1", ipa:"/ˌɑːtɪˈfɪʃəl/",   def:"made or produced by humans, not occurring naturally", vi:"nhân tạo",            example:"Artificial intelligence is transforming healthcare.",      synonyms:["synthetic","man-made","simulated"],antonyms:["natural","organic"] },
-          { word:"obsolete",    level:"C1", ipa:"/ˈɒbsəliːt/",      def:"no longer used or useful because something newer exists",vi:"lỗi thời",          example:"Fax machines have become obsolete in most offices.",      synonyms:["outdated","old-fashioned","defunct"],antonyms:["current","modern"] },
+          { word:"algorithm",    level:"B2", ipa:"/ˈælɡərɪðəm/",   def:"a set of rules for solving a problem or calculation",  vi:"thuật toán",          example:"Search engines use complex algorithms to rank results.",   synonyms:["formula","procedure","method"],     antonyms:[] },
+          { word:"automation",   level:"B2", ipa:"/ˌɔːtəˈmeɪʃən/", def:"using machines to perform tasks with little human input",vi:"tự động hóa",        example:"Automation is replacing many factory jobs worldwide.",     synonyms:["mechanization","AI","robotics"],    antonyms:["manual work","labour"] },
+          { word:"disrupt",      level:"B2", ipa:"/dɪsˈrʌpt/",      def:"to radically change an industry or process",           vi:"phá vỡ, cách mạng hóa",example:"Smartphones disrupted the camera and music industries.",  synonyms:["revolutionize","overturn","shake up"],antonyms:["maintain","preserve"] },
+          { word:"innovation",   level:"B1", ipa:"/ˌɪnəˈveɪʃən/",  def:"a new method, idea or product",                        vi:"đổi mới sáng tạo",    example:"Continuous innovation keeps companies competitive.",        synonyms:["invention","breakthrough","novelty"],antonyms:["stagnation","tradition"] },
+          { word:"simulate",     level:"B2", ipa:"/ˈsɪmjʊleɪt/",   def:"to create a computer model of a real process",          vi:"mô phỏng",            example:"Pilots simulate emergencies in training programmes.",       synonyms:["model","replicate","imitate"],      antonyms:[] },
+          { word:"patent",       level:"B2", ipa:"/ˈpeɪtənt/",      def:"a legal right protecting an inventor's creation",       vi:"bằng sáng chế",       example:"She filed a patent for her new battery design.",           synonyms:["copyright","licence","protection"], antonyms:[] },
+          { word:"artificial",   level:"B1", ipa:"/ˌɑːtɪˈfɪʃəl/",  def:"made or produced by humans, not occurring naturally",   vi:"nhân tạo",            example:"Artificial intelligence is transforming healthcare.",       synonyms:["synthetic","man-made","simulated"], antonyms:["natural","organic"] },
+          { word:"obsolete",     level:"C1", ipa:"/ˈɒbsəliːt/",     def:"no longer used or useful because something newer exists",vi:"lỗi thời",           example:"Fax machines have become obsolete in most offices.",       synonyms:["outdated","old-fashioned","defunct"],antonyms:["current","modern"] },
+          { word:"encrypt",      level:"C1", ipa:"/ɪnˈkrɪpt/",      def:"to convert data into a coded form for security",        vi:"mã hóa",              example:"All passwords are encrypted before being stored.",         synonyms:["encode","scramble","secure"],       antonyms:["decrypt","expose"] },
+          { word:"bandwidth",    level:"C1", ipa:"/ˈbændwɪdθ/",     def:"the maximum data transmission capacity of a connection",vi:"băng thông",          example:"Streaming HD video requires high bandwidth.",              synonyms:["capacity","throughput","speed"],    antonyms:[] },
+          { word:"interface",    level:"B2", ipa:"/ˈɪntəfeɪs/",     def:"a surface or system where two things meet or interact", vi:"giao diện",           example:"The new user interface is far more intuitive than before.", synonyms:["platform","system","connection"],  antonyms:[] },
+          { word:"prototype",    level:"B2", ipa:"/ˈprəʊtətaɪp/",  def:"an early model of a product used for testing",          vi:"nguyên mẫu",          example:"Engineers built a prototype to test the new engine design.",synonyms:["model","mock-up","draft"],         antonyms:["final product"] },
         ]
       },
       {
         name:"Research & Discovery",
         words: [
-          { word:"breakthrough",level:"B2", ipa:"/ˈbreɪkθruː/",    def:"an important discovery or development",               vi:"đột phá",             example:"The vaccine was a major breakthrough in medicine.",       synonyms:["discovery","advance","milestone"],antonyms:["setback","failure"] },
-          { word:"empirical",   level:"C1", ipa:"/ɪmˈpɪrɪkəl/",    def:"based on observation and experiment, not just theory",vi:"thực nghiệm",         example:"Empirical evidence is essential in scientific research.",  synonyms:["observed","experimental","factual"],antonyms:["theoretical","speculative"] },
-          { word:"variable",    level:"B2", ipa:"/ˈveəriəbl/",      def:"a factor that can change in an experiment",           vi:"biến số",             example:"Temperature was the key variable in the experiment.",     synonyms:["factor","element","parameter"],  antonyms:["constant","fixed"] },
-          { word:"findings",    level:"B2", ipa:"/ˈfaɪndɪŋz/",      def:"the results or conclusions of research",              vi:"kết quả nghiên cứu",  example:"The findings suggested a link between diet and cancer.",  synonyms:["results","conclusions","data"],  antonyms:[] },
-          { word:"phenomenon",  level:"B2", ipa:"/fɪˈnɒmɪnən/",     def:"an observable fact or event in nature",               vi:"hiện tượng",          example:"The Northern Lights are a stunning natural phenomenon.",  synonyms:["occurrence","event","fact"],     antonyms:[] },
-          { word:"pioneer",     level:"B2", ipa:"/ˌpaɪəˈnɪə/",      def:"the first to explore or develop something new",       vi:"người tiên phong",    example:"Marie Curie was a pioneer in radioactivity research.",    synonyms:["trailblazer","innovator","founder"],antonyms:["follower","imitator"] },
-          { word:"replicate",   level:"C1", ipa:"/ˈreplɪkeɪt/",     def:"to repeat an experiment to verify its results",       vi:"tái lập thí nghiệm",  example:"Other labs failed to replicate the original findings.",   synonyms:["reproduce","repeat","duplicate"], antonyms:["original","unique"] },
-          { word:"profound",    level:"B2", ipa:"/prəˈfaʊnd/",       def:"very great, intense or far-reaching in effect",       vi:"sâu sắc, to lớn",     example:"The discovery had a profound impact on modern medicine.", synonyms:["deep","significant","major"],    antonyms:["superficial","minor"] },
+          { word:"breakthrough", level:"B2", ipa:"/ˈbreɪkθruː/",   def:"an important discovery or development",                 vi:"đột phá",             example:"The vaccine was a major breakthrough in medicine.",        synonyms:["discovery","advance","milestone"],  antonyms:["setback","failure"] },
+          { word:"empirical",    level:"C1", ipa:"/ɪmˈpɪrɪkəl/",   def:"based on observation and experiment, not just theory",  vi:"thực nghiệm",         example:"Empirical evidence is essential in scientific research.",   synonyms:["observed","experimental","factual"],antonyms:["theoretical","speculative"] },
+          { word:"variable",     level:"B2", ipa:"/ˈveəriəbl/",     def:"a factor that can change in an experiment",             vi:"biến số",             example:"Temperature was the key variable in the experiment.",      synonyms:["factor","element","parameter"],     antonyms:["constant","fixed"] },
+          { word:"findings",     level:"B2", ipa:"/ˈfaɪndɪŋz/",     def:"the results or conclusions of research",                vi:"kết quả nghiên cứu",  example:"The findings suggested a link between diet and cancer.",   synonyms:["results","conclusions","data"],     antonyms:[] },
+          { word:"phenomenon",   level:"B2", ipa:"/fɪˈnɒmɪnən/",    def:"an observable fact or event in nature",                 vi:"hiện tượng",          example:"The Northern Lights are a stunning natural phenomenon.",   synonyms:["occurrence","event","fact"],        antonyms:[] },
+          { word:"pioneer",      level:"B2", ipa:"/ˌpaɪəˈnɪə/",     def:"the first to explore or develop something new",         vi:"người tiên phong",    example:"Marie Curie was a pioneer in radioactivity research.",     synonyms:["trailblazer","innovator","founder"],antonyms:["follower","imitator"] },
+          { word:"replicate",    level:"C1", ipa:"/ˈreplɪkeɪt/",    def:"to repeat an experiment to verify its results",         vi:"tái lập thí nghiệm",  example:"Other labs failed to replicate the original findings.",    synonyms:["reproduce","repeat","duplicate"],   antonyms:["original","unique"] },
+          { word:"profound",     level:"B2", ipa:"/prəˈfaʊnd/",      def:"very great, intense or far-reaching in effect",         vi:"sâu sắc, to lớn",     example:"The discovery had a profound impact on modern medicine.",  synonyms:["deep","significant","major"],       antonyms:["superficial","minor"] },
+          { word:"methodology",  level:"C1", ipa:"/ˌmeθəˈdɒlədʒi/", def:"a system of methods used in a field of study",         vi:"phương pháp luận",    example:"The research methodology must be transparent and repeatable.",synonyms:["approach","procedure","framework"],antonyms:[] },
+          { word:"correlation",  level:"C1", ipa:"/ˌkɒrəˈleɪʃən/",  def:"a mutual relationship between two things",             vi:"mối tương quan",      example:"There is a strong correlation between poverty and crime.", synonyms:["relationship","link","connection"], antonyms:["independence","disconnection"] },
+          { word:"specimen",     level:"B2", ipa:"/ˈspesɪmɪn/",     def:"a sample taken for scientific study",                   vi:"mẫu vật",             example:"The scientist examined the soil specimen under a microscope.",synonyms:["sample","example","instance"],    antonyms:[] },
+          { word:"analyse",      level:"B2", ipa:"/ˈænəlaɪz/",       def:"to examine something carefully in detail",              vi:"phân tích",           example:"Researchers analysed the data from 500 participants.",     synonyms:["examine","study","investigate"],    antonyms:["ignore","overlook"] },
         ]
       },
-    ]
+      {
+        name:"Digital & AI",
+        words: [
+          { word:"algorithm",    level:"B2", ipa:"/ˈælɡərɪðəm/",   def:"a step-by-step set of rules for solving a problem",     vi:"thuật toán",          example:"The recommendation algorithm shows content you might like.",synonyms:["procedure","formula","logic"],      antonyms:[] },
+          { word:"neural",       level:"C1", ipa:"/ˈnjʊərəl/",       def:"relating to a network of connected nodes like the brain",vi:"thần kinh, mạng nơ-ron",example:"Neural networks enable machines to recognize faces.",    synonyms:["brain-like","connected","deep"],    antonyms:[] },
+          { word:"dataset",      level:"C1", ipa:"/ˈdeɪtəset/",      def:"a collection of data used for analysis or training",     vi:"bộ dữ liệu",          example:"The AI was trained on a dataset of a million images.",    synonyms:["data collection","database","corpus"],antonyms:[] },
+          { word:"bias",         level:"B2", ipa:"/ˈbaɪəs/",         def:"systematic errors in AI due to flawed training data",    vi:"thiên lệch dữ liệu",  example:"Biased datasets produce discriminatory AI decisions.",     synonyms:["skew","prejudice","error"],         antonyms:["fairness","objectivity"] },
+          { word:"cloud",        level:"B1", ipa:"/klaʊd/",           def:"remote servers on the internet that store and process data",vi:"điện toán đám mây", example:"Most apps now store user data on the cloud.",              synonyms:["server","online storage","network"],antonyms:["local","offline"] },
+          { word:"hack",         level:"B1", ipa:"/hæk/",             def:"to illegally gain access to a computer system",         vi:"tấn công mạng",       example:"Hackers breached the company's database and stole user data.",synonyms:["breach","crack","infiltrate"],    antonyms:["protect","secure"] },
+          { word:"platform",     level:"B1", ipa:"/ˈplætfɔːm/",      def:"a digital system that others build services on",         vi:"nền tảng số",         example:"Social media platforms have billions of daily users.",    synonyms:["system","framework","service"],     antonyms:[] },
+          { word:"augment",      level:"C1", ipa:"/ɔːɡˈment/",        def:"to add to or increase something to improve it",         vi:"tăng cường",          example:"Augmented reality adds digital layers to the real world.", synonyms:["enhance","boost","expand"],         antonyms:["reduce","diminish"] },
+          { word:"autonomous",   level:"C1", ipa:"/ɔːˈtɒnəməs/",     def:"operating independently without human control",          vi:"tự chủ, tự vận hành", example:"Autonomous vehicles can navigate without a human driver.", synonyms:["self-driving","independent","robotic"],antonyms:["manual","controlled"] },
+          { word:"iterate",      level:"C1", ipa:"/ˈɪtəreɪt/",        def:"to repeat a process to improve the result each time",   vi:"lặp lại cải tiến",   example:"Software developers iterate quickly to fix bugs.",         synonyms:["repeat","refine","cycle"],          antonyms:["finalize","halt"] },
+          { word:"latency",      level:"C1", ipa:"/ˈleɪtənsi/",       def:"the delay between a command and a system's response",   vi:"độ trễ",              example:"Low latency is critical for online gaming and live video.", synonyms:["delay","lag","response time"],      antonyms:["speed","immediacy"] },
+          { word:"scalable",     level:"C1", ipa:"/ˈskeɪləbl/",       def:"able to grow easily as demand increases",               vi:"có thể mở rộng",      example:"Cloud infrastructure is highly scalable and cost-effective.",synonyms:["expandable","flexible","adaptable"],antonyms:["rigid","limited"] },
+        ]
+      },
+      {
+        name:"Space & Physics",
+        words: [
+          { word:"orbit",        level:"B1", ipa:"/ˈɔːbɪt/",          def:"the curved path of an object around a planet or star",  vi:"quỹ đạo",             example:"The International Space Station orbits Earth every 90 minutes.",synonyms:["path","trajectory","revolution"],antonyms:[] },
+          { word:"gravity",      level:"B1", ipa:"/ˈɡrævɪti/",        def:"the force that pulls objects toward each other",         vi:"lực hấp dẫn",         example:"Gravity keeps planets in orbit around the sun.",           synonyms:["gravitation","pull","force"],       antonyms:[] },
+          { word:"velocity",     level:"B2", ipa:"/vəˈlɒsɪti/",       def:"the speed of something in a given direction",            vi:"vận tốc",             example:"The rocket reached escape velocity to leave Earth's atmosphere.",synonyms:["speed","rate","pace"],           antonyms:[] },
+          { word:"stellar",      level:"C1", ipa:"/ˈstelə/",           def:"relating to stars; exceptionally good",                  vi:"thuộc về ngôi sao",   example:"The Hubble telescope captures stunning stellar images.",   synonyms:["astronomical","cosmic","galactic"], antonyms:["terrestrial"] },
+          { word:"quantum",      level:"C1", ipa:"/ˈkwɒntəm/",         def:"relating to the smallest discrete unit of energy",       vi:"lượng tử",            example:"Quantum computing could solve problems in seconds.",       synonyms:["subatomic","elementary","discrete"],antonyms:[] },
+          { word:"fusion",       level:"C1", ipa:"/ˈfjuːʒən/",         def:"the process of combining nuclei to release energy",      vi:"phản ứng nhiệt hạch", example:"Nuclear fusion could provide unlimited clean energy.",     synonyms:["combination","merging","joining"],  antonyms:["fission","splitting"] },
+          { word:"radiation",    level:"B2", ipa:"/ˌreɪdiˈeɪʃən/",    def:"energy emitted as waves or particles",                   vi:"bức xạ",              example:"UV radiation from the sun can cause skin cancer.",         synonyms:["emission","rays","energy"],         antonyms:[] },
+          { word:"atmosphere",   level:"B1", ipa:"/ˈætməsfɪə/",       def:"the layer of gases surrounding a planet",                vi:"bầu khí quyển",       example:"Earth's atmosphere protects life from harmful solar rays.", synonyms:["air","troposphere","sky"],          antonyms:[] },
+          { word:"inertia",      level:"C1", ipa:"/ɪˈnɜːʃə/",          def:"the tendency of an object to resist changes in motion",  vi:"quán tính",           example:"Inertia keeps a moving object moving unless force acts on it.",synonyms:["resistance","momentum","mass"],  antonyms:["force","acceleration"] },
+          { word:"molecule",     level:"B2", ipa:"/ˈmɒlɪkjuːl/",      def:"the smallest unit of a chemical compound",               vi:"phân tử",             example:"A water molecule consists of two hydrogen and one oxygen atoms.",synonyms:["particle","compound","atom group"],antonyms:[] },
+          { word:"frequency",    level:"B2", ipa:"/ˈfriːkwənsi/",      def:"the number of waves per second; how often something occurs",vi:"tần số",            example:"Radio stations broadcast at different frequencies.",       synonyms:["rate","wavelength","cycles"],       antonyms:[] },
+          { word:"combustion",   level:"C1", ipa:"/kəmˈbʌstʃən/",     def:"the process of burning that releases heat and light",    vi:"quá trình đốt cháy",  example:"Internal combustion engines power most of today's cars.",  synonyms:["burning","ignition","oxidation"],   antonyms:[] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  8. ARTS & MEDIA
@@ -1581,30 +1707,72 @@ const LIBRARY = [
       {
         name:"Arts & Literature",
         words: [
-          { word:"aesthetic",  level:"C1", ipa:"/iːsˈθetɪk/",      def:"relating to beauty and the appreciation of art",     vi:"thẩm mỹ",             example:"The architect was praised for the aesthetic design.",      synonyms:["artistic","beautiful","tasteful"],antonyms:["ugly","utilitarian"] },
-          { word:"narrative",  level:"B2", ipa:"/ˈnærətɪv/",        def:"a spoken or written account of events; a story",     vi:"câu chuyện, tường thuật",example:"The film has a compelling narrative about family bonds.", synonyms:["story","account","tale"],        antonyms:[] },
-          { word:"genre",      level:"B2", ipa:"/ˈʒɒnrə/",          def:"a category or type of art, music or literature",     vi:"thể loại",            example:"Mystery is her favourite genre of fiction.",              synonyms:["category","type","style"],       antonyms:[] },
-          { word:"portray",    level:"B2", ipa:"/pɔːˈtreɪ/",        def:"to represent someone or something in art or writing", vi:"khắc họa",            example:"The novel portrays life in 19th-century London vividly.", synonyms:["depict","represent","describe"], antonyms:[] },
-          { word:"interpret",  level:"B2", ipa:"/ɪnˈtɜːprɪt/",      def:"to explain the meaning of something",                vi:"diễn giải",           example:"Each reader interprets the poem differently.",            synonyms:["explain","analyse","understand"],antonyms:["misunderstand","confuse"] },
-          { word:"abstract",   level:"B2", ipa:"/ˈæbstrækt/",        def:"existing as ideas rather than concrete things; non-representational art",vi:"trừu tượng",example:"Picasso is known for his abstract style of painting.",  synonyms:["conceptual","theoretical","non-literal"],antonyms:["concrete","literal"] },
-          { word:"vivid",      level:"B2", ipa:"/ˈvɪvɪd/",           def:"producing powerful, clear mental images",            vi:"sinh động, rõ nét",   example:"Her vivid descriptions made the story come to life.",     synonyms:["bright","striking","graphic"],   antonyms:["dull","faint"] },
-          { word:"satirize",   level:"C1", ipa:"/ˈsætɪraɪz/",        def:"to mock or criticise using humour or irony",         vi:"châm biếm",           example:"The cartoon satirizes political corruption effectively.",  synonyms:["mock","ridicule","lampoon"],     antonyms:["praise","celebrate"] },
+          { word:"aesthetic",   level:"C1", ipa:"/iːsˈθetɪk/",      def:"relating to beauty and the appreciation of art",       vi:"thẩm mỹ",             example:"The architect was praised for the aesthetic design.",      synonyms:["artistic","beautiful","tasteful"],  antonyms:["ugly","utilitarian"] },
+          { word:"narrative",   level:"B2", ipa:"/ˈnærətɪv/",        def:"a spoken or written account of events; a story",       vi:"câu chuyện, tường thuật",example:"The film has a compelling narrative about family bonds.", synonyms:["story","account","tale"],           antonyms:[] },
+          { word:"genre",       level:"B2", ipa:"/ˈʒɒnrə/",          def:"a category or type of art, music or literature",       vi:"thể loại",            example:"Mystery is her favourite genre of fiction.",              synonyms:["category","type","style"],          antonyms:[] },
+          { word:"portray",     level:"B2", ipa:"/pɔːˈtreɪ/",        def:"to represent someone or something in art or writing",  vi:"khắc họa",            example:"The novel portrays life in 19th-century London vividly.", synonyms:["depict","represent","describe"],    antonyms:[] },
+          { word:"interpret",   level:"B2", ipa:"/ɪnˈtɜːprɪt/",      def:"to explain the meaning of something",                  vi:"diễn giải",           example:"Each reader interprets the poem differently.",            synonyms:["explain","analyse","understand"],   antonyms:["misunderstand","confuse"] },
+          { word:"abstract",    level:"B2", ipa:"/ˈæbstrækt/",        def:"non-representational; existing as ideas not objects",  vi:"trừu tượng",          example:"Picasso is known for his abstract style of painting.",    synonyms:["conceptual","theoretical","non-literal"],antonyms:["concrete","literal"] },
+          { word:"vivid",       level:"B2", ipa:"/ˈvɪvɪd/",           def:"producing powerful, clear mental images",              vi:"sinh động, rõ nét",   example:"Her vivid descriptions made the story come to life.",     synonyms:["bright","striking","graphic"],      antonyms:["dull","faint"] },
+          { word:"satirize",    level:"C1", ipa:"/ˈsætɪraɪz/",        def:"to mock or criticise using humour or irony",           vi:"châm biếm",           example:"The cartoon satirizes political corruption effectively.",  synonyms:["mock","ridicule","lampoon"],        antonyms:["praise","celebrate"] },
+          { word:"metaphor",    level:"B2", ipa:"/ˈmetəfɔː/",         def:"a figure of speech that compares unlike things",        vi:"ẩn dụ",               example:"Life is a journey is a common metaphor in literature.",   synonyms:["figure of speech","analogy","symbol"],antonyms:["literal statement"] },
+          { word:"imagery",     level:"C1", ipa:"/ˈɪmɪdʒəri/",        def:"visually descriptive language in writing or art",      vi:"hình ảnh ngôn ngữ",   example:"The poet's imagery evoked the smell and sound of the sea.",synonyms:["description","symbolism","visuals"],antonyms:[] },
+          { word:"prose",       level:"B2", ipa:"/prəʊz/",             def:"written language in its ordinary form, not poetry",    vi:"văn xuôi",            example:"Her prose flows beautifully and draws the reader in.",    synonyms:["writing","text","fiction"],         antonyms:["poetry","verse"] },
+          { word:"allegory",    level:"C1", ipa:"/ˈæləɡəri/",         def:"a story with a hidden moral or political meaning",     vi:"truyện ngụ ngôn, ẩn dụ",example:"Animal Farm is a political allegory about Soviet Russia.", synonyms:["fable","parable","symbolism"],      antonyms:["literal story"] },
         ]
       },
       {
         name:"Media & Communication",
         words: [
-          { word:"bias",       level:"B2", ipa:"/ˈbaɪəs/",           def:"an unfair preference for one side or viewpoint",     vi:"thành kiến, thiên vị",example:"Journalists must be aware of their own bias.",            synonyms:["prejudice","partiality","slant"], antonyms:["objectivity","fairness"] },
-          { word:"propaganda", level:"C1", ipa:"/ˌprɒpəˈɡændə/",    def:"information used to promote a political cause",      vi:"tuyên truyền",        example:"The government used propaganda to boost public morale.",  synonyms:["misinformation","spin","rhetoric"],antonyms:["truth","fact"] },
-          { word:"viral",      level:"B1", ipa:"/ˈvaɪrəl/",          def:"spreading rapidly and widely across the internet",   vi:"lan truyền mạng",     example:"The video went viral and got 50 million views overnight.",synonyms:["trending","widespread","popular"],antonyms:["obscure","ignored"] },
-          { word:"credible",   level:"B2", ipa:"/ˈkredɪbl/",          def:"able to be trusted and believed",                    vi:"đáng tin cậy",        example:"Always check if your news source is credible.",           synonyms:["reliable","trustworthy","valid"],antonyms:["unreliable","dubious"] },
-          { word:"broadcast",  level:"B1", ipa:"/ˈbrɔːdkɑːst/",      def:"to transmit a programme on TV, radio or online",     vi:"phát sóng",           example:"The match will be broadcast live on national television.", synonyms:["air","transmit","stream"],       antonyms:[] },
-          { word:"expose",     level:"B2", ipa:"/ɪkˈspəʊz/",          def:"to reveal something hidden or dishonest to the public",vi:"phơi bày, vạch trần",example:"The journalist exposed the politician's secret dealings.", synonyms:["reveal","uncover","disclose"],   antonyms:["hide","conceal"] },
-          { word:"anonymous",  level:"B2", ipa:"/əˈnɒnɪməs/",         def:"not revealing or known by name",                     vi:"ẩn danh",             example:"The whistleblower remained anonymous for safety.",        synonyms:["unnamed","unknown","unidentified"],antonyms:["identified","named"] },
-          { word:"censorship", level:"C1", ipa:"/ˈsensəʃɪp/",         def:"the suppression of speech or media by authorities",  vi:"kiểm duyệt",          example:"Censorship of the press is a sign of authoritarianism.", synonyms:["suppression","control","ban"],   antonyms:["freedom","openness"] },
+          { word:"broadcast",   level:"B1", ipa:"/ˈbrɔːdkɑːst/",     def:"to transmit a programme on TV, radio or online",       vi:"phát sóng",           example:"The match will be broadcast live on national television.", synonyms:["air","transmit","stream"],          antonyms:[] },
+          { word:"viral",       level:"B1", ipa:"/ˈvaɪrəl/",          def:"spreading rapidly and widely across the internet",     vi:"lan truyền mạng",     example:"The video went viral and got 50 million views overnight.", synonyms:["trending","widespread","popular"],  antonyms:["obscure","ignored"] },
+          { word:"credible",    level:"B2", ipa:"/ˈkredɪbl/",          def:"able to be trusted and believed",                      vi:"đáng tin cậy",        example:"Always check if your news source is credible.",            synonyms:["reliable","trustworthy","valid"],   antonyms:["unreliable","dubious"] },
+          { word:"bias",        level:"B2", ipa:"/ˈbaɪəs/",            def:"an unfair preference for one side or viewpoint",       vi:"thành kiến, thiên vị",example:"Journalists must be aware of their own bias.",             synonyms:["prejudice","partiality","slant"],   antonyms:["objectivity","fairness"] },
+          { word:"expose",      level:"B2", ipa:"/ɪkˈspəʊz/",          def:"to reveal something hidden or dishonest to the public",vi:"phơi bày, vạch trần", example:"The journalist exposed the politician's secret dealings.",  synonyms:["reveal","uncover","disclose"],      antonyms:["hide","conceal"] },
+          { word:"anonymous",   level:"B2", ipa:"/əˈnɒnɪməs/",         def:"not revealing or known by name",                       vi:"ẩn danh",             example:"The whistleblower remained anonymous for safety.",         synonyms:["unnamed","unknown","unidentified"], antonyms:["identified","named"] },
+          { word:"propaganda",  level:"C1", ipa:"/ˌprɒpəˈɡændə/",    def:"information used to promote a political cause",         vi:"tuyên truyền",        example:"The government used propaganda to boost public morale.",   synonyms:["misinformation","spin","rhetoric"], antonyms:["truth","fact"] },
+          { word:"censorship",  level:"C1", ipa:"/ˈsensəʃɪp/",         def:"the suppression of speech or media by authorities",    vi:"kiểm duyệt",          example:"Censorship of the press is a sign of authoritarianism.",  synonyms:["suppression","control","ban"],      antonyms:["freedom","openness"] },
+          { word:"clickbait",   level:"B2", ipa:"/ˈklɪkbeɪt/",         def:"content designed to attract clicks using misleading titles",vi:"tiêu đề câu view",  example:"Clickbait headlines often misrepresent the actual story.", synonyms:["sensationalism","bait","provocation"],antonyms:["honest reporting"] },
+          { word:"circulation", level:"C1", ipa:"/ˌsɜːkjʊˈleɪʃən/",  def:"the number of copies of a newspaper sold or distributed",vi:"lượng phát hành",     example:"The newspaper's circulation has fallen due to digital media.",synonyms:["distribution","readership","spread"],antonyms:[] },
+          { word:"commentary",  level:"B2", ipa:"/ˈkɒməntri/",         def:"a spoken or written explanation of events",            vi:"bình luận",           example:"The sports commentary was entertaining and informative.",  synonyms:["narration","analysis","description"],antonyms:[] },
+          { word:"embed",       level:"C1", ipa:"/ɪmˈbed/",             def:"to place content within another medium",               vi:"nhúng vào, cài vào",  example:"The journalist was embedded with the military unit.",      synonyms:["insert","integrate","include"],     antonyms:["remove","separate"] },
         ]
       },
-    ]
+      {
+        name:"Film & Performance",
+        words: [
+          { word:"direct",      level:"A2", ipa:"/dɪˈrekt/",          def:"to control and organize the making of a film or show", vi:"đạo diễn",            example:"She directed her first feature film at age 25.",           synonyms:["helm","lead","oversee"],            antonyms:[] },
+          { word:"script",      level:"B1", ipa:"/skrɪpt/",            def:"the written text of a film, play or broadcast",        vi:"kịch bản",            example:"The script was rewritten three times before filming began.",synonyms:["screenplay","text","dialogue"],     antonyms:[] },
+          { word:"premiere",    level:"B2", ipa:"/ˈpremieə/",          def:"the first public performance of a film or show",        vi:"buổi ra mắt đầu tiên",example:"The film's premiere at Cannes received standing ovations.", synonyms:["debut","opening","launch"],         antonyms:["closing","finale"] },
+          { word:"cinematography",level:"C1",ipa:"/ˌsɪnɪməˈtɒɡrəfi/",def:"the art of filming motion pictures",                  vi:"quay phim nghệ thuật",example:"The cinematography in the film was visually breathtaking.", synonyms:["photography","filming","camera work"],antonyms:[] },
+          { word:"improvise",   level:"C1", ipa:"/ˈɪmprəvaɪz/",       def:"to perform without preparation or a set plan",          vi:"ứng khẩu, ứng biến",  example:"Jazz musicians often improvise during live performances.", synonyms:["ad-lib","make up","extemporise"],   antonyms:["rehearse","plan"] },
+          { word:"sequel",      level:"B2", ipa:"/ˈsiːkwəl/",          def:"a film or book that continues a previous one",          vi:"phần tiếp theo",      example:"The sequel surpassed the original in box office revenue.", synonyms:["follow-up","continuation","part two"],antonyms:["prequel","original"] },
+          { word:"cameo",       level:"C1", ipa:"/ˈkæmiəʊ/",           def:"a small but notable role by a famous person",          vi:"vai khách mời nổi tiếng",example:"The director made a cameo appearance in his own film.",  synonyms:["guest role","appearance","brief role"],antonyms:["lead role"] },
+          { word:"protagonist", level:"C1", ipa:"/prəˈtæɡənɪst/",     def:"the main character in a story or film",                vi:"nhân vật chính",      example:"The protagonist overcomes adversity to find inner peace.", synonyms:["hero","main character","lead"],     antonyms:["antagonist","villain"] },
+          { word:"monologue",   level:"C1", ipa:"/ˈmɒnəlɒɡ/",         def:"a long speech by one performer alone",                  vi:"độc thoại",           example:"Her opening monologue in the play was widely praised.",   synonyms:["soliloquy","speech","address"],     antonyms:["dialogue","conversation"] },
+          { word:"subtitle",    level:"B1", ipa:"/ˈsʌbtaɪtl/",         def:"text shown at the bottom of a screen translating dialogue",vi:"phụ đề",            example:"The foreign film won awards despite relying on subtitles.",synonyms:["caption","translation","text"],     antonyms:[] },
+          { word:"soundtrack",  level:"B1", ipa:"/ˈsaʊndtræk/",       def:"the music recorded for a film or television show",      vi:"nhạc phim",           example:"The film's soundtrack became a number-one album.",         synonyms:["score","music","composition"],      antonyms:[] },
+          { word:"parody",      level:"C1", ipa:"/ˈpærədi/",           def:"a humorous imitation of a work or style",               vi:"nhại lại, phóng tác hài hước",example:"The comedy was a parody of action film clichés.",  synonyms:["satire","spoof","mockery"],         antonyms:["original","tribute"] },
+        ]
+      },
+      {
+        name:"Music & Design",
+        words: [
+          { word:"compose",     level:"B1", ipa:"/kəmˈpəʊz/",         def:"to write a piece of music",                             vi:"sáng tác nhạc",       example:"She composed the symphony when she was only nineteen.",   synonyms:["write","create","arrange"],         antonyms:[] },
+          { word:"tempo",       level:"B2", ipa:"/ˈtempəʊ/",           def:"the speed of a piece of music",                         vi:"nhịp độ âm nhạc",     example:"The conductor set a faster tempo for the final movement.", synonyms:["pace","rhythm","speed"],             antonyms:[] },
+          { word:"harmony",     level:"B2", ipa:"/ˈhɑːməni/",          def:"notes played together to create a pleasing sound",      vi:"hòa âm",              example:"The choir sang in perfect three-part harmony.",            synonyms:["chord","blend","accord"],           antonyms:["discord","dissonance"] },
+          { word:"improvisation",level:"C1",ipa:"/ˌɪmprɒvaɪˈzeɪʃən/",def:"the act of performing without preparation",            vi:"ứng tấu",             example:"Jazz is built around improvisation and spontaneity.",     synonyms:["ad-lib","spontaneity","creation"],  antonyms:["preparation","rehearsal"] },
+          { word:"typography",  level:"C1", ipa:"/taɪˈpɒɡrəfi/",      def:"the art of arranging text for visual appeal",           vi:"thiết kế chữ",        example:"Good typography makes a website easy and pleasant to read.",synonyms:["font design","type","layout"],     antonyms:[] },
+          { word:"palette",     level:"B2", ipa:"/ˈpælɪt/",            def:"the range of colours used in a design or painting",     vi:"bảng màu",            example:"The designer chose a warm palette of reds and oranges.",  synonyms:["colour scheme","range","selection"],antonyms:[] },
+          { word:"motif",       level:"C1", ipa:"/məʊˈtiːf/",           def:"a recurring theme or design element in a work",         vi:"chủ đề lặp lại",      example:"The spider is a recurring motif throughout her paintings.",synonyms:["theme","pattern","symbol"],         antonyms:[] },
+          { word:"contemporary",level:"B2", ipa:"/kənˈtempərəri/",    def:"belonging to the present time; modern",                 vi:"đương đại",           example:"The gallery showcases contemporary art from Vietnam.",    synonyms:["modern","current","present-day"],   antonyms:["classical","traditional"] },
+          { word:"genre",       level:"B2", ipa:"/ˈʒɒnrə/",            def:"a style or category of music, art or film",             vi:"thể loại",            example:"Hip-hop is the most streamed music genre globally.",      synonyms:["style","category","type"],          antonyms:[] },
+          { word:"acoustics",   level:"C1", ipa:"/əˈkuːstɪks/",        def:"the properties of a space for sound quality",           vi:"âm học",              example:"The concert hall was designed with excellent acoustics.",  synonyms:["sound quality","resonance"],         antonyms:[] },
+          { word:"dissonance",  level:"C1", ipa:"/ˈdɪsənəns/",         def:"harsh, clashing combination of sounds",                 vi:"sự bất hòa âm",       example:"The composer used dissonance to create tension in the piece.",synonyms:["discord","clash","noise"],        antonyms:["harmony","consonance"] },
+          { word:"rendition",   level:"C1", ipa:"/renˈdɪʃən/",         def:"a performance or interpretation of a piece",            vi:"cách diễn giải, trình tấu",example:"Her rendition of the classic song brought tears to many.", synonyms:["performance","interpretation","version"],antonyms:[] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  9. TRAVEL & URBAN
@@ -1616,30 +1784,72 @@ const LIBRARY = [
       {
         name:"Tourism & Travel",
         words: [
-          { word:"itinerary",     level:"C1", ipa:"/aɪˈtɪnərəri/",      def:"a detailed plan or route for a journey",          vi:"lịch trình",          example:"The tour guide handed out a full itinerary for the trip.", synonyms:["schedule","plan","route"],       antonyms:[] },
-          { word:"accommodation", level:"B1", ipa:"/əˌkɒməˈdeɪʃən/",    def:"a place where someone can stay or live",          vi:"chỗ ở",               example:"The hotel accommodation was comfortable and affordable.",  synonyms:["lodging","housing","dwelling"],  antonyms:[] },
-          { word:"exotic",        level:"B2", ipa:"/ɪɡˈzɒtɪk/",          def:"originating from a distant, unusual place",       vi:"kỳ lạ, xa lạ",        example:"The market sold exotic fruits from Southeast Asia.",       synonyms:["foreign","unusual","unfamiliar"],antonyms:["ordinary","local","familiar"] },
-          { word:"heritage",      level:"B2", ipa:"/ˈherɪtɪdʒ/",          def:"traditions and culture passed down from the past",vi:"di sản",              example:"The temple is a UNESCO World Heritage site.",             synonyms:["legacy","tradition","culture"],  antonyms:[] },
-          { word:"navigate",      level:"B2", ipa:"/ˈnævɪɡeɪt/",          def:"to find the correct route to a destination",     vi:"điều hướng",          example:"It's hard to navigate the city without a map.",           synonyms:["travel","journey","direct"],     antonyms:[] },
-          { word:"nomadic",       level:"C1", ipa:"/nəʊˈmædɪk/",          def:"moving from place to place without a fixed home", vi:"du mục",              example:"Some tribes still live a nomadic lifestyle.",             synonyms:["wandering","roaming","travelling"],antonyms:["settled","sedentary"] },
-          { word:"currency",      level:"B1", ipa:"/ˈkʌrənsi/",            def:"the system of money used in a particular country",vi:"tiền tệ",             example:"You should exchange currency before travelling abroad.",   synonyms:["money","cash","exchange"],       antonyms:[] },
-          { word:"souvenir",      level:"A2", ipa:"/ˌsuːvəˈnɪə/",          def:"an object bought to remember a trip or event",    vi:"đồ lưu niệm",         example:"She brought back a souvenir magnet from every country.",  synonyms:["memento","keepsake","gift"],     antonyms:[] },
+          { word:"souvenir",      level:"A2", ipa:"/ˌsuːvəˈnɪə/",         def:"an object bought to remember a trip or event",       vi:"đồ lưu niệm",         example:"She brought back a souvenir magnet from every country.",   synonyms:["memento","keepsake","gift"],         antonyms:[] },
+          { word:"currency",      level:"B1", ipa:"/ˈkʌrənsi/",            def:"the system of money used in a particular country",   vi:"tiền tệ",             example:"You should exchange currency before travelling abroad.",   synonyms:["money","cash","exchange"],           antonyms:[] },
+          { word:"accommodation", level:"B1", ipa:"/əˌkɒməˈdeɪʃən/",      def:"a place where someone can stay or live",             vi:"chỗ ở",               example:"The hotel accommodation was comfortable and affordable.",  synonyms:["lodging","housing","dwelling"],      antonyms:[] },
+          { word:"exotic",        level:"B2", ipa:"/ɪɡˈzɒtɪk/",            def:"originating from a distant, unusual place",           vi:"kỳ lạ, xa lạ",        example:"The market sold exotic fruits from Southeast Asia.",       synonyms:["foreign","unusual","unfamiliar"],   antonyms:["ordinary","local","familiar"] },
+          { word:"heritage",      level:"B2", ipa:"/ˈherɪtɪdʒ/",            def:"traditions and culture passed down from the past",   vi:"di sản",              example:"The temple is a UNESCO World Heritage site.",             synonyms:["legacy","tradition","culture"],     antonyms:[] },
+          { word:"navigate",      level:"B2", ipa:"/ˈnævɪɡeɪt/",            def:"to find the correct route to a destination",         vi:"điều hướng",          example:"It's hard to navigate the city without a map.",           synonyms:["travel","journey","direct"],        antonyms:[] },
+          { word:"itinerary",     level:"C1", ipa:"/aɪˈtɪnərəri/",          def:"a detailed plan or route for a journey",             vi:"lịch trình",          example:"The tour guide handed out a full itinerary for the trip.", synonyms:["schedule","plan","route"],          antonyms:[] },
+          { word:"nomadic",       level:"C1", ipa:"/nəʊˈmædɪk/",            def:"moving from place to place without a fixed home",    vi:"du mục",              example:"Some tribes still live a nomadic lifestyle.",             synonyms:["wandering","roaming","travelling"], antonyms:["settled","sedentary"] },
+          { word:"excursion",     level:"B2", ipa:"/ɪkˈskɜːʃən/",           def:"a short journey or trip for pleasure",               vi:"chuyến đi ngắn",      example:"The cruise included a free excursion to an island village.",synonyms:["trip","outing","expedition"],       antonyms:[] },
+          { word:"backpack",      level:"B1", ipa:"/ˈbækpæk/",               def:"to travel with minimal luggage and low budget",      vi:"du lịch ba lô",       example:"He backpacked across Southeast Asia for three months.",    synonyms:["trek","hike","travel cheaply"],     antonyms:[] },
+          { word:"layover",       level:"B2", ipa:"/ˈleɪˌəʊvə/",            def:"a stop between flights at an intermediate point",    vi:"thời gian chờ đổi chuyến",example:"She had a six-hour layover in Dubai on the way to London.",synonyms:["stopover","transit","connection"],antonyms:["direct flight","nonstop"] },
+          { word:"visa",          level:"A2", ipa:"/ˈviːzə/",                def:"an official permit to enter or leave a country",     vi:"thị thực",            example:"She needed a visa to enter the country for more than 30 days.",synonyms:["permit","authorization","pass"],  antonyms:[] },
         ]
       },
       {
         name:"Urban Life",
         words: [
-          { word:"commute",       level:"B2", ipa:"/kəˈmjuːt/",           def:"to travel regularly between home and work",       vi:"đi làm hằng ngày",   example:"He commutes two hours each day by train.",                synonyms:["travel","journey","shuttle"],    antonyms:[] },
-          { word:"infrastructure",level:"B2", ipa:"/ˈɪnfrəˌstrʌktʃə/",   def:"the basic systems a city needs to function",      vi:"cơ sở hạ tầng",      example:"Poor infrastructure slows economic development.",         synonyms:["systems","facilities","network"],antonyms:[] },
-          { word:"congestion",    level:"B2", ipa:"/kənˈdʒestʃən/",        def:"too many vehicles causing slow movement",         vi:"tắc nghẽn",           example:"Rush-hour congestion adds an hour to most commutes.",     synonyms:["traffic jam","gridlock","delay"], antonyms:["flow","clearance"] },
-          { word:"suburb",        level:"B1", ipa:"/ˈsʌbɜːb/",             def:"a residential area outside a city centre",        vi:"vùng ngoại ô",        example:"Many families move to the suburbs for more space.",       synonyms:["outskirts","residential area","commuter belt"],antonyms:["city centre","downtown"] },
-          { word:"pedestrian",    level:"B1", ipa:"/pəˈdestriən/",          def:"a person who is walking, especially in a city",   vi:"người đi bộ",         example:"The new bridge is for pedestrians and cyclists only.",    synonyms:["walker","passer-by","foot traveller"],antonyms:["motorist","driver"] },
-          { word:"renovate",      level:"B2", ipa:"/ˈrenəveɪt/",            def:"to repair and improve an old building",           vi:"cải tạo, sửa chữa",  example:"The city is renovating its ageing public housing estates.", synonyms:["restore","refurbish","upgrade"], antonyms:["demolish","neglect"] },
-          { word:"metropolitan",  level:"C1", ipa:"/ˌmetrəˈpɒlɪtən/",      def:"relating to or characteristic of a large city",   vi:"thuộc đô thị lớn",   example:"Tokyo is one of the world's great metropolitan areas.",   synonyms:["urban","city","cosmopolitan"],   antonyms:["rural","provincial"] },
-          { word:"densely",       level:"B2", ipa:"/ˈdensli/",               def:"with many people or things packed closely together",vi:"dày đặc",           example:"Hong Kong is one of the most densely populated cities.",  synonyms:["thickly","closely","tightly"],   antonyms:["sparsely","thinly"] },
+          { word:"suburb",        level:"B1", ipa:"/ˈsʌbɜːb/",             def:"a residential area outside a city centre",           vi:"vùng ngoại ô",        example:"Many families move to the suburbs for more space.",        synonyms:["outskirts","residential area","commuter belt"],antonyms:["city centre","downtown"] },
+          { word:"pedestrian",    level:"B1", ipa:"/pəˈdestriən/",          def:"a person who is walking, especially in a city",      vi:"người đi bộ",         example:"The new bridge is for pedestrians and cyclists only.",     synonyms:["walker","passer-by","foot traveller"],antonyms:["motorist","driver"] },
+          { word:"commute",       level:"B2", ipa:"/kəˈmjuːt/",             def:"to travel regularly between home and work",           vi:"đi làm hằng ngày",   example:"He commutes two hours each day by train.",                synonyms:["travel","journey","shuttle"],       antonyms:[] },
+          { word:"congestion",    level:"B2", ipa:"/kənˈdʒestʃən/",          def:"too many vehicles causing slow movement",             vi:"tắc nghẽn",           example:"Rush-hour congestion adds an hour to most commutes.",      synonyms:["traffic jam","gridlock","delay"],   antonyms:["flow","clearance"] },
+          { word:"infrastructure",level:"B2", ipa:"/ˈɪnfrəˌstrʌktʃə/",     def:"the basic systems a city needs to function",          vi:"cơ sở hạ tầng",       example:"Poor infrastructure slows economic development.",          synonyms:["systems","facilities","network"],   antonyms:[] },
+          { word:"renovate",      level:"B2", ipa:"/ˈrenəveɪt/",              def:"to repair and improve an old building",               vi:"cải tạo, sửa chữa",  example:"The city is renovating its ageing public housing estates.", synonyms:["restore","refurbish","upgrade"],    antonyms:["demolish","neglect"] },
+          { word:"densely",       level:"B2", ipa:"/ˈdensli/",                def:"with many people or things packed closely together", vi:"dày đặc",             example:"Hong Kong is one of the most densely populated cities.",   synonyms:["thickly","closely","tightly"],      antonyms:["sparsely","thinly"] },
+          { word:"metropolitan",  level:"C1", ipa:"/ˌmetrəˈpɒlɪtən/",        def:"relating to or characteristic of a large city",       vi:"thuộc đô thị lớn",   example:"Tokyo is one of the world's great metropolitan areas.",    synonyms:["urban","city","cosmopolitan"],      antonyms:["rural","provincial"] },
+          { word:"gentrification",level:"C1", ipa:"/ˌdʒentrɪfɪˈkeɪʃən/",   def:"renovation of urban areas raising property values",  vi:"quý tộc hóa đô thị", example:"Gentrification has priced many long-time residents out.",  synonyms:["urban renewal","development","renovation"],antonyms:["decline","decay"] },
+          { word:"zoning",        level:"C1", ipa:"/ˈzəʊnɪŋ/",               def:"dividing land into areas with specific permitted uses",vi:"phân vùng quy hoạch",example:"Zoning laws separate residential from industrial land.",   synonyms:["planning","regulation","designation"],antonyms:[] },
+          { word:"amenity",       level:"C1", ipa:"/əˈmiːnɪti/",              def:"a useful or desirable feature of a place",           vi:"tiện ích",            example:"The apartment is close to all local amenities.",           synonyms:["facility","service","convenience"],antonyms:[] },
+          { word:"walkable",      level:"B2", ipa:"/ˈwɔːkəbl/",              def:"designed for easy access on foot",                    vi:"dễ đi bộ",            example:"A walkable city reduces car dependency significantly.",    synonyms:["pedestrian-friendly","accessible"],  antonyms:["car-dependent","sprawling"] },
         ]
       },
-    ]
+      {
+        name:"Culture & Customs",
+        words: [
+          { word:"tradition",     level:"B1", ipa:"/trəˈdɪʃən/",            def:"a long-established custom passed down through generations",vi:"truyền thống",      example:"The lantern festival is a beloved Vietnamese tradition.",  synonyms:["custom","practice","ritual"],       antonyms:["innovation","change"] },
+          { word:"ritual",        level:"B2", ipa:"/ˈrɪtʃuəl/",              def:"a ceremony performed as part of a religion or culture",vi:"nghi lễ",            example:"The wedding ritual lasted three days in the local culture.",synonyms:["ceremony","rite","tradition"],      antonyms:[] },
+          { word:"etiquette",     level:"C1", ipa:"/ˈetɪkɪt/",               def:"the customary rules of polite social behaviour",      vi:"phép tắc, lễ nghi",  example:"Understanding local etiquette prevents accidental offence.",synonyms:["manners","protocol","courtesy"],   antonyms:["rudeness","impropriety"] },
+          { word:"hospitality",   level:"B2", ipa:"/ˌhɒspɪˈtælɪti/",        def:"welcoming and generously entertaining guests",        vi:"lòng hiếu khách",    example:"Vietnamese hospitality is famous throughout the world.",   synonyms:["warmth","welcome","generosity"],    antonyms:["coldness","hostility"] },
+          { word:"indigenous",    level:"C1", ipa:"/ɪnˈdɪdʒɪnəs/",           def:"originating naturally in a particular region",        vi:"bản địa, thổ dân",   example:"Indigenous communities preserve unique cultural knowledge.",synonyms:["native","aboriginal","local"],     antonyms:["foreign","imported"] },
+          { word:"dialect",       level:"B2", ipa:"/ˈdaɪəlekt/",              def:"a regional variety of a language",                    vi:"phương ngữ",          example:"The northern dialect is distinct from southern Vietnamese.", synonyms:["accent","vernacular","variety"],   antonyms:["standard","formal language"] },
+          { word:"pilgrimage",    level:"C1", ipa:"/ˈpɪlɡrɪmɪdʒ/",           def:"a journey to a place of religious significance",      vi:"hành hương",          example:"Millions make the pilgrimage to Mecca each year.",         synonyms:["journey","quest","voyage"],         antonyms:[] },
+          { word:"folklore",      level:"B2", ipa:"/ˈfəʊklɔː/",               def:"traditional stories, beliefs and customs of a community",vi:"văn hóa dân gian", example:"Folklore explains natural events through mythical creatures.",synonyms:["legend","myth","tradition"],       antonyms:[] },
+          { word:"assimilate",    level:"C1", ipa:"/əˈsɪmɪleɪt/",             def:"to fully adopt the customs of a new culture",         vi:"đồng hóa",            example:"Immigrants gradually assimilate into their host country.", synonyms:["integrate","adapt","absorb"],       antonyms:["reject","isolate"] },
+          { word:"taboo",         level:"C1", ipa:"/təˈbuː/",                  def:"a social or cultural restriction against something",  vi:"điều cấm kỵ",         example:"Discussing money is considered taboo in some cultures.",  synonyms:["forbidden","prohibited","off-limits"],antonyms:["acceptable","encouraged"] },
+          { word:"multicultural", level:"B2", ipa:"/ˌmʌltɪˈkʌltʃərəl/",     def:"containing or including several different cultures",   vi:"đa văn hóa",          example:"London is one of the world's most multicultural cities.",  synonyms:["diverse","cosmopolitan","pluralistic"],antonyms:["monocultural","homogeneous"] },
+          { word:"cuisine",       level:"B1", ipa:"/kwɪˈziːn/",               def:"a style of cooking from a particular country",        vi:"ẩm thực đặc trưng",  example:"French cuisine is famous worldwide for its sophistication.",synonyms:["food","cooking","gastronomy"],     antonyms:[] },
+        ]
+      },
+      {
+        name:"Transport & Mobility",
+        words: [
+          { word:"transit",       level:"B2", ipa:"/ˈtrænzɪt/",              def:"the movement of people or goods from one place to another",vi:"quá cảnh, vận chuyển",example:"The city's rapid transit system carries millions daily.", synonyms:["transport","passage","travel"],     antonyms:[] },
+          { word:"emissions",     level:"B2", ipa:"/ɪˈmɪʃənz/",              def:"gases released into the atmosphere by vehicles",      vi:"khí thải",            example:"Electric cars produce zero direct emissions.",             synonyms:["exhaust","pollution","discharge"],  antonyms:["absorption","capture"] },
+          { word:"sustainable",   level:"B2", ipa:"/səˈsteɪnəbl/",           def:"able to continue without damaging the environment",   vi:"bền vững",            example:"Cycling is a sustainable way to travel short distances.",  synonyms:["eco-friendly","green","viable"],    antonyms:["wasteful","destructive"] },
+          { word:"congestion",    level:"B2", ipa:"/kənˈdʒestʃən/",          def:"excessive crowding that slows traffic flow",          vi:"ùn tắc giao thông",   example:"Congestion pricing reduces traffic in city centres.",      synonyms:["gridlock","jam","bottleneck"],      antonyms:["flow","clearance"] },
+          { word:"logistic",      level:"C1", ipa:"/ləˈdʒɪstɪk/",            def:"relating to the planning of transportation and supply", vi:"hậu cần, vận tải",   example:"Logistic challenges delayed the delivery by two weeks.",  synonyms:["operational","organizational","supply"],antonyms:[] },
+          { word:"autonomous",    level:"C1", ipa:"/ɔːˈtɒnəməs/",            def:"self-operating without human control",                vi:"tự hành",             example:"Autonomous buses are being tested in several cities.",    synonyms:["self-driving","robotic","independent"],antonyms:["manual","human-operated"] },
+          { word:"pedestrianize", level:"C1", ipa:"/pəˈdestriənaɪz/",        def:"to convert a road into a pedestrian-only zone",       vi:"đường dành cho người đi bộ",example:"The city centre was pedestrianized to reduce pollution.",synonyms:["close to traffic","convert"],       antonyms:[] },
+          { word:"hyperloop",     level:"C1", ipa:"/ˈhaɪpəluːp/",            def:"a high-speed transport system using tubes and pods",   vi:"đường ống siêu tốc",  example:"A hyperloop could travel from LA to San Francisco in 35 minutes.",synonyms:["tube transport","vacuum train"],antonyms:[] },
+          { word:"carpool",       level:"B2", ipa:"/ˈkɑːpuːl/",              def:"sharing a private car journey with others",            vi:"đi chung xe",         example:"Carpooling reduces both traffic and carbon emissions.",    synonyms:["ride-share","lift-share"],          antonyms:["solo driving"] },
+          { word:"intermodal",    level:"C1", ipa:"/ˌɪntəˈməʊdəl/",          def:"using more than one mode of transport on a journey",  vi:"đa phương thức",      example:"Intermodal hubs combine train, bus and bike facilities.",  synonyms:["multi-modal","combined transport"],  antonyms:["single-mode"] },
+          { word:"commuter",      level:"B2", ipa:"/kəˈmjuːtə/",             def:"a person who regularly travels to work",              vi:"người đi làm xa nhà", example:"The new rail line benefits thousands of daily commuters.",  synonyms:["traveller","passenger","daily rider"],antonyms:[] },
+          { word:"harbour",       level:"B1", ipa:"/ˈhɑːbə/",                def:"a place on the coast where ships dock",               vi:"cảng, bến cảng",      example:"The cruise ship entered the harbour at sunrise.",          synonyms:["port","dock","marina"],             antonyms:[] },
+        ]
+      },
+    ],
   },
   // ──────────────────────────────────────────
   //  10. FOOD & LIFESTYLE
@@ -1650,142 +1860,72 @@ const LIBRARY = [
     topics: [
       {
         name: "Food & Taste",
-    words: [
-      {
-        word: "savory", level: "B2", ipa: "/ˈseɪvəri/",
-        def: "having a strong, pleasant salty or spicy taste",
-        vi: "mặn mà, đậm đà",
-        example: "The savory soup warmed us up on a cold day.",
-        synonyms: ["flavorful", "tasty", "seasoned"],
-        antonyms: ["bland", "sweet"],
+        words: [
+          { word:"bitter",      level:"A2", ipa:"/ˈbɪtə/",         def:"having a sharp, unpleasant taste",                    vi:"đắng",                example:"Black coffee has a bitter taste without sugar.",           synonyms:["sharp","harsh","acrid"],            antonyms:["sweet","sugary"] },
+          { word:"crispy",      level:"B1", ipa:"/ˈkrɪspi/",       def:"pleasantly firm and making a crunching sound",         vi:"giòn rụm",            example:"Nothing beats a plate of crispy fried chicken.",          synonyms:["crunchy","crisp","brittle"],        antonyms:["soft","soggy"] },
+          { word:"tender",      level:"B1", ipa:"/ˈtendə/",        def:"soft and easy to cut or chew",                         vi:"mềm, non",            example:"The slow-cooked beef was so tender it fell apart.",        synonyms:["soft","juicy","delicate"],          antonyms:["tough","chewy"] },
+          { word:"savory",      level:"B2", ipa:"/ˈseɪvəri/",      def:"having a strong, pleasant salty or spicy taste",       vi:"mặn mà, đậm đà",      example:"The savory soup warmed us up on a cold day.",             synonyms:["flavorful","tasty","seasoned"],     antonyms:["bland","sweet"] },
+          { word:"bland",       level:"B2", ipa:"/blænd/",          def:"lacking strong flavour or interesting qualities",      vi:"nhạt nhẽo, vô vị",    example:"The hospital food was bland and unappealing.",            synonyms:["tasteless","flat","dull"],          antonyms:["spicy","flavorful"] },
+          { word:"succulent",   level:"C1", ipa:"/ˈsʌkjʊlənt/",   def:"tender, juicy and full of flavour",                    vi:"ngọt nước, mọng nước",example:"The succulent roast chicken was the highlight of the meal.",synonyms:["juicy","tender","moist"],           antonyms:["dry","tough"] },
+          { word:"pungent",     level:"C1", ipa:"/ˈpʌndʒənt/",    def:"having a very strong, sharp smell or taste",           vi:"hăng, nồng nặc",      example:"The pungent smell of garlic filled the kitchen.",         synonyms:["strong","sharp","acrid"],           antonyms:["mild","faint"] },
+          { word:"zesty",       level:"C1", ipa:"/ˈzesti/",        def:"having a bright, exciting, sharp flavour",             vi:"thơm cay, kích thích vị giác",example:"The zesty lemon dressing made the salad refreshing.",synonyms:["tangy","lively","sharp"],           antonyms:["bland","dull"] },
+          { word:"tangy",       level:"C1", ipa:"/ˈtæŋi/",        def:"having a sharp, slightly sour taste or smell",         vi:"chua chua, the the",   example:"She loved the tangy taste of tamarind candy.",           synonyms:["sharp","sour","tart"],              antonyms:["sweet","mild"] },
+          { word:"aromatic",    level:"B2", ipa:"/ˌærəˈmætɪk/",   def:"having a pleasant, noticeable smell",                  vi:"thơm nức",            example:"The aromatic herbs gave the dish a wonderful fragrance.", synonyms:["fragrant","scented","spiced"],       antonyms:["odourless","bland"] },
+          { word:"palate",      level:"C1", ipa:"/ˈpælɪt/",        def:"a person's ability to taste and appreciate food",      vi:"khẩu vị",             example:"She has a refined palate and can detect subtle flavours.", synonyms:["taste","discernment","preference"], antonyms:[] },
+          { word:"fermented",   level:"B2", ipa:"/fəˈmentɪd/",    def:"preserved and transformed through microbial action",    vi:"lên men",             example:"Kimchi and yoghurt are popular fermented foods worldwide.", synonyms:["cultured","cured","aged"],          antonyms:["fresh","raw"] },
+        ]
       },
       {
-        word: "bland", level: "B2", ipa: "/blænd/",
-        def: "lacking strong flavour or interesting qualities",
-        vi: "nhạt nhẽo, vô vị",
-        example: "The hospital food was bland and unappealing.",
-        synonyms: ["tasteless", "flat", "dull"],
-        antonyms: ["spicy", "flavorful"],
+        name: "Everyday Actions",
+        words: [
+          { word:"whisper",     level:"A2", ipa:"/ˈwɪspə/",        def:"to speak very quietly so only nearby people can hear", vi:"thì thầm, nói khẽ",   example:"They whispered so they wouldn't wake the baby.",          synonyms:["murmur","mutter","breathe"],        antonyms:["shout","yell"] },
+          { word:"vanish",      level:"B1", ipa:"/ˈvænɪʃ/",        def:"to disappear suddenly and completely",                 vi:"biến mất đột ngột",   example:"The magician made the rabbit vanish.",                    synonyms:["disappear","fade","evaporate"],     antonyms:["appear","emerge"] },
+          { word:"wander",      level:"B1", ipa:"/ˈwɒndə/",        def:"to walk slowly without a fixed destination",           vi:"lang thang, đi lơ đãng",example:"We wandered through the old streets for hours.",          synonyms:["roam","drift","stroll"],            antonyms:["rush","march"] },
+          { word:"stumble",     level:"B1", ipa:"/ˈstʌmbəl/",      def:"to trip and almost fall",                              vi:"vấp ngã, loạng choạng",example:"She stumbled on the loose cobblestones.",               synonyms:["trip","stagger","falter"],          antonyms:["stride","glide"] },
+          { word:"shiver",      level:"B1", ipa:"/ˈʃɪvə/",         def:"to shake slightly because of cold or fear",            vi:"run rẩy, rùng mình",  example:"She shivered in the cold night air.",                     synonyms:["tremble","quiver","shake"],         antonyms:["relax","steady"] },
+          { word:"devour",      level:"B2", ipa:"/dɪˈvaʊə/",       def:"to eat something quickly and eagerly",                 vi:"ăn ngấu nghiến",      example:"He devoured the entire pizza in minutes.",                synonyms:["gobble","wolf","consume"],          antonyms:["nibble","pick at"] },
+          { word:"glare",       level:"B2", ipa:"/ɡleə/",           def:"to stare at someone in an angry or fierce way",        vi:"nhìn trừng trừng",    example:"He glared at the driver who cut in front of him.",        synonyms:["scowl","stare","glower"],          antonyms:["smile","beam"] },
+          { word:"linger",      level:"C1", ipa:"/ˈlɪŋɡə/",        def:"to stay somewhere longer than expected",               vi:"nán lại, lưu lại",    example:"The smell of her perfume lingered in the room.",          synonyms:["loiter","dawdle","remain"],         antonyms:["rush","leave"] },
+          { word:"savour",      level:"C1", ipa:"/ˈseɪvə/",        def:"to enjoy something slowly and fully",                  vi:"thưởng thức từng chút",example:"She savoured every bite of the dessert.",               synonyms:["enjoy","relish","appreciate"],      antonyms:["rush","gobble"] },
+          { word:"clutch",      level:"B2", ipa:"/klʌtʃ/",          def:"to hold something tightly",                            vi:"nắm chặt, cầm chặt",  example:"She clutched her bag tightly in the busy market.",        synonyms:["grip","grasp","seize"],             antonyms:["release","drop"] },
+          { word:"scramble",    level:"B2", ipa:"/ˈskræmbəl/",     def:"to move quickly and carelessly",                       vi:"leo trèo vội vã",     example:"Children scrambled up the hill to catch the kite.",       synonyms:["clamber","rush","hurry"],           antonyms:["stroll","amble"] },
+          { word:"soothe",      level:"B2", ipa:"/suːð/",           def:"to calm or relieve pain or distress",                  vi:"xoa dịu, làm dịu đi", example:"A warm drink can soothe a sore throat.",                  synonyms:["calm","comfort","ease"],            antonyms:["irritate","agitate"] },
+        ]
       },
       {
-        word: "pungent", level: "C1", ipa: "/ˈpʌndʒənt/",
-        def: "having a very strong, sharp smell or taste",
-        vi: "hăng, nồng nặc",
-        example: "The pungent smell of garlic filled the kitchen.",
-        synonyms: ["strong", "sharp", "acrid"],
-        antonyms: ["mild", "faint"],
+        name: "Cooking & Nutrition",
+        words: [
+          { word:"ingredient",  level:"A2", ipa:"/ɪnˈɡriːdiənt/",  def:"one of the items used to make a dish",                vi:"nguyên liệu",         example:"The secret ingredient in her soup was fish sauce.",       synonyms:["component","element","item"],       antonyms:[] },
+          { word:"simmer",      level:"B2", ipa:"/ˈsɪmə/",          def:"to cook gently just below boiling point",              vi:"đun nhỏ lửa",         example:"Simmer the sauce for 20 minutes to deepen the flavour.",  synonyms:["boil gently","cook slowly","stew"],antonyms:["boil","fry"] },
+          { word:"marinate",    level:"B2", ipa:"/ˈmærɪneɪt/",     def:"to soak food in a flavoured liquid before cooking",    vi:"ướp gia vị",          example:"Marinate the chicken overnight for a richer taste.",      synonyms:["soak","season","steep"],           antonyms:[] },
+          { word:"garnish",     level:"B2", ipa:"/ˈɡɑːnɪʃ/",       def:"to decorate food with additional ingredients",         vi:"trang trí món ăn",    example:"The chef garnished the dish with fresh herbs and lemon.", synonyms:["decorate","adorn","top"],           antonyms:[] },
+          { word:"portion",     level:"B1", ipa:"/ˈpɔːʃən/",        def:"an amount of food served to one person",               vi:"khẩu phần",           example:"Restaurant portions have grown much larger over the years.",synonyms:["serving","amount","share"],        antonyms:[] },
+          { word:"nutritious",  level:"B2", ipa:"/njuːˈtrɪʃəs/",   def:"containing vitamins and minerals for good health",     vi:"bổ dưỡng",            example:"A nutritious breakfast gives you energy for the whole day.",synonyms:["healthy","wholesome","nourishing"],antonyms:["junk","unhealthy"] },
+          { word:"calorie",     level:"B1", ipa:"/ˈkæləri/",        def:"a unit of energy value of food",                       vi:"calo",                example:"This dessert has over 600 calories per serving.",         synonyms:["energy","kilojoule"],               antonyms:[] },
+          { word:"fermentation",level:"C1", ipa:"/ˌfɜːmenˈteɪʃən/",def:"breakdown of food by bacteria producing acid or alcohol",vi:"quá trình lên men",  example:"Fermentation is essential to making cheese, beer and kimchi.",synonyms:["culturing","brewing","curing"],   antonyms:[] },
+          { word:"saute",       level:"B2", ipa:"/ˈsəʊteɪ/",        def:"to fry quickly in a little oil over high heat",        vi:"xào qua lửa lớn",    example:"Saute the onions until golden before adding the tomatoes.",synonyms:["fry","stir-fry","brown"],         antonyms:["simmer","steam"] },
+          { word:"gluten",      level:"B2", ipa:"/ˈɡluːtən/",       def:"a protein found in wheat that some people cannot tolerate",vi:"gluten",            example:"Many restaurants now offer gluten-free menu options.",    synonyms:["wheat protein"],                    antonyms:[] },
+          { word:"cuisine",     level:"B1", ipa:"/kwɪˈziːn/",       def:"a style of cooking typical of a country or region",    vi:"ẩm thực đặc trưng",  example:"Vietnamese cuisine is celebrated worldwide for its freshness.",synonyms:["food","cooking","gastronomy"],   antonyms:[] },
+          { word:"umami",       level:"C1", ipa:"/uːˈmɑːmi/",       def:"a savoury, rich taste that is one of the five basic tastes",vi:"vị umami (vị ngọt thịt)",example:"Fish sauce and soy sauce are packed with umami.",       synonyms:["savoury","meaty","rich"],           antonyms:[] },
+        ]
       },
       {
-        word: "zesty", level: "C1", ipa: "/ˈzesti/",
-        def: "having a bright, exciting, sharp flavour",
-        vi: "cay thơm, có hương vị đặc trưng",
-        example: "The zesty lemon dressing made the salad refreshing.",
-        synonyms: ["tangy", "lively", "sharp"],
-        antonyms: ["bland", "dull"],
+        name: "Wellbeing & Habits",
+        words: [
+          { word:"routine",     level:"A2", ipa:"/ruːˈtiːn/",       def:"a regular series of activities done in a fixed order",  vi:"thói quen hằng ngày", example:"A healthy morning routine sets a positive tone for the day.",synonyms:["habit","schedule","pattern"],      antonyms:["irregularity","chaos"] },
+          { word:"leisure",     level:"B1", ipa:"/ˈleʒə/",          def:"free time for relaxation and enjoyment",               vi:"thời gian rảnh rỗi",  example:"She spends her leisure time painting and reading.",        synonyms:["free time","recreation","rest"],    antonyms:["work","duty"] },
+          { word:"hygiene",     level:"B1", ipa:"/ˈhaɪdʒiːn/",      def:"practices that maintain health and cleanliness",        vi:"vệ sinh",             example:"Good hand hygiene prevents the spread of disease.",       synonyms:["cleanliness","sanitation","health"],antonyms:["dirtiness","contamination"] },
+          { word:"indulge",     level:"C1", ipa:"/ɪnˈdʌldʒ/",      def:"to allow yourself to enjoy something pleasurable",      vi:"thỏa sức tận hưởng",  example:"She occasionally indulges in a piece of dark chocolate.",  synonyms:["treat yourself","enjoy","pamper"],  antonyms:["abstain","resist"] },
+          { word:"sedentary",   level:"C1", ipa:"/ˈsedəntri/",      def:"doing little physical activity; mostly sitting",        vi:"ít vận động",         example:"A sedentary job means you must exercise outside work.",   synonyms:["inactive","stationary","idle"],     antonyms:["active","vigorous"] },
+          { word:"moderation",  level:"C1", ipa:"/ˌmɒdəˈreɪʃən/",  def:"the avoidance of excess; balance in habits",           vi:"sự điều độ",          example:"Enjoying treats in moderation is part of a balanced diet.",synonyms:["balance","restraint","temperance"],antonyms:["excess","indulgence"] },
+          { word:"detox",       level:"B2", ipa:"/ˈdiːtɒks/",       def:"a period of abstaining from harmful substances to cleanse",vi:"giải độc, thanh lọc",example:"She went on a week-long detox to reset her eating habits.", synonyms:["cleanse","purify","fast"],          antonyms:["indulge","consume"] },
+          { word:"mindful",     level:"C1", ipa:"/ˈmaɪndfəl/",      def:"conscious and attentive to the present moment",         vi:"tỉnh thức",           example:"Mindful eating means focusing fully on the meal.",        synonyms:["aware","attentive","present"],      antonyms:["distracted","oblivious"] },
+          { word:"addictive",   level:"B2", ipa:"/əˈdɪktɪv/",       def:"causing a strong, harmful need to keep consuming",      vi:"gây nghiện",          example:"Sugar can be highly addictive when eaten in large quantities.",synonyms:["habit-forming","compulsive","captivating"],antonyms:["mild","satisfying"] },
+          { word:"abstain",     level:"C1", ipa:"/əbˈsteɪn/",        def:"to deliberately avoid something",                       vi:"kiêng, tự kiềm chế",  example:"She abstained from alcohol for a month as a health challenge.",synonyms:["refrain","avoid","forgo"],        antonyms:["indulge","consume"] },
+          { word:"holistic",    level:"C1", ipa:"/həʊˈlɪstɪk/",     def:"treating the whole person — body, mind and spirit",     vi:"toàn diện",           example:"The clinic offers holistic health including diet and yoga.",synonyms:["comprehensive","whole","integrated"],antonyms:["partial","narrow"] },
+          { word:"nourish",     level:"B2", ipa:"/ˈnʌrɪʃ/",         def:"to provide food or support needed for growth",          vi:"nuôi dưỡng",          example:"A balanced diet nourishes both the body and the mind.",   synonyms:["feed","sustain","support"],         antonyms:["starve","deprive"] },
+        ]
       },
-      {
-        word: "tender", level: "B1", ipa: "/ˈtendə/",
-        def: "soft and easy to cut or chew",
-        vi: "mềm, non",
-        example: "The slow-cooked beef was so tender it fell apart.",
-        synonyms: ["soft", "juicy", "delicate"],
-        antonyms: ["tough", "chewy"],
-      },
-      {
-        word: "crispy", level: "B1", ipa: "/ˈkrɪspi/",
-        def: "pleasantly firm and making a crunching sound",
-        vi: "giòn rụm",
-        example: "Nothing beats a plate of crispy fried chicken.",
-        synonyms: ["crunchy", "crisp", "brittle"],
-        antonyms: ["soft", "soggy"],
-      },
-      {
-        word: "tangy", level: "C1", ipa: "/ˈtæŋi/",
-        def: "having a sharp, slightly sour taste or smell",
-        vi: "chua chua, the the",
-        example: "She loved the tangy taste of tamarind candy.",
-        synonyms: ["sharp", "sour", "tart"],
-        antonyms: ["sweet", "mild"],
-      },
-      {
-        word: "bitter", level: "A2", ipa: "/ˈbɪtə/",
-        def: "having a sharp, unpleasant taste",
-        vi: "đắng",
-        example: "Black coffee has a bitter taste without sugar.",
-        synonyms: ["sharp", "harsh", "acrid"],
-        antonyms: ["sweet", "sugary"],
-      },
-    ]
-  },
-  {
-    name: "Actions",
-    words: [
-      {
-        word: "devour", level: "B2", ipa: "/dɪˈvaʊə/",
-        def: "to eat something quickly and eagerly",
-        vi: "ăn ngấu nghiến, đọc ngấu nghiến",
-        example: "He devoured the entire pizza in minutes.",
-        synonyms: ["gobble", "wolf", "consume"],
-        antonyms: ["nibble", "pick at"],
-      },
-      {
-        word: "stumble", level: "B1", ipa: "/ˈstʌmbəl/",
-        def: "to hit your foot on something and almost fall",
-        vi: "vấp ngã, đi loạng choạng",
-        example: "She stumbled on the loose cobblestones.",
-        synonyms: ["trip", "stagger", "falter"],
-        antonyms: ["stride", "glide"],
-      },
-      {
-        word: "whisper", level: "A2", ipa: "/ˈwɪspə/",
-        def: "to speak very quietly so only nearby people can hear",
-        vi: "thì thầm, nói khẽ",
-        example: "They whispered so they wouldn't wake the baby.",
-        synonyms: ["murmur", "mutter", "breathe"],
-        antonyms: ["shout", "yell"],
-      },
-      {
-        word: "vanish", level: "B1", ipa: "/ˈvænɪʃ/",
-        def: "to disappear suddenly and completely",
-        vi: "biến mất đột ngột",
-        example: "The magician made the rabbit vanish.",
-        synonyms: ["disappear", "fade", "evaporate"],
-        antonyms: ["appear", "emerge"],
-      },
-      {
-        word: "wander", level: "B1", ipa: "/ˈwɒndə/",
-        def: "to walk slowly without a fixed destination",
-        vi: "lang thang, đi lơ đãng",
-        example: "We wandered through the old streets for hours.",
-        synonyms: ["roam", "drift", "stroll"],
-        antonyms: ["rush", "march"],
-      },
-      {
-        word: "shiver", level: "B1", ipa: "/ˈʃɪvə/",
-        def: "to shake slightly because of cold or fear",
-        vi: "run rẩy, rùng mình",
-        example: "She shivered in the cold night air.",
-        synonyms: ["tremble", "quiver", "shake"],
-        antonyms: ["relax", "steady"],
-      },
-      {
-        word: "glare", level: "B2", ipa: "/ɡleə/",
-        def: "to stare at someone in an angry or fierce way",
-        vi: "nhìn trừng trừng, nhìn giận dữ",
-        example: "He glared at the driver who cut in front of him.",
-        synonyms: ["scowl", "stare", "glower"],
-        antonyms: ["smile", "beam"],
-      },
-      {
-        word: "linger", level: "C1", ipa: "/ˈlɪŋɡə/",
-        def: "to stay somewhere longer than expected",
-        vi: "nán lại, lưu lại",
-        example: "The smell of her perfume lingered in the room.",
-        synonyms: ["loiter", "dawdle", "remain"],
-        antonyms: ["rush", "leave"],
-      },
-    ]
-  }
     ]   // close topics[]
   }     // close food field
 ];      // close LIBRARY
@@ -2007,7 +2147,7 @@ function spawnBubble(word, isCorrect) {
 // ─────────────────────────────────────────────
 //  SPAWN WAVE (correct + distractors)
 // ─────────────────────────────────────────────
-// Tạo flat queue xáo trộn từ toàn bộ từ vựng
+// Tạo queue tăng dần độ khó: A2 → B1 → B2 → C1, xáo trong mỗi nhóm
 function buildQueue() {
   const pool = state.selectedTopics || TOPICS;
   const all = [];
@@ -2016,7 +2156,18 @@ function buildQueue() {
       all.push({ wordObj, topicName: topic.name, topicWords: topic.words });
     });
   });
-  return shuffle(all);
+  const ORDER = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 };
+  const groups = {};
+  all.forEach(item => {
+    const lvl = item.wordObj.level || 'B1';
+    if (!groups[lvl]) groups[lvl] = [];
+    groups[lvl].push(item);
+  });
+  const sorted = [];
+  Object.keys(groups)
+    .sort((a, b) => (ORDER[a] ?? 3) - (ORDER[b] ?? 3))
+    .forEach(lvl => sorted.push(...shuffle(groups[lvl])));
+  return sorted;
 }
 
 function getDistractors(correctWord, topicWords, count) {
