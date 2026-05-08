@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9speak – Word Predator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:       #0057FF;
+      --blue-dark:  #0041cc;
+      --blue-light: #e8f0ff;
+      --blue-mid:   #c2d6ff;
+      --white:      #ffffff;
+      --gray:       #6b7280;
+      --danger:     #ff3b3b;
+      --gold:       #ffb800;
+      --success:    #00c48c;
+      --bg:         #f0f4ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: #1a1a2e;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HUD ── */
+    #hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: var(--blue);
+      flex-shrink: 0;
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(0,87,255,0.3);
+    }
+
+    /* Logo area */
+    #brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    #brand-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    #brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    #definition-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      padding: 7px 14px 7px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      backdrop-filter: blur(4px);
+    }
+
+    #definition-box .prompt-label {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    #definition-box .prompt-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    #def-content { flex: 1; text-align: center; }
+
+    #speak-btn {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      line-height: 1;
+    }
+
+    #speak-btn:hover { background: rgba(255,255,255,0.4); transform: scale(1.1); }
+    #speak-btn:disabled { opacity: 0.35; cursor: default; }
+
+    #speak-btn.speaking {
+      animation: speakerPulse 0.6s ease;
+    }
+
+    @keyframes speakerPulse {
+      0%,100% { transform: scale(1); background: rgba(255,255,255,0.25); }
+      40%      { transform: scale(1.25); background: rgba(255,255,255,0.55); }
+    }
+
+    /* Score + lives right side */
+    #hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #lives { font-size: 20px; letter-spacing: 2px; }
+
+    #score-box {
+      background: rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 4px 12px;
+      text-align: center;
+      min-width: 72px;
+    }
+    #score-label { font-size: 9px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    #score { font-size: 22px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+
+    #mute-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 5px 10px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+    #mute-btn:hover { background: rgba(255,255,255,0.3); }
+
+    /* ── TOPIC BAR ── */
+    #topic-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 5px 16px;
+      background: var(--blue-dark);
+      flex-shrink: 0;
+    }
+
+    #topic-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    #topic-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    #wave-badge {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+    }
+
+    /* ── ARENA ── */
+    #arena {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(0,87,255,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(0,87,255,0.06) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    /* Subtle grid pattern */
+    #arena::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,87,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,87,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* ── WORD BUBBLES ── */
+    .word-bubble {
+      position: absolute;
+      top: -60px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s, box-shadow 0.12s;
+      white-space: nowrap;
+      border: 2.5px solid transparent;
+      letter-spacing: 0.3px;
+    }
+
+    .word-bubble:hover {
+      transform: scale(1.1) translateY(-3px);
+    }
+
+    .word-bubble.correct,
+    .word-bubble.wrong {
+      background: var(--white);
+      border-color: #c2d6ff;
+      color: #1a1a2e;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .word-bubble.pop-correct {
+      animation: popCorrect 0.35s ease forwards;
+    }
+
+    .word-bubble.pop-wrong {
+      animation: popWrong 0.4s ease forwards;
+    }
+
+    @keyframes popCorrect {
+      0%   { transform: scale(1); opacity: 1; }
+      40%  { transform: scale(1.35); background: var(--blue); color: #fff; box-shadow: 0 0 30px rgba(0,87,255,0.5); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    @keyframes popWrong {
+      0%,100% { transform: translateX(0); }
+      20%     { transform: translateX(-9px); background: #fff0f0; border-color: var(--danger); color: var(--danger); }
+      40%     { transform: translateX(9px); }
+      60%     { transform: translateX(-6px); }
+      80%     { transform: translateX(6px); }
+    }
+
+    /* ── COMBO ── */
+    #combo-display {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--blue);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--white);
+      padding: 6px 20px;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(0,87,255,0.25);
+      white-space: nowrap;
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress-wrap {
+      padding: 8px 20px 10px;
+      background: var(--white);
+      border-top: 1px solid var(--blue-mid);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #progress-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    #progress-track {
+      flex: 1;
+      background: var(--blue-light);
+      border-radius: 10px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #4d8aff);
+      border-radius: 10px;
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    /* ── DAMAGE FLASH ── */
+    #damage-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,59,59,0.2);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 100;
+    }
+
+    /* ── SCREENS ── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(240,244,255,0.97);
+      z-index: 200;
+      gap: 14px;
+      padding: 30px;
+    }
+
+    .screen-logo { margin-bottom: 4px; }
+    .screen-logo svg { height: 52px; width: auto; }
+
+    .screen h2 { font-size: 22px; font-weight: 900; color: #1a1a2e; }
+    .screen p  { color: var(--gray); font-size: 14px; text-align: center; max-width: 360px; line-height: 1.7; font-weight: 600; }
+
+    .tag {
+      background: var(--blue-light);
+      border: 1.5px solid var(--blue-mid);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 11px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    .btn {
+      background: var(--blue);
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      box-shadow: 0 5px 20px rgba(0,87,255,0.4);
+      margin-top: 6px;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,87,255,0.45);
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--blue);
+      border: 2px solid var(--blue-mid);
+      box-shadow: none;
+      font-size: 14px;
+      padding: 10px 28px;
+    }
+
+    .btn.secondary:hover {
+      background: var(--blue-light);
+      box-shadow: none;
+    }
+
+    #final-score {
+      font-size: 72px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    #final-score-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ── LEVEL UP TOAST ── */
+    #level-toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--blue);
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 150;
+      box-shadow: 0 6px 24px rgba(0,87,255,0.4);
+      white-space: nowrap;
+    }
+
+    /* ── STAR BURST ── */
+    .star {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      font-weight: 900;
+      z-index: 300;
+      animation: starFloat 0.9s ease forwards;
+      color: var(--blue);
+    }
+
+    @keyframes starFloat {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-70px) scale(0.5); }
+    }
+
+    #mode-select { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    .mode-btn {
+      background: var(--white);
+      border: 2px solid var(--blue-mid);
+      padding: 10px 20px;
+      border-radius: 50px;
+      color: var(--blue);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.2s;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .mode-btn.active, .mode-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0,87,255,0.35);
+    }
+
+    /* ── RESULT SCREEN ── */
+    #result-score-card {
+      background: var(--blue);
+      border-radius: 20px;
+      padding: 16px 32px;
+      text-align: center;
+      align-self: stretch;
+      box-shadow: 0 6px 24px rgba(0,87,255,0.3);
+    }
+
+    #result-score-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    #final-score {
+      font-size: 64px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    #result-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 8px;
+      align-self: stretch;
+    }
+
+    .stat-card {
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-ok    { background: #e6faf3; }
+    .stat-bad   { background: #fff0f0; }
+    .stat-acc   { background: var(--blue-light); }
+    .stat-combo { background: #fff8e6; }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: #1a1a2e;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gray);
+      margin-top: 3px;
+    }
+
+    .result-section {
+      align-self: stretch;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1.5px solid var(--blue-mid);
+    }
+
+    .result-section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .word-row {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--blue-light);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .word-row:last-child { border-bottom: none; }
+    .word-row:hover { background: var(--blue-light); }
+
+    .word-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .word-badge {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .word-ipa {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .word-level {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .level-A2 { background: #dcfce7; color: #16a34a; }
+    .level-B1 { background: #dbeafe; color: #1d4ed8; }
+    .level-B2 { background: #ede9fe; color: #6d28d9; }
+    .level-C1 { background: #fef3c7; color: #92400e; }
+
+    .word-speak {
+      font-size: 14px;
+      opacity: 0.45;
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: opacity 0.15s;
+    }
+    .word-speak:hover { opacity: 1; }
+
+    .word-def {
+      font-size: 12px;
+      color: #374151;
+      font-weight: 600;
+      margin: 3px 0 2px;
+    }
+
+    .word-example {
+      font-size: 11px;
+      color: var(--gray);
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    .word-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .word-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .tag-syn { background: #e0f2fe; color: #0369a1; }
+    .tag-ant { background: #fee2e2; color: #b91c1c; }
+    .tag-vi  { background: #f0fdf4; color: #15803d; }
+
+    /* Divider on screens */
+    .screen-divider {
+      width: 48px;
+      height: 4px;
+      background: var(--blue);
+      border-radius: 4px;
+      opacity: 0.2;
+    }
+
+    /* ── FEEDBACK TOAST ── */
+    .feedback-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 400;
+      font-family: 'Nunito', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      white-space: nowrap;
+      padding: 8px 18px;
+      border-radius: 50px;
+      animation: feedbackFloat 1.1s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    .feedback-pop.ok {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0,87,255,0.35);
+    }
+
+    .feedback-pop.fail {
+      background: #fff;
+      color: var(--danger);
+      border: 2px solid var(--danger);
+      box-shadow: 0 4px 14px rgba(255,59,59,0.2);
+    }
+
+    @keyframes feedbackFloat {
+      0%   { opacity: 0;   transform: translateY(0)    scale(0.7); }
+      20%  { opacity: 1;   transform: translateY(-12px) scale(1.05); }
+      70%  { opacity: 1;   transform: translateY(-30px) scale(1); }
+      100% { opacity: 0;   transform: translateY(-55px) scale(0.85); }
+    }
+
+    /* ── LIBRARY SCREEN ── */
+    #library-screen {
+      overflow-y: auto;
+      justify-content: flex-start;
+      padding: 24px 20px 36px;
+      gap: 10px;
+    }
+
+    #library-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 4px;
+    }
+
+    .field-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 16px 10px 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid var(--blue-mid);
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+
+    .field-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0,87,255,0.18);
+      border-color: var(--blue);
+    }
+
+    .field-card:active { transform: scale(0.97); }
+    .field-card-icon { font-size: 30px; display: block; margin-bottom: 6px; }
+    .field-card-name { font-size: 13px; font-weight: 800; color: #1a1a2e; line-height: 1.3; }
+    .field-card-vi   { font-size: 11px; color: var(--gray); margin-top: 3px; font-weight: 600; }
+    .field-card-count { font-size: 10px; color: var(--blue); font-weight: 700; margin-top: 4px; background: var(--blue-light); border-radius: 20px; padding: 2px 8px; display: inline-block; }
+
+    /* ── FIELD SCREEN ── */
+    #field-screen {
+      overflow-y: auto;
+      justify-content: flex-start;
+      padding: 20px 20px 36px;
+      gap: 12px;
+    }
+
+    #field-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      align-self: flex-start;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    #field-back-btn {
+      background: none;
+      border: 1.5px solid var(--blue-mid);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      padding: 6px 12px;
+      border-radius: 50px;
+      flex-shrink: 0;
+    }
+
+    #field-header-icon { font-size: 36px; }
+    #field-info { flex: 1; text-align: left; }
+    #field-title { font-size: 18px; font-weight: 900; color: #1a1a2e; }
+    #field-subdesc { font-size: 12px; color: var(--gray); font-weight: 600; margin-top: 2px; }
+
+    #topic-list { width: 100%; max-width: 480px; }
+
+    .topic-card {
+      background: var(--white);
+      border: 1.5px solid var(--blue-mid);
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s;
+      margin-bottom: 8px;
+    }
+
+    .topic-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 14px rgba(0,87,255,0.12);
+      transform: translateX(4px);
+    }
+
+    .topic-card:active { transform: scale(0.98); }
+    .topic-card-left { text-align: left; }
+    .topic-card-name { font-size: 14px; font-weight: 800; color: #1a1a2e; }
+    .topic-card-count { font-size: 12px; color: var(--gray); font-weight: 600; margin-top: 2px; }
+    .topic-card-arrow { color: var(--blue); font-size: 18px; font-weight: 900; }
+  </style>
+</head>
+<body>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="brand">
+    <!-- 9speak logo SVG -->
+    <svg viewBox="0 0 180 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:36px;width:auto;">
+      <!-- Speech bubble icon -->
+      <rect x="2" y="2" width="46" height="40" rx="13" fill="white"/>
+      <path d="M8 42 L18 36 H8 Z" fill="white"/>
+      <!-- Stylized "9" inside bubble -->
+      <text x="25" y="29" font-family="Arial Black,sans-serif" font-size="22" font-weight="900" fill="#0057FF" text-anchor="middle">9</text>
+      <!-- "speak" text -->
+      <text x="62" y="34" font-family="Arial Rounded MT Bold,Nunito,sans-serif" font-size="28" font-weight="900" fill="white" letter-spacing="-0.5">speak</text>
+    </svg>
+  </div>
+
+  <div id="definition-box">
+    <div id="def-content">
+      <span class="prompt-label">Bắt từ nào 👇</span>
+      <span class="prompt-text" id="prompt-text">Nhấn Start để bắt đầu</span>
+    </div>
+    <button id="speak-btn" title="Nghe phát âm" disabled>🔈</button>
+  </div>
+
+  <div id="hud-right">
+    <div id="lives">❤️❤️❤️</div>
+    <div id="score-box">
+      <div id="score-label">Điểm</div>
+      <div id="score">0</div>
+    </div>
+    <button id="mute-btn" title="Tắt/bật âm thanh">🔊</button>
+  </div>
+</div>
+
+<!-- Topic bar -->
+<div id="topic-bar">
+  <div id="topic-dot"></div>
+  <span id="topic-name">—</span>
+  <span id="wave-badge">Vòng 1</span>
+</div>
+
+<!-- Arena -->
+<div id="arena">
+  <div id="combo-display">🔥 x<span id="combo-num">2</span> COMBO!</div>
+</div>
+
+<!-- Progress -->
+<div id="progress-wrap">
+  <span id="progress-label">Topic</span>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+</div>
+
+<!-- Damage overlay -->
+<div id="damage-overlay"></div>
+
+<!-- Level up toast -->
+<div id="level-toast">🎉 Topic mới rồi!</div>
+
+<!-- LIBRARY SCREEN -->
+<div class="screen" id="library-screen">
+  <div class="screen-logo">
+    <svg viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="54" height="48" rx="16" fill="#0057FF"/>
+      <path d="M8 50 L22 42 H8 Z" fill="#0057FF"/>
+      <text x="29" y="36" font-family="Arial Black,sans-serif" font-size="26" font-weight="900" fill="white" text-anchor="middle">9</text>
+      <text x="72" y="42" font-family="Arial Rounded MT Bold,Nunito,sans-serif" font-size="34" font-weight="900" fill="#0057FF" letter-spacing="-1">speak</text>
+    </svg>
+  </div>
+  <div class="tag">✦ Word Predator ✦</div>
+  <h2>Chọn lĩnh vực 🎯</h2>
+  <p>Mỗi lĩnh vực có từ vựng IELTS thực chiến. Chọn chủ đề bạn muốn chinh phục!</p>
+  <div id="library-grid"></div>
+</div>
+
+<!-- FIELD SCREEN -->
+<div class="screen" id="field-screen" style="display:none;">
+  <div id="field-header">
+    <button id="field-back-btn">← Lĩnh vực</button>
+    <div id="field-header-icon"></div>
+    <div id="field-info">
+      <div id="field-title"></div>
+      <div id="field-subdesc"></div>
+    </div>
+  </div>
+  <div class="screen-divider"></div>
+  <button class="btn" id="field-play-all-btn" style="width:100%;max-width:480px;">Chơi tất cả chủ đề 🚀</button>
+  <div id="topic-list"></div>
+</div>
+
+<!-- START SCREEN -->
+<div class="screen" id="start-screen" style="display:none;">
+  <div class="screen-logo">
+    <svg viewBox="0 0 220 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="54" height="48" rx="16" fill="#0057FF"/>
+      <path d="M8 50 L22 42 H8 Z" fill="#0057FF"/>
+      <text x="29" y="36" font-family="Arial Black,sans-serif" font-size="26" font-weight="900" fill="white" text-anchor="middle">9</text>
+      <text x="72" y="42" font-family="Arial Rounded MT Bold,Nunito,sans-serif" font-size="34" font-weight="900" fill="#0057FF" letter-spacing="-1">speak</text>
+    </svg>
+  </div>
+  <div class="tag">✦ Word Predator ✦</div>
+  <div class="screen-divider"></div>
+  <h2>Bắt từ nhanh nào! ⚡</h2>
+  <p>Định nghĩa hiện lên, từ vựng rơi xuống — bấm đúng từ trước khi nó chạm đất. Chần chừ là thua đó bro! 😤</p>
+
+  <div id="mode-select">
+    <div class="mode-btn active" data-mode="definition">📖 Định nghĩa EN</div>
+    <div class="mode-btn" data-mode="translation">🇻🇳 Nghĩa Việt</div>
+    <div class="mode-btn" data-mode="mixed">🔀 Mix cả hai</div>
+  </div>
+
+  <button class="btn" id="start-btn">Gét gô! 🚀</button>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div class="screen" id="gameover-screen" style="display:none; overflow-y:auto; justify-content:flex-start; padding: 20px 16px;">
+  <!-- Logo nhỏ -->
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;align-self:flex-start;">
+    <svg viewBox="0 0 160 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:32px;width:auto;">
+      <rect x="1" y="1" width="40" height="35" rx="11" fill="#0057FF"/>
+      <path d="M5 36 L16 30 H5 Z" fill="#0057FF"/>
+      <text x="21" y="26" font-family="Arial Black,sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle">9</text>
+      <text x="52" y="30" font-family="Arial Rounded MT Bold,Nunito,sans-serif" font-size="24" font-weight="900" fill="#0057FF" letter-spacing="-0.5">speak</text>
+    </svg>
+  </div>
+
+  <!-- Tag + score -->
+  <div class="tag" style="align-self:flex-start;">Hết màn rồi 👋</div>
+  <p id="gameover-msg" style="align-self:flex-start;margin:0;font-size:15px;font-weight:800;color:#1a1a2e;">Thôi gg, mai cày lại nha! 😅</p>
+
+  <!-- Score to lớn -->
+  <div id="result-score-card">
+    <div id="result-score-label">Tổng điểm</div>
+    <div id="final-score">0</div>
+  </div>
+
+  <!-- Stats row -->
+  <div id="result-stats">
+    <div class="stat-card stat-ok">
+      <div class="stat-num" id="stat-correct">0</div>
+      <div class="stat-label">Đúng ✅</div>
+    </div>
+    <div class="stat-card stat-bad">
+      <div class="stat-num" id="stat-wrong">0</div>
+      <div class="stat-label">Sai/Bỏ ❌</div>
+    </div>
+    <div class="stat-card stat-acc">
+      <div class="stat-num" id="stat-acc">0%</div>
+      <div class="stat-label">Chính xác</div>
+    </div>
+    <div class="stat-card stat-combo">
+      <div class="stat-num" id="stat-combo">0</div>
+      <div class="stat-label">Best combo 🔥</div>
+    </div>
+  </div>
+
+  <!-- Từ cần ôn lại -->
+  <div class="result-section" id="review-section" style="display:none;">
+    <div class="result-section-title">📚 Cần ôn lại</div>
+    <div id="review-list"></div>
+  </div>
+
+  <!-- Từ đã thuộc -->
+  <div class="result-section" id="mastered-section" style="display:none;">
+    <div class="result-section-title">💪 Đã thuộc</div>
+    <div id="mastered-list"></div>
+  </div>
+
+  <!-- Buttons -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+    <button class="btn" id="restart-btn">Cày lại thôi! 🔁</button>
+    <button class="btn secondary" id="menu-btn">← Về menu</button>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  TEXT-TO-SPEECH
+// ─────────────────────────────────────────────
+const tts = window.speechSynthesis;
+let enVoice = null;
+
+// Chờ voices load xong rồi chọn giọng tiếng Anh
+function loadVoice() {
+  const voices = tts.getVoices();
+  // Ưu tiên: en-US > en-GB > bất kỳ giọng en nào
+  enVoice =
+    voices.find(v => v.lang === 'en-US' && v.localService) ||
+    voices.find(v => v.lang === 'en-GB' && v.localService) ||
+    voices.find(v => v.lang.startsWith('en-')  && v.localService) ||
+    voices.find(v => v.lang.startsWith('en-')) ||
+    null;
+}
+
+if (tts) {
+  tts.onvoiceschanged = loadVoice;
+  loadVoice();
+}
+
+function speakWord(word, rate = 0.85) {
+  if (!sfxEnabled || !tts) return;
+  tts.cancel();
+  const utt = new SpeechSynthesisUtterance(word);
+  utt.lang  = 'en-US';
+  utt.rate  = rate;
+  utt.pitch = 1.05;
+  if (enVoice) utt.voice = enVoice;
+  tts.speak(utt);
+}
+
+// Pulse animation trên nút speaker
+function animateSpeaker() {
+  const btn = document.getElementById('speak-btn');
+  if (!btn) return;
+  btn.classList.add('speaking');
+  setTimeout(() => btn.classList.remove('speaking'), 700);
+}
+
+// ─────────────────────────────────────────────
+//  FEEDBACK MESSAGES
+// ─────────────────────────────────────────────
+const MSG_CORRECT = [
+  "Đỉnh của chóp! 🔥", "Chuẩn bài luôn! ✅", "Ez game! 😎",
+  "Quá ngầu bro! 💪", "Ăn trọn rồi! 🎯", "Siêu thật sự! ⚡",
+  "Bá quá trời! 💯", "Não to ghê! 🧠", "Flex từ vựng thôi! ✨",
+  "Sắc bén vãi! 🗡️", "Không phải dạng vừa! 😤", "Quá hiểu! 🤩",
+  "Chính xác 100%! 🎉", "Pro max luôn! 👑", "Nhạy bén ghê! ⚡",
+];
+
+const MSG_WRONG = [
+  "Sai rồi, nhưng không sao! 💪", "Ối! Suýt nữa rồi 😅",
+  "Thử lại nào bro! 🙌", "Lần sau chắc chắn hơn nha! ✌️",
+  "Học thêm tí là được! 📚", "Bình tĩnh, còn cơ hội mà! 😌",
+  "Đừng nản, cày tiếp thôi! 🔥", "Sai mới nhớ lâu bro! 🧠",
+  "No cap, lần sau ăn chắc! 💯",
+];
+
+function showFeedback(x, y, isCorrect) {
+  const pool = isCorrect ? MSG_CORRECT : MSG_WRONG;
+  const text = pool[Math.floor(Math.random() * pool.length)];
+
+  const el = document.createElement('div');
+  el.className = 'feedback-pop ' + (isCorrect ? 'ok' : 'fail');
+  el.textContent = text;
+  document.body.appendChild(el);
+
+  // Center on click point
+  el.style.left = '0px';
+  el.style.top  = '0px';
+  document.body.appendChild(el);
+  const w = el.offsetWidth;
+  el.style.left = Math.max(8, Math.min(x - w / 2, window.innerWidth - w - 8)) + 'px';
+  el.style.top  = (y - 10) + 'px';
+
+  el.addEventListener('animationend', () => el.remove());
+}
+
+// ─────────────────────────────────────────────
+//  AUDIO ENGINE  (Web Audio API — no files needed)
+// ─────────────────────────────────────────────
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+let sfxEnabled = true;
+
+function getCtx() {
+  if (!actx) actx = new AudioCtx();
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+
+// Generic tone builder
+function playTone({ freq = 440, type = 'sine', gain = 0.3, duration = 0.15, attack = 0.01, decay = 0.05, start = 0 }) {
+  if (!sfxEnabled) return;
+  const ctx = getCtx();
+  const t = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+  osc.connect(env); env.connect(ctx.destination);
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  env.gain.setValueAtTime(0, t);
+  env.gain.linearRampToValueAtTime(gain, t + attack);
+  env.gain.exponentialRampToValueAtTime(0.001, t + attack + decay + duration);
+  osc.start(t);
+  osc.stop(t + attack + decay + duration + 0.05);
+}
+
+// ✅ Correct — bright ascending ding
+function sfxCorrect(combo) {
+  const base = 520 + Math.min(combo, 8) * 40;
+  playTone({ freq: base,       type: 'triangle', gain: 0.35, duration: 0.08, decay: 0.12 });
+  playTone({ freq: base * 1.5, type: 'sine',     gain: 0.18, duration: 0.06, decay: 0.10, start: 0.07 });
+}
+
+// 🔥 Combo burst — extra flourish at combo milestones
+function sfxCombo(combo) {
+  const notes = [600, 750, 900, 1100];
+  notes.forEach((f, i) => {
+    playTone({ freq: f, type: 'triangle', gain: 0.22, duration: 0.07, decay: 0.08, start: i * 0.07 });
+  });
+}
+
+// ❌ Wrong — low thunk
+function sfxWrong() {
+  const ctx = getCtx();
+  const t = ctx.currentTime;
+
+  // Low sine thud
+  playTone({ freq: 160, type: 'sine',   gain: 0.4,  duration: 0.08, decay: 0.15 });
+
+  // Noise burst
+  const bufSize = ctx.sampleRate * 0.12;
+  const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * 0.15;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.3, t);
+  env.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+  src.connect(env); env.connect(ctx.destination);
+  src.start(t); src.stop(t + 0.15);
+}
+
+// 💔 Lose life — descending sad notes
+function sfxLoseLife() {
+  [440, 330, 220].forEach((f, i) =>
+    playTone({ freq: f, type: 'sawtooth', gain: 0.2, duration: 0.08, decay: 0.12, start: i * 0.1 })
+  );
+}
+
+// 🏆 New topic / level up — fanfare
+function sfxLevelUp() {
+  [523, 659, 784, 1047].forEach((f, i) =>
+    playTone({ freq: f, type: 'triangle', gain: 0.28, duration: 0.12, decay: 0.1, start: i * 0.1 })
+  );
+}
+
+// 💀 Game over — low descending chord
+function sfxGameOver() {
+  [300, 220, 180, 140].forEach((f, i) =>
+    playTone({ freq: f, type: 'sawtooth', gain: 0.25, duration: 0.18, decay: 0.2, start: i * 0.18 })
+  );
+}
+
+// ─────────────────────────────────────────────
+//  WORD DATA
+// ─────────────────────────────────────────────
+//  LIBRARY — 10 lĩnh vực IELTS, 20 chủ đề, 160 từ
+// ─────────────────────────────────────────────
+const LIBRARY = [
+  // ──────────────────────────────────────────
+  //  1. PSYCHOLOGY
+  // ──────────────────────────────────────────
+  {
+    id: "psychology", icon: "🧠", name: "Psychology", vi: "Tâm lý học",
+    color: "#8b5cf6", desc: "Cảm xúc, tính cách & sức khỏe tâm lý",
+    topics: [
+      {
+        name: "Emotions",
+    words: [
+      {
+        word: "joyful", level: "B1", ipa: "/ˈdʒɔɪfəl/",
+        def: "feeling great happiness",
+        vi: "vui mừng",
+        example: "She was joyful when she heard the good news.",
+        synonyms: ["happy", "elated", "cheerful"],
+        antonyms: ["sad", "miserable"],
+      },
+      {
+        word: "anxious", level: "B1", ipa: "/ˈæŋkʃəs/",
+        def: "worried and nervous about something",
+        vi: "lo lắng, hồi hộp",
+        example: "He felt anxious before the big exam.",
+        synonyms: ["worried", "nervous", "uneasy"],
+        antonyms: ["calm", "relaxed"],
+      },
+      {
+        word: "furious", level: "B2", ipa: "/ˈfjʊəriəs/",
+        def: "extremely angry",
+        vi: "tức giận dữ dội",
+        example: "She was furious when she found out he had lied.",
+        synonyms: ["enraged", "livid", "irate"],
+        antonyms: ["calm", "pleased"],
+      },
+      {
+        word: "melancholy", level: "C1", ipa: "/ˈmelənkɒli/",
+        def: "a deep, long-lasting feeling of sadness",
+        vi: "buồn man mác, u sầu",
+        example: "Rainy afternoons always brought a sense of melancholy.",
+        synonyms: ["sadness", "gloom", "sorrow"],
+        antonyms: ["joy", "cheerfulness"],
+      },
+      {
+        word: "content", level: "B1", ipa: "/kənˈtent/",
+        def: "satisfied and happy with what you have",
+        vi: "hài lòng, mãn nguyện",
+        example: "He was content with his simple life in the countryside.",
+        synonyms: ["satisfied", "pleased", "fulfilled"],
+        antonyms: ["dissatisfied", "restless"],
+      },
+      {
+        word: "envious", level: "B2", ipa: "/ˈenviəs/",
+        def: "wanting something that someone else has",
+        vi: "ghen tị, đố kị",
+        example: "She was envious of her friend's new car.",
+        synonyms: ["jealous", "covetous", "resentful"],
+        antonyms: ["content", "generous"],
+      },
+      {
+        word: "ecstatic", level: "C1", ipa: "/ɪkˈstætɪk/",
+        def: "overwhelmingly happy and excited",
+        vi: "vô cùng vui sướng, phấn khích tột độ",
+        example: "The fans were ecstatic when their team won the championship.",
+        synonyms: ["overjoyed", "elated", "thrilled"],
+        antonyms: ["devastated", "miserable"],
+      },
+      {
+        word: "gloomy", level: "B2", ipa: "/ˈɡluːmi/",
+        def: "dark, sad, and without hope",
+        vi: "ảm đạm, u sầu",
+        example: "He had a gloomy expression after hearing the bad news.",
+        synonyms: ["sad", "dreary", "depressed"],
+        antonyms: ["cheerful", "bright"],
+      },
+    ]
+  },
+  {
+    name: "Personality",
+    words: [
+      {
+        word: "stubborn", level: "B1", ipa: "/ˈstʌbən/",
+        def: "refusing to change your opinion or behaviour",
+        vi: "bướng bỉnh, cứng đầu",
+        example: "He was too stubborn to admit he was wrong.",
+        synonyms: ["obstinate", "headstrong", "persistent"],
+        antonyms: ["flexible", "open-minded"],
+      },
+      {
+        word: "generous", level: "B1", ipa: "/ˈdʒenərəs/",
+        def: "willing to give more than expected",
+        vi: "hào phóng, rộng lượng",
+        example: "She was generous enough to donate half her salary.",
+        synonyms: ["charitable", "giving", "kind"],
+        antonyms: ["selfish", "stingy"],
+      },
+      {
+        word: "timid", level: "B2", ipa: "/ˈtɪmɪd/",
+        def: "shy and easily frightened",
+        vi: "nhút nhát, rụt rè",
+        example: "The timid child hid behind his mother.",
+        synonyms: ["shy", "fearful", "meek"],
+        antonyms: ["bold", "confident"],
+      },
+      {
+        word: "arrogant", level: "B2", ipa: "/ˈærəɡənt/",
+        def: "believing you are better or more important than others",
+        vi: "kiêu ngạo, tự phụ",
+        example: "His arrogant attitude made him unpopular at work.",
+        synonyms: ["conceited", "haughty", "smug"],
+        antonyms: ["humble", "modest"],
+      },
+      {
+        word: "diligent", level: "B2", ipa: "/ˈdɪlɪdʒənt/",
+        def: "hardworking and giving careful attention to tasks",
+        vi: "chăm chỉ, cần cù",
+        example: "A diligent student always reviews notes after class.",
+        synonyms: ["hardworking", "industrious", "dedicated"],
+        antonyms: ["lazy", "careless"],
+      },
+      {
+        word: "witty", level: "C1", ipa: "/ˈwɪti/",
+        def: "clever and funny in a quick, sharp way",
+        vi: "dí dỏm, hài hước thông minh",
+        example: "Her witty remarks kept everyone laughing all evening.",
+        synonyms: ["clever", "humorous", "sharp"],
+        antonyms: ["dull", "boring"],
+      },
+      {
+        word: "modest", level: "B2", ipa: "/ˈmɒdɪst/",
+        def: "not talking too proudly about your abilities",
+        vi: "khiêm tốn",
+        example: "Despite his success, he remained modest and down-to-earth.",
+        synonyms: ["humble", "unassuming", "reserved"],
+        antonyms: ["arrogant", "boastful"],
+      },
+      {
+        word: "cunning", level: "C1", ipa: "/ˈkʌnɪŋ/",
+        def: "clever at getting what you want, often by deceiving people",
+        vi: "xảo quyệt, ranh mãnh",
+        example: "The cunning fox tricked the other animals.",
+        synonyms: ["sly", "crafty", "devious"],
+        antonyms: ["naive", "honest"],
+      },
+    ] // end Personality words
+  },  // end Personality topic
+    ],  // close psychology topics[]
+  },    // close psychology field
+  // ──────────────────────────────────────────
+  //  2. ENVIRONMENT
+  // ──────────────────────────────────────────
+  {
+    id: "environment", icon: "🌍", name: "Environment", vi: "Môi trường",
+    color: "#10b981", desc: "Thiên nhiên, khí hậu & bảo vệ môi trường",
+    topics: [
+      {
+        name: "Nature",
+    words: [
+      {
+        word: "humid", level: "B1", ipa: "/ˈhjuːmɪd/",
+        def: "warm and containing a lot of water in the air",
+        vi: "ẩm ướt, nóng ẩm",
+        example: "The jungle is extremely humid during the rainy season.",
+        synonyms: ["damp", "muggy", "moist"],
+        antonyms: ["dry", "arid"],
+      },
+      {
+        word: "breezy", level: "B2", ipa: "/ˈbriːzi/",
+        def: "pleasantly windy and fresh",
+        vi: "có gió mát, thoáng đãng",
+        example: "It was a breezy spring afternoon perfect for a picnic.",
+        synonyms: ["windy", "airy", "fresh"],
+        antonyms: ["still", "stuffy"],
+      },
+      {
+        word: "scorching", level: "C1", ipa: "/ˈskɔːtʃɪŋ/",
+        def: "extremely and uncomfortably hot",
+        vi: "nóng bỏng rát",
+        example: "The scorching sun made it impossible to stay outside.",
+        synonyms: ["blazing", "sweltering", "burning"],
+        antonyms: ["freezing", "chilly"],
+      },
+      {
+        word: "frigid", level: "C1", ipa: "/ˈfrɪdʒɪd/",
+        def: "very cold, almost at freezing point",
+        vi: "giá lạnh, băng giá",
+        example: "Explorers must endure frigid temperatures in Antarctica.",
+        synonyms: ["freezing", "icy", "bitter"],
+        antonyms: ["warm", "scorching"],
+      },
+      {
+        word: "lush", level: "B2", ipa: "/lʌʃ/",
+        def: "growing thickly and strongly, very green and healthy",
+        vi: "xanh tốt, um tùm",
+        example: "The lush rainforest was full of exotic wildlife.",
+        synonyms: ["verdant", "rich", "thriving"],
+        antonyms: ["barren", "dry"],
+      },
+      {
+        word: "murky", level: "C1", ipa: "/ˈmɜːki/",
+        def: "dark, dirty, and hard to see through",
+        vi: "tối tăm, đục ngầu",
+        example: "The murky water of the river made swimming dangerous.",
+        synonyms: ["cloudy", "dark", "foggy"],
+        antonyms: ["clear", "transparent"],
+      },
+      {
+        word: "serene", level: "C1", ipa: "/səˈriːn/",
+        def: "calm, peaceful, and untroubled",
+        vi: "thanh bình, tĩnh lặng",
+        example: "The lake was serene in the early morning light.",
+        synonyms: ["peaceful", "tranquil", "calm"],
+        antonyms: ["agitated", "turbulent"],
+      },
+      {
+        word: "rugged", level: "B2", ipa: "/ˈrʌɡɪd/",
+        def: "having a rough, uneven, and wild surface",
+        vi: "gồ ghề, hiểm trở",
+        example: "The hikers navigated the rugged mountain terrain.",
+        synonyms: ["rough", "rocky", "uneven"],
+        antonyms: ["smooth", "flat"],
+      },
+    ]
+  },
+  {
+    name: "Climate Change",
+    words: [
+      { word: "emit",          level:"B2", ipa:"/ɪˈmɪt/",           def:"to send out gas, heat or light into the air",    vi:"phát thải",           example:"Factories emit large amounts of CO2 every day.",            synonyms:["release","discharge","give off"],   antonyms:["absorb","capture"] },
+      { word: "renewable",     level:"B2", ipa:"/rɪˈnjuːəbl/",      def:"able to be replaced naturally and not run out",   vi:"tái tạo được",        example:"Solar power is a clean, renewable energy source.",          synonyms:["sustainable","green","inexhaustible"], antonyms:["finite","fossil"] },
+      { word: "sustainable",   level:"B2", ipa:"/səˈsteɪnəbl/",     def:"able to continue without damaging the environment",vi:"bền vững",           example:"We need sustainable farming to feed future generations.",   synonyms:["eco-friendly","viable","lasting"],  antonyms:["wasteful","destructive"] },
+      { word: "drought",       level:"B2", ipa:"/draʊt/",           def:"a long period with little or no rainfall",        vi:"hạn hán",             example:"The prolonged drought destroyed crops across the region.",  synonyms:["dry spell","water shortage","aridness"], antonyms:["flood","rainfall"] },
+      { word: "deforestation", level:"B2", ipa:"/ˌdiːˌfɒrɪˈsteɪʃən/",def:"the clearing of forests on a large scale",    vi:"nạn phá rừng",        example:"Deforestation is a leading cause of species extinction.",   synonyms:["logging","clearance","tree felling"], antonyms:["reforestation","afforestation"] },
+      { word: "glacier",       level:"B2", ipa:"/ˈɡleɪsiə/",        def:"a large slow-moving mass of ice",                vi:"sông băng",           example:"Rising temperatures are causing glaciers to melt rapidly.", synonyms:["ice sheet","ice field","snowpack"],  antonyms:[] },
+      { word: "carbon",        level:"B1", ipa:"/ˈkɑːbən/",         def:"the chemical element that forms CO2 and fossil fuels",vi:"carbon",           example:"Reducing carbon emissions is crucial to fighting climate change.", synonyms:["carbon dioxide","CO2","greenhouse gas"], antonyms:[] },
+      { word: "extinct",       level:"B1", ipa:"/ɪkˈstɪŋkt/",       def:"no longer existing as a species",                vi:"tuyệt chủng",         example:"The dodo became extinct due to human activity.",            synonyms:["vanished","died out","gone"],       antonyms:["thriving","surviving"] },
+    ]
+  },
+  ] // end Environment topics
+  },
+  // ──────────────────────────────────────────
+  //  3. HEALTH
+  // ──────────────────────────────────────────
+  {
+    id:"health", icon:"🏥", name:"Health", vi:"Sức khỏe",
+    color:"#ef4444", desc:"Bệnh tật, điều trị & sức khỏe tâm thần",
+    topics: [
+      {
+        name:"Disease & Treatment",
+        words: [
+          { word:"diagnose",   level:"B2", ipa:"/ˈdaɪəɡnəʊz/",   def:"to identify a disease by examining symptoms",      vi:"chẩn đoán",           example:"The doctor diagnosed her with pneumonia.",               synonyms:["identify","detect","determine"],  antonyms:[] },
+          { word:"symptom",    level:"B1", ipa:"/ˈsɪmptəm/",      def:"a sign of illness experienced by a patient",       vi:"triệu chứng",         example:"Fever is a common symptom of infection.",                synonyms:["sign","indication","manifestation"], antonyms:[] },
+          { word:"chronic",    level:"B2", ipa:"/ˈkrɒnɪk/",       def:"lasting for a long time or constantly recurring",  vi:"mãn tính",            example:"He has lived with chronic back pain for years.",          synonyms:["persistent","long-term","recurring"], antonyms:["acute","temporary"] },
+          { word:"vaccine",    level:"B1", ipa:"/ˈvæksiːn/",       def:"a substance that protects against a disease",      vi:"vaccine",             example:"The flu vaccine is recommended every year.",             synonyms:["immunization","jab","shot"],      antonyms:[] },
+          { word:"contagious", level:"B2", ipa:"/kənˈteɪdʒəs/",   def:"spreading easily from one person to another",      vi:"lây truyền",          example:"The virus was highly contagious in crowded spaces.",      synonyms:["infectious","spreading","transmissible"], antonyms:["non-infectious","contained"] },
+          { word:"immune",     level:"B2", ipa:"/ɪˈmjuːn/",        def:"protected against a disease or harmful substance", vi:"miễn dịch",           example:"People who recover often become immune to the virus.",    synonyms:["resistant","protected","invulnerable"], antonyms:["susceptible","vulnerable"] },
+          { word:"remedy",     level:"B2", ipa:"/ˈremədi/",        def:"a treatment or cure for a disease or problem",     vi:"phương thuốc",        example:"Honey and lemon is a popular home remedy for colds.",     synonyms:["cure","treatment","antidote"],    antonyms:["ailment","disease"] },
+          { word:"surgery",    level:"B1", ipa:"/ˈsɜːdʒəri/",      def:"medical treatment involving cutting into the body", vi:"phẫu thuật",          example:"She underwent surgery to remove the tumour.",            synonyms:["operation","procedure","intervention"], antonyms:[] },
+        ]
+      },
+      {
+        name:"Mental Health",
+        words: [
+          { word:"resilient",  level:"C1", ipa:"/rɪˈzɪliənt/",    def:"able to recover quickly from difficulties",        vi:"có khả năng phục hồi", example:"Resilient people adapt well to adversity.",             synonyms:["tough","adaptable","strong"],     antonyms:["fragile","vulnerable"] },
+          { word:"trauma",     level:"B2", ipa:"/ˈtrɔːmə/",        def:"a deeply distressing or disturbing experience",    vi:"chấn thương tâm lý",  example:"She sought therapy to process her childhood trauma.",     synonyms:["shock","distress","wound"],       antonyms:["healing","recovery"] },
+          { word:"therapy",    level:"B1", ipa:"/ˈθerəpi/",         def:"treatment for physical or mental health problems", vi:"liệu pháp",           example:"Cognitive therapy helped him manage his anxiety.",        synonyms:["counseling","treatment","healing"], antonyms:[] },
+          { word:"burnout",    level:"B2", ipa:"/ˈbɜːnaʊt/",        def:"physical and mental exhaustion from overwork",     vi:"kiệt sức",            example:"Working 80-hour weeks led to complete burnout.",          synonyms:["exhaustion","fatigue","collapse"], antonyms:["energy","vitality"] },
+          { word:"mindful",    level:"C1", ipa:"/ˈmaɪndfəl/",       def:"conscious and aware of the present moment",        vi:"tỉnh thức",           example:"Being mindful helps reduce stress and anxiety.",          synonyms:["aware","attentive","present"],    antonyms:["distracted","oblivious"] },
+          { word:"anxiety",    level:"B1", ipa:"/æŋˈzaɪɪti/",       def:"a feeling of worry, nervousness and unease",       vi:"lo âu",               example:"Test anxiety affects many students' performance.",        synonyms:["worry","stress","apprehension"], antonyms:["calm","serenity"] },
+          { word:"depression", level:"B1", ipa:"/dɪˈpreʃən/",       def:"a serious mental health condition of extreme sadness",vi:"trầm cảm",          example:"Depression is one of the most common mental disorders.",  synonyms:["despair","gloom","melancholy"],   antonyms:["happiness","elation"] },
+          { word:"cope",       level:"B1", ipa:"/kəʊp/",             def:"to deal with something difficult successfully",    vi:"đương đầu, vượt qua", example:"She learned to cope with stress through meditation.",     synonyms:["manage","handle","endure"],       antonyms:["crumble","collapse"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  4. EDUCATION
+  // ──────────────────────────────────────────
+  {
+    id:"education", icon:"🎓", name:"Education", vi:"Giáo dục",
+    color:"#f59e0b", desc:"Học thuật, tư duy phản biện & kỹ năng",
+    topics: [
+      {
+        name:"Academic Life",
+        words: [
+          { word:"curriculum",  level:"B2", ipa:"/kəˈrɪkjʊləm/",   def:"the subjects and courses taught at a school",     vi:"chương trình học",   example:"The new curriculum includes coding and critical thinking.", synonyms:["syllabus","programme","coursework"], antonyms:[] },
+          { word:"thesis",      level:"B2", ipa:"/ˈθiːsɪs/",        def:"a long essay written for a university degree",    vi:"luận văn",           example:"She spent two years writing her doctoral thesis.",         synonyms:["dissertation","paper","essay"],  antonyms:[] },
+          { word:"scholarship", level:"B1", ipa:"/ˈskɒləʃɪp/",      def:"money awarded to a student to fund their education",vi:"học bổng",          example:"He won a full scholarship to study abroad.",              synonyms:["grant","bursary","award"],       antonyms:[] },
+          { word:"plagiarism",  level:"C1", ipa:"/ˈpleɪdʒərɪzəm/",  def:"copying someone's work and passing it off as your own",vi:"đạo văn",        example:"Plagiarism can result in expulsion from university.",     synonyms:["copying","theft","fraud"],       antonyms:["originality","integrity"] },
+          { word:"assessment",  level:"B2", ipa:"/əˈsesmənt/",       def:"an evaluation of a student's performance",        vi:"đánh giá",           example:"Continuous assessment is fairer than one final exam.",    synonyms:["evaluation","appraisal","test"], antonyms:[] },
+          { word:"seminar",     level:"B1", ipa:"/ˈsemɪnɑː/",        def:"a small group class for discussion and learning",  vi:"hội thảo học thuật", example:"The professor held a seminar on climate policy.",         synonyms:["workshop","tutorial","class"],   antonyms:[] },
+          { word:"graduate",    level:"A2", ipa:"/ˈɡrædʒueɪt/",      def:"to successfully complete a university degree",    vi:"tốt nghiệp",         example:"She graduated with honours from Oxford.",                synonyms:["qualify","finish","complete"],   antonyms:["drop out","fail"] },
+          { word:"lecture",     level:"A2", ipa:"/ˈlektʃə/",          def:"a formal educational talk to a large group",      vi:"bài giảng",          example:"The lecture on quantum physics was fascinating.",         synonyms:["talk","address","presentation"], antonyms:[] },
+        ]
+      },
+      {
+        name:"Critical Thinking",
+        words: [
+          { word:"analyze",    level:"B2", ipa:"/ˈænəlaɪz/",       def:"to examine something in detail to understand it",  vi:"phân tích",          example:"You must analyze both sides before drawing a conclusion.", synonyms:["examine","evaluate","study"],    antonyms:["ignore","overlook"] },
+          { word:"hypothesis", level:"C1", ipa:"/haɪˈpɒθɪsɪs/",   def:"a proposed explanation to be tested by research",  vi:"giả thuyết",         example:"The scientist formed a hypothesis about bacterial growth.", synonyms:["theory","assumption","premise"], antonyms:["fact","proof"] },
+          { word:"evidence",   level:"B1", ipa:"/ˈevɪdəns/",       def:"facts or signs that prove something is true",      vi:"bằng chứng",         example:"The jury needs strong evidence to reach a verdict.",      synonyms:["proof","data","support"],       antonyms:["speculation","assumption"] },
+          { word:"conclude",   level:"B1", ipa:"/kənˈkluːd/",      def:"to reach a decision after considering facts",      vi:"kết luận",           example:"We can conclude that diet affects mental health.",        synonyms:["infer","deduce","determine"],   antonyms:["begin","introduce"] },
+          { word:"perspective",level:"B2", ipa:"/pəˈspektɪv/",     def:"a particular way of thinking about something",    vi:"quan điểm",          example:"Reading widely gives you a broader perspective.",         synonyms:["viewpoint","standpoint","angle"],antonyms:[] },
+          { word:"argument",   level:"B1", ipa:"/ˈɑːɡjʊmənt/",    def:"a set of reasons given to support an idea",       vi:"lập luận",           example:"Her argument for free education was very convincing.",    synonyms:["reasoning","case","claim"],     antonyms:["agreement","acceptance"] },
+          { word:"critique",   level:"C1", ipa:"/krɪˈtiːk/",       def:"a detailed analysis and assessment of something",  vi:"phê bình, đánh giá", example:"The professor wrote a critique of the student's essay.",  synonyms:["review","appraisal","analysis"],antonyms:["praise","endorsement"] },
+          { word:"imply",      level:"B2", ipa:"/ɪmˈplaɪ/",         def:"to suggest something without saying it directly",  vi:"ngụ ý",              example:"Her silence seemed to imply agreement.",                  synonyms:["suggest","hint","indicate"],    antonyms:["state","declare"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  5. BUSINESS
+  // ──────────────────────────────────────────
+  {
+    id:"business", icon:"💼", name:"Business", vi:"Kinh doanh",
+    color:"#0ea5e9", desc:"Tài chính, kinh tế & nghề nghiệp",
+    topics: [
+      {
+        name:"Finance & Economy",
+        words: [
+          { word:"revenue",      level:"B2", ipa:"/ˈrevənjuː/",       def:"the total income earned by a company",           vi:"doanh thu",          example:"The company's annual revenue exceeded one billion dollars.", synonyms:["income","earnings","turnover"],  antonyms:["expenditure","loss"] },
+          { word:"invest",       level:"B1", ipa:"/ɪnˈvest/",          def:"to put money into something to gain profit later",vi:"đầu tư",            example:"She decided to invest her savings in renewable energy.",  synonyms:["fund","finance","back"],        antonyms:["withdraw","divest"] },
+          { word:"inflation",    level:"B2", ipa:"/ɪnˈfleɪʃən/",       def:"a general rise in prices over time",             vi:"lạm phát",           example:"High inflation reduces the purchasing power of consumers.", synonyms:["price rise","increase","surge"], antonyms:["deflation","decrease"] },
+          { word:"recession",    level:"B2", ipa:"/rɪˈseʃən/",          def:"a period of economic decline and reduced activity",vi:"suy thoái kinh tế", example:"The 2008 recession led to millions of job losses.",       synonyms:["downturn","slump","depression"],antonyms:["boom","growth"] },
+          { word:"deficit",      level:"C1", ipa:"/ˈdefɪsɪt/",          def:"when spending exceeds income or revenue",         vi:"thâm hụt",           example:"The government ran a large budget deficit this year.",    synonyms:["shortfall","debt","loss"],      antonyms:["surplus","profit"] },
+          { word:"merger",       level:"C1", ipa:"/ˈmɜːdʒə/",           def:"the combining of two companies into one",         vi:"sáp nhập",           example:"The merger created the world's largest airline.",         synonyms:["consolidation","union","fusion"],antonyms:["split","separation"] },
+          { word:"profit",       level:"A2", ipa:"/ˈprɒfɪt/",           def:"money gained after all costs are paid",           vi:"lợi nhuận",          example:"The startup turned a profit in its second year.",         synonyms:["gain","surplus","earnings"],    antonyms:["loss","deficit"] },
+          { word:"entrepreneur", level:"B2", ipa:"/ˌɒntrəprəˈnɜː/",    def:"someone who starts and runs their own business",  vi:"doanh nhân",         example:"Young entrepreneurs are disrupting traditional industries.", synonyms:["founder","innovator","pioneer"],antonyms:[] },
+        ]
+      },
+      {
+        name:"Work & Career",
+        words: [
+          { word:"collaborate", level:"B2", ipa:"/kəˈlæbəreɪt/",   def:"to work with others to achieve a common goal",   vi:"cộng tác",           example:"The two teams collaborated on the product launch.",       synonyms:["cooperate","partner","team up"], antonyms:["compete","hinder"] },
+          { word:"negotiate",  level:"B2", ipa:"/nɪˈɡəʊʃieɪt/",   def:"to discuss in order to reach a mutual agreement", vi:"đàm phán",           example:"They negotiated a better salary before accepting the job.", synonyms:["bargain","discuss","mediate"],  antonyms:["dictate","demand"] },
+          { word:"deadline",   level:"A2", ipa:"/ˈdedlaɪn/",        def:"the latest time by which a task must be done",    vi:"hạn chót",           example:"The deadline for applications is Friday at 5pm.",         synonyms:["due date","time limit","cutoff"],antonyms:[] },
+          { word:"recruit",    level:"B2", ipa:"/rɪˈkruːt/",        def:"to find and hire new employees for a company",    vi:"tuyển dụng",         example:"They are actively recruiting software engineers.",        synonyms:["hire","employ","headhunt"],     antonyms:["dismiss","fire"] },
+          { word:"promote",    level:"B1", ipa:"/prəˈməʊt/",        def:"to raise someone to a higher position or rank",   vi:"thăng chức",         example:"She was promoted to senior manager after three years.",   synonyms:["advance","elevate","upgrade"],  antonyms:["demote","downgrade"] },
+          { word:"resign",     level:"B1", ipa:"/rɪˈzaɪn/",         def:"to voluntarily leave a job or position",          vi:"từ chức",            example:"He resigned after disagreeing with company policy.",      synonyms:["quit","leave","step down"],     antonyms:["join","accept"] },
+          { word:"delegate",   level:"C1", ipa:"/ˈdelɪɡeɪt/",       def:"to assign a task to someone else to handle",      vi:"ủy thác, phân công", example:"Good managers delegate tasks effectively.",               synonyms:["assign","entrust","transfer"],  antonyms:["micromanage","retain"] },
+          { word:"redundant",  level:"C1", ipa:"/rɪˈdʌndənt/",      def:"no longer needed; made unemployed due to cuts",   vi:"dư thừa, bị sa thải", example:"Hundreds of workers were made redundant after the merger.", synonyms:["laid off","dismissed","surplus"],antonyms:["essential","employed"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  6. SOCIETY
+  // ──────────────────────────────────────────
+  {
+    id:"society", icon:"🏙️", name:"Society", vi:"Xã hội",
+    color:"#ec4899", desc:"Vấn đề xã hội, luật pháp & quản trị",
+    topics: [
+      {
+        name:"Social Issues",
+        words: [
+          { word:"inequality",      level:"B2", ipa:"/ˌɪnɪˈkwɒlɪti/",      def:"unfair differences in wealth or opportunity",   vi:"bất bình đẳng",      example:"Income inequality continues to widen in many countries.",  synonyms:["disparity","imbalance","gap"],    antonyms:["equality","fairness"] },
+          { word:"poverty",         level:"B1", ipa:"/ˈpɒvəti/",             def:"the state of being extremely poor",              vi:"nghèo đói",          example:"One in five children lives in poverty worldwide.",         synonyms:["deprivation","hardship","need"], antonyms:["wealth","prosperity"] },
+          { word:"discrimination",  level:"B2", ipa:"/dɪˌskrɪmɪˈneɪʃən/",   def:"unjust treatment of a group of people",          vi:"phân biệt đối xử",   example:"Discrimination based on race is illegal in most countries.",synonyms:["bias","prejudice","unfairness"], antonyms:["equality","fairness"] },
+          { word:"welfare",         level:"B2", ipa:"/ˈwelfeə/",              def:"government support provided to those in need",   vi:"phúc lợi xã hội",   example:"Welfare programmes help lift families out of poverty.",    synonyms:["benefits","aid","assistance"],   antonyms:[] },
+          { word:"integrate",       level:"B2", ipa:"/ˈɪntɪɡreɪt/",          def:"to combine groups into a unified whole",         vi:"hội nhập",           example:"Schools help integrate immigrant children into society.",   synonyms:["merge","include","assimilate"],  antonyms:["segregate","exclude"] },
+          { word:"diversity",       level:"B2", ipa:"/daɪˈvɜːsɪti/",         def:"the variety of people, ideas or things",         vi:"sự đa dạng",         example:"Diversity in the workplace improves creativity.",          synonyms:["variety","range","mixture"],     antonyms:["uniformity","sameness"] },
+          { word:"prejudice",       level:"B2", ipa:"/ˈpredʒʊdɪs/",          def:"an unfair opinion formed without real knowledge",vi:"định kiến",          example:"Prejudice against minorities remains a serious problem.",  synonyms:["bias","stereotype","intolerance"],antonyms:["fairness","open-mindedness"] },
+          { word:"protest",         level:"B1", ipa:"/ˈprəʊtest/",            def:"to publicly oppose or object to something",      vi:"phản đối, biểu tình",example:"Thousands gathered to protest the new education cuts.",    synonyms:["demonstrate","object","oppose"],antonyms:["support","approve"] },
+        ]
+      },
+      {
+        name:"Law & Justice",
+        words: [
+          { word:"legislation", level:"C1", ipa:"/ˌledʒɪˈsleɪʃən/", def:"laws made by a government or parliament",         vi:"pháp chế, luật pháp",example:"New legislation was passed to tackle online fraud.",       synonyms:["law","statute","regulation"],    antonyms:[] },
+          { word:"enforce",     level:"B2", ipa:"/ɪnˈfɔːs/",         def:"to make sure a rule or law is obeyed",             vi:"thực thi",           example:"Police are responsible for enforcing traffic laws.",       synonyms:["uphold","implement","apply"],    antonyms:["ignore","waive"] },
+          { word:"corrupt",     level:"B2", ipa:"/kəˈrʌpt/",          def:"dishonestly using power or position for personal gain",vi:"tham nhũng",       example:"A corrupt official was caught taking bribes.",            synonyms:["dishonest","fraudulent","crooked"],antonyms:["honest","upright"] },
+          { word:"verdict",     level:"B2", ipa:"/ˈvɜːdɪkt/",         def:"a decision reached by a court or jury",            vi:"phán quyết",         example:"The jury delivered a not-guilty verdict after deliberation.",synonyms:["decision","ruling","judgment"],  antonyms:[] },
+          { word:"penalty",     level:"B1", ipa:"/ˈpenəlti/",          def:"a punishment for breaking a law or rule",          vi:"hình phạt",          example:"The penalty for drink-driving includes a large fine.",    synonyms:["punishment","fine","sentence"],  antonyms:["reward","pardon"] },
+          { word:"sanction",    level:"C1", ipa:"/ˈsæŋkʃən/",          def:"an official restriction or punishment",            vi:"chế tài",            example:"Economic sanctions were imposed on the country.",         synonyms:["penalty","restriction","ban"],   antonyms:["approval","reward"] },
+          { word:"testify",     level:"B2", ipa:"/ˈtestɪfaɪ/",         def:"to give evidence or a statement in court",         vi:"làm chứng",          example:"The witness was called to testify about what she saw.",    synonyms:["swear","attest","witness"],      antonyms:[] },
+          { word:"acquit",      level:"C1", ipa:"/əˈkwɪt/",            def:"to officially declare someone not guilty of a crime",vi:"tuyên trắng án",   example:"The defendant was acquitted due to lack of evidence.",    synonyms:["clear","exonerate","absolve"],   antonyms:["convict","sentence"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  7. SCIENCE & TECHNOLOGY
+  // ──────────────────────────────────────────
+  {
+    id:"science", icon:"🔬", name:"Science & Tech", vi:"Khoa học & Công nghệ",
+    color:"#06b6d4", desc:"Đổi mới sáng tạo, nghiên cứu & khám phá",
+    topics: [
+      {
+        name:"Technology",
+        words: [
+          { word:"algorithm",   level:"B2", ipa:"/ˈælɡərɪðəm/",    def:"a set of rules for solving a problem or calculation", vi:"thuật toán",          example:"Search engines use complex algorithms to rank results.",  synonyms:["formula","procedure","method"],  antonyms:[] },
+          { word:"automation",  level:"B2", ipa:"/ˌɔːtəˈmeɪʃən/",  def:"using machines to perform tasks with little human input",vi:"tự động hóa",       example:"Automation is replacing many factory jobs.",              synonyms:["mechanization","AI","robotics"], antonyms:["manual work","labour"] },
+          { word:"disrupt",     level:"B2", ipa:"/dɪsˈrʌpt/",       def:"to radically change an industry or process",         vi:"phá vỡ, cách mạng hóa",example:"Smartphones disrupted the camera and music industries.", synonyms:["revolutionize","overturn","shake up"],antonyms:["maintain","preserve"] },
+          { word:"innovation",  level:"B1", ipa:"/ˌɪnəˈveɪʃən/",   def:"a new method, idea or product",                      vi:"đổi mới sáng tạo",   example:"Continuous innovation keeps companies competitive.",       synonyms:["invention","breakthrough","novelty"],antonyms:["stagnation","tradition"] },
+          { word:"simulate",    level:"B2", ipa:"/ˈsɪmjʊleɪt/",    def:"to create a computer model of a real process",        vi:"mô phỏng",            example:"Pilots simulate emergencies in training programmes.",      synonyms:["model","replicate","imitate"],   antonyms:[] },
+          { word:"patent",      level:"B2", ipa:"/ˈpeɪtənt/",       def:"a legal right protecting an inventor's creation",     vi:"bằng sáng chế",      example:"She filed a patent for her new battery design.",          synonyms:["copyright","licence","protection"],antonyms:[] },
+          { word:"artificial",  level:"B1", ipa:"/ˌɑːtɪˈfɪʃəl/",   def:"made or produced by humans, not occurring naturally", vi:"nhân tạo",            example:"Artificial intelligence is transforming healthcare.",      synonyms:["synthetic","man-made","simulated"],antonyms:["natural","organic"] },
+          { word:"obsolete",    level:"C1", ipa:"/ˈɒbsəliːt/",      def:"no longer used or useful because something newer exists",vi:"lỗi thời",          example:"Fax machines have become obsolete in most offices.",      synonyms:["outdated","old-fashioned","defunct"],antonyms:["current","modern"] },
+        ]
+      },
+      {
+        name:"Research & Discovery",
+        words: [
+          { word:"breakthrough",level:"B2", ipa:"/ˈbreɪkθruː/",    def:"an important discovery or development",               vi:"đột phá",             example:"The vaccine was a major breakthrough in medicine.",       synonyms:["discovery","advance","milestone"],antonyms:["setback","failure"] },
+          { word:"empirical",   level:"C1", ipa:"/ɪmˈpɪrɪkəl/",    def:"based on observation and experiment, not just theory",vi:"thực nghiệm",         example:"Empirical evidence is essential in scientific research.",  synonyms:["observed","experimental","factual"],antonyms:["theoretical","speculative"] },
+          { word:"variable",    level:"B2", ipa:"/ˈveəriəbl/",      def:"a factor that can change in an experiment",           vi:"biến số",             example:"Temperature was the key variable in the experiment.",     synonyms:["factor","element","parameter"],  antonyms:["constant","fixed"] },
+          { word:"findings",    level:"B2", ipa:"/ˈfaɪndɪŋz/",      def:"the results or conclusions of research",              vi:"kết quả nghiên cứu",  example:"The findings suggested a link between diet and cancer.",  synonyms:["results","conclusions","data"],  antonyms:[] },
+          { word:"phenomenon",  level:"B2", ipa:"/fɪˈnɒmɪnən/",     def:"an observable fact or event in nature",               vi:"hiện tượng",          example:"The Northern Lights are a stunning natural phenomenon.",  synonyms:["occurrence","event","fact"],     antonyms:[] },
+          { word:"pioneer",     level:"B2", ipa:"/ˌpaɪəˈnɪə/",      def:"the first to explore or develop something new",       vi:"người tiên phong",    example:"Marie Curie was a pioneer in radioactivity research.",    synonyms:["trailblazer","innovator","founder"],antonyms:["follower","imitator"] },
+          { word:"replicate",   level:"C1", ipa:"/ˈreplɪkeɪt/",     def:"to repeat an experiment to verify its results",       vi:"tái lập thí nghiệm",  example:"Other labs failed to replicate the original findings.",   synonyms:["reproduce","repeat","duplicate"], antonyms:["original","unique"] },
+          { word:"profound",    level:"B2", ipa:"/prəˈfaʊnd/",       def:"very great, intense or far-reaching in effect",       vi:"sâu sắc, to lớn",     example:"The discovery had a profound impact on modern medicine.", synonyms:["deep","significant","major"],    antonyms:["superficial","minor"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  8. ARTS & MEDIA
+  // ──────────────────────────────────────────
+  {
+    id:"arts", icon:"🎨", name:"Arts & Media", vi:"Nghệ thuật & Truyền thông",
+    color:"#f97316", desc:"Văn học, nghệ thuật & truyền thông đại chúng",
+    topics: [
+      {
+        name:"Arts & Literature",
+        words: [
+          { word:"aesthetic",  level:"C1", ipa:"/iːsˈθetɪk/",      def:"relating to beauty and the appreciation of art",     vi:"thẩm mỹ",             example:"The architect was praised for the aesthetic design.",      synonyms:["artistic","beautiful","tasteful"],antonyms:["ugly","utilitarian"] },
+          { word:"narrative",  level:"B2", ipa:"/ˈnærətɪv/",        def:"a spoken or written account of events; a story",     vi:"câu chuyện, tường thuật",example:"The film has a compelling narrative about family bonds.", synonyms:["story","account","tale"],        antonyms:[] },
+          { word:"genre",      level:"B2", ipa:"/ˈʒɒnrə/",          def:"a category or type of art, music or literature",     vi:"thể loại",            example:"Mystery is her favourite genre of fiction.",              synonyms:["category","type","style"],       antonyms:[] },
+          { word:"portray",    level:"B2", ipa:"/pɔːˈtreɪ/",        def:"to represent someone or something in art or writing", vi:"khắc họa",            example:"The novel portrays life in 19th-century London vividly.", synonyms:["depict","represent","describe"], antonyms:[] },
+          { word:"interpret",  level:"B2", ipa:"/ɪnˈtɜːprɪt/",      def:"to explain the meaning of something",                vi:"diễn giải",           example:"Each reader interprets the poem differently.",            synonyms:["explain","analyse","understand"],antonyms:["misunderstand","confuse"] },
+          { word:"abstract",   level:"B2", ipa:"/ˈæbstrækt/",        def:"existing as ideas rather than concrete things; non-representational art",vi:"trừu tượng",example:"Picasso is known for his abstract style of painting.",  synonyms:["conceptual","theoretical","non-literal"],antonyms:["concrete","literal"] },
+          { word:"vivid",      level:"B2", ipa:"/ˈvɪvɪd/",           def:"producing powerful, clear mental images",            vi:"sinh động, rõ nét",   example:"Her vivid descriptions made the story come to life.",     synonyms:["bright","striking","graphic"],   antonyms:["dull","faint"] },
+          { word:"satirize",   level:"C1", ipa:"/ˈsætɪraɪz/",        def:"to mock or criticise using humour or irony",         vi:"châm biếm",           example:"The cartoon satirizes political corruption effectively.",  synonyms:["mock","ridicule","lampoon"],     antonyms:["praise","celebrate"] },
+        ]
+      },
+      {
+        name:"Media & Communication",
+        words: [
+          { word:"bias",       level:"B2", ipa:"/ˈbaɪəs/",           def:"an unfair preference for one side or viewpoint",     vi:"thành kiến, thiên vị",example:"Journalists must be aware of their own bias.",            synonyms:["prejudice","partiality","slant"], antonyms:["objectivity","fairness"] },
+          { word:"propaganda", level:"C1", ipa:"/ˌprɒpəˈɡændə/",    def:"information used to promote a political cause",      vi:"tuyên truyền",        example:"The government used propaganda to boost public morale.",  synonyms:["misinformation","spin","rhetoric"],antonyms:["truth","fact"] },
+          { word:"viral",      level:"B1", ipa:"/ˈvaɪrəl/",          def:"spreading rapidly and widely across the internet",   vi:"lan truyền mạng",     example:"The video went viral and got 50 million views overnight.",synonyms:["trending","widespread","popular"],antonyms:["obscure","ignored"] },
+          { word:"credible",   level:"B2", ipa:"/ˈkredɪbl/",          def:"able to be trusted and believed",                    vi:"đáng tin cậy",        example:"Always check if your news source is credible.",           synonyms:["reliable","trustworthy","valid"],antonyms:["unreliable","dubious"] },
+          { word:"broadcast",  level:"B1", ipa:"/ˈbrɔːdkɑːst/",      def:"to transmit a programme on TV, radio or online",     vi:"phát sóng",           example:"The match will be broadcast live on national television.", synonyms:["air","transmit","stream"],       antonyms:[] },
+          { word:"expose",     level:"B2", ipa:"/ɪkˈspəʊz/",          def:"to reveal something hidden or dishonest to the public",vi:"phơi bày, vạch trần",example:"The journalist exposed the politician's secret dealings.", synonyms:["reveal","uncover","disclose"],   antonyms:["hide","conceal"] },
+          { word:"anonymous",  level:"B2", ipa:"/əˈnɒnɪməs/",         def:"not revealing or known by name",                     vi:"ẩn danh",             example:"The whistleblower remained anonymous for safety.",        synonyms:["unnamed","unknown","unidentified"],antonyms:["identified","named"] },
+          { word:"censorship", level:"C1", ipa:"/ˈsensəʃɪp/",         def:"the suppression of speech or media by authorities",  vi:"kiểm duyệt",          example:"Censorship of the press is a sign of authoritarianism.", synonyms:["suppression","control","ban"],   antonyms:["freedom","openness"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  9. TRAVEL & URBAN
+  // ──────────────────────────────────────────
+  {
+    id:"travel", icon:"✈️", name:"Travel & Urban", vi:"Du lịch & Đô thị",
+    color:"#14b8a6", desc:"Du lịch, văn hóa địa phương & cuộc sống đô thị",
+    topics: [
+      {
+        name:"Tourism & Travel",
+        words: [
+          { word:"itinerary",     level:"C1", ipa:"/aɪˈtɪnərəri/",      def:"a detailed plan or route for a journey",          vi:"lịch trình",          example:"The tour guide handed out a full itinerary for the trip.", synonyms:["schedule","plan","route"],       antonyms:[] },
+          { word:"accommodation", level:"B1", ipa:"/əˌkɒməˈdeɪʃən/",    def:"a place where someone can stay or live",          vi:"chỗ ở",               example:"The hotel accommodation was comfortable and affordable.",  synonyms:["lodging","housing","dwelling"],  antonyms:[] },
+          { word:"exotic",        level:"B2", ipa:"/ɪɡˈzɒtɪk/",          def:"originating from a distant, unusual place",       vi:"kỳ lạ, xa lạ",        example:"The market sold exotic fruits from Southeast Asia.",       synonyms:["foreign","unusual","unfamiliar"],antonyms:["ordinary","local","familiar"] },
+          { word:"heritage",      level:"B2", ipa:"/ˈherɪtɪdʒ/",          def:"traditions and culture passed down from the past",vi:"di sản",              example:"The temple is a UNESCO World Heritage site.",             synonyms:["legacy","tradition","culture"],  antonyms:[] },
+          { word:"navigate",      level:"B2", ipa:"/ˈnævɪɡeɪt/",          def:"to find the correct route to a destination",     vi:"điều hướng",          example:"It's hard to navigate the city without a map.",           synonyms:["travel","journey","direct"],     antonyms:[] },
+          { word:"nomadic",       level:"C1", ipa:"/nəʊˈmædɪk/",          def:"moving from place to place without a fixed home", vi:"du mục",              example:"Some tribes still live a nomadic lifestyle.",             synonyms:["wandering","roaming","travelling"],antonyms:["settled","sedentary"] },
+          { word:"currency",      level:"B1", ipa:"/ˈkʌrənsi/",            def:"the system of money used in a particular country",vi:"tiền tệ",             example:"You should exchange currency before travelling abroad.",   synonyms:["money","cash","exchange"],       antonyms:[] },
+          { word:"souvenir",      level:"A2", ipa:"/ˌsuːvəˈnɪə/",          def:"an object bought to remember a trip or event",    vi:"đồ lưu niệm",         example:"She brought back a souvenir magnet from every country.",  synonyms:["memento","keepsake","gift"],     antonyms:[] },
+        ]
+      },
+      {
+        name:"Urban Life",
+        words: [
+          { word:"commute",       level:"B2", ipa:"/kəˈmjuːt/",           def:"to travel regularly between home and work",       vi:"đi làm hằng ngày",   example:"He commutes two hours each day by train.",                synonyms:["travel","journey","shuttle"],    antonyms:[] },
+          { word:"infrastructure",level:"B2", ipa:"/ˈɪnfrəˌstrʌktʃə/",   def:"the basic systems a city needs to function",      vi:"cơ sở hạ tầng",      example:"Poor infrastructure slows economic development.",         synonyms:["systems","facilities","network"],antonyms:[] },
+          { word:"congestion",    level:"B2", ipa:"/kənˈdʒestʃən/",        def:"too many vehicles causing slow movement",         vi:"tắc nghẽn",           example:"Rush-hour congestion adds an hour to most commutes.",     synonyms:["traffic jam","gridlock","delay"], antonyms:["flow","clearance"] },
+          { word:"suburb",        level:"B1", ipa:"/ˈsʌbɜːb/",             def:"a residential area outside a city centre",        vi:"vùng ngoại ô",        example:"Many families move to the suburbs for more space.",       synonyms:["outskirts","residential area","commuter belt"],antonyms:["city centre","downtown"] },
+          { word:"pedestrian",    level:"B1", ipa:"/pəˈdestriən/",          def:"a person who is walking, especially in a city",   vi:"người đi bộ",         example:"The new bridge is for pedestrians and cyclists only.",    synonyms:["walker","passer-by","foot traveller"],antonyms:["motorist","driver"] },
+          { word:"renovate",      level:"B2", ipa:"/ˈrenəveɪt/",            def:"to repair and improve an old building",           vi:"cải tạo, sửa chữa",  example:"The city is renovating its ageing public housing estates.", synonyms:["restore","refurbish","upgrade"], antonyms:["demolish","neglect"] },
+          { word:"metropolitan",  level:"C1", ipa:"/ˌmetrəˈpɒlɪtən/",      def:"relating to or characteristic of a large city",   vi:"thuộc đô thị lớn",   example:"Tokyo is one of the world's great metropolitan areas.",   synonyms:["urban","city","cosmopolitan"],   antonyms:["rural","provincial"] },
+          { word:"densely",       level:"B2", ipa:"/ˈdensli/",               def:"with many people or things packed closely together",vi:"dày đặc",           example:"Hong Kong is one of the most densely populated cities.",  synonyms:["thickly","closely","tightly"],   antonyms:["sparsely","thinly"] },
+        ]
+      },
+    ]
+  },
+  // ──────────────────────────────────────────
+  //  10. FOOD & LIFESTYLE
+  // ──────────────────────────────────────────
+  {
+    id:"food", icon:"🍽️", name:"Food & Lifestyle", vi:"Ẩm thực & Lối sống",
+    color:"#84cc16", desc:"Ẩm thực, hương vị & hành động trong cuộc sống",
+    topics: [
+      {
+        name: "Food & Taste",
+    words: [
+      {
+        word: "savory", level: "B2", ipa: "/ˈseɪvəri/",
+        def: "having a strong, pleasant salty or spicy taste",
+        vi: "mặn mà, đậm đà",
+        example: "The savory soup warmed us up on a cold day.",
+        synonyms: ["flavorful", "tasty", "seasoned"],
+        antonyms: ["bland", "sweet"],
+      },
+      {
+        word: "bland", level: "B2", ipa: "/blænd/",
+        def: "lacking strong flavour or interesting qualities",
+        vi: "nhạt nhẽo, vô vị",
+        example: "The hospital food was bland and unappealing.",
+        synonyms: ["tasteless", "flat", "dull"],
+        antonyms: ["spicy", "flavorful"],
+      },
+      {
+        word: "pungent", level: "C1", ipa: "/ˈpʌndʒənt/",
+        def: "having a very strong, sharp smell or taste",
+        vi: "hăng, nồng nặc",
+        example: "The pungent smell of garlic filled the kitchen.",
+        synonyms: ["strong", "sharp", "acrid"],
+        antonyms: ["mild", "faint"],
+      },
+      {
+        word: "zesty", level: "C1", ipa: "/ˈzesti/",
+        def: "having a bright, exciting, sharp flavour",
+        vi: "cay thơm, có hương vị đặc trưng",
+        example: "The zesty lemon dressing made the salad refreshing.",
+        synonyms: ["tangy", "lively", "sharp"],
+        antonyms: ["bland", "dull"],
+      },
+      {
+        word: "tender", level: "B1", ipa: "/ˈtendə/",
+        def: "soft and easy to cut or chew",
+        vi: "mềm, non",
+        example: "The slow-cooked beef was so tender it fell apart.",
+        synonyms: ["soft", "juicy", "delicate"],
+        antonyms: ["tough", "chewy"],
+      },
+      {
+        word: "crispy", level: "B1", ipa: "/ˈkrɪspi/",
+        def: "pleasantly firm and making a crunching sound",
+        vi: "giòn rụm",
+        example: "Nothing beats a plate of crispy fried chicken.",
+        synonyms: ["crunchy", "crisp", "brittle"],
+        antonyms: ["soft", "soggy"],
+      },
+      {
+        word: "tangy", level: "C1", ipa: "/ˈtæŋi/",
+        def: "having a sharp, slightly sour taste or smell",
+        vi: "chua chua, the the",
+        example: "She loved the tangy taste of tamarind candy.",
+        synonyms: ["sharp", "sour", "tart"],
+        antonyms: ["sweet", "mild"],
+      },
+      {
+        word: "bitter", level: "A2", ipa: "/ˈbɪtə/",
+        def: "having a sharp, unpleasant taste",
+        vi: "đắng",
+        example: "Black coffee has a bitter taste without sugar.",
+        synonyms: ["sharp", "harsh", "acrid"],
+        antonyms: ["sweet", "sugary"],
+      },
+    ]
+  },
+  {
+    name: "Actions",
+    words: [
+      {
+        word: "devour", level: "B2", ipa: "/dɪˈvaʊə/",
+        def: "to eat something quickly and eagerly",
+        vi: "ăn ngấu nghiến, đọc ngấu nghiến",
+        example: "He devoured the entire pizza in minutes.",
+        synonyms: ["gobble", "wolf", "consume"],
+        antonyms: ["nibble", "pick at"],
+      },
+      {
+        word: "stumble", level: "B1", ipa: "/ˈstʌmbəl/",
+        def: "to hit your foot on something and almost fall",
+        vi: "vấp ngã, đi loạng choạng",
+        example: "She stumbled on the loose cobblestones.",
+        synonyms: ["trip", "stagger", "falter"],
+        antonyms: ["stride", "glide"],
+      },
+      {
+        word: "whisper", level: "A2", ipa: "/ˈwɪspə/",
+        def: "to speak very quietly so only nearby people can hear",
+        vi: "thì thầm, nói khẽ",
+        example: "They whispered so they wouldn't wake the baby.",
+        synonyms: ["murmur", "mutter", "breathe"],
+        antonyms: ["shout", "yell"],
+      },
+      {
+        word: "vanish", level: "B1", ipa: "/ˈvænɪʃ/",
+        def: "to disappear suddenly and completely",
+        vi: "biến mất đột ngột",
+        example: "The magician made the rabbit vanish.",
+        synonyms: ["disappear", "fade", "evaporate"],
+        antonyms: ["appear", "emerge"],
+      },
+      {
+        word: "wander", level: "B1", ipa: "/ˈwɒndə/",
+        def: "to walk slowly without a fixed destination",
+        vi: "lang thang, đi lơ đãng",
+        example: "We wandered through the old streets for hours.",
+        synonyms: ["roam", "drift", "stroll"],
+        antonyms: ["rush", "march"],
+      },
+      {
+        word: "shiver", level: "B1", ipa: "/ˈʃɪvə/",
+        def: "to shake slightly because of cold or fear",
+        vi: "run rẩy, rùng mình",
+        example: "She shivered in the cold night air.",
+        synonyms: ["tremble", "quiver", "shake"],
+        antonyms: ["relax", "steady"],
+      },
+      {
+        word: "glare", level: "B2", ipa: "/ɡleə/",
+        def: "to stare at someone in an angry or fierce way",
+        vi: "nhìn trừng trừng, nhìn giận dữ",
+        example: "He glared at the driver who cut in front of him.",
+        synonyms: ["scowl", "stare", "glower"],
+        antonyms: ["smile", "beam"],
+      },
+      {
+        word: "linger", level: "C1", ipa: "/ˈlɪŋɡə/",
+        def: "to stay somewhere longer than expected",
+        vi: "nán lại, lưu lại",
+        example: "The smell of her perfume lingered in the room.",
+        synonyms: ["loiter", "dawdle", "remain"],
+        antonyms: ["rush", "leave"],
+      },
+    ]
+  }
+    ]   // close topics[]
+  }     // close food field
+];      // close LIBRARY
+
+// ─────────────────────────────────────────────
+//  BACKWARD COMPAT — flat topic list
+// ─────────────────────────────────────────────
+const TOPICS = LIBRARY.flatMap(f => f.topics);
+
+// ─────────────────────────────────────────────
+//  GAME STATE
+// ─────────────────────────────────────────────
+let state = {
+  score: 0,
+  lives: 3,
+  combo: 0,
+  bestCombo: 0,
+  wave: 1,
+  currentTarget: null,
+  bubbles: [],
+  running: false,
+  tickTimer: null,
+  mode: 'definition',
+  wordsCorrect: [],
+  wordsWrong: [],
+  // Queue system
+  wordQueue: [],   // flat shuffled list of { wordObj, topicName }
+  queueIndex: 0,
+  sessionSeen: 0,  // tổng từ đã hỏi trong session
+  // Library navigation
+  selectedTopics: null,   // null = toàn bộ TOPICS
+  selectedField: null,
+};
+
+// ─────────────────────────────────────────────
+//  DOM REFS
+// ─────────────────────────────────────────────
+const arena          = document.getElementById('arena');
+const definitionBox  = document.getElementById('prompt-text');
+const scoreEl        = document.getElementById('score');
+const livesEl        = document.getElementById('lives');
+const comboDisplay   = document.getElementById('combo-display');
+const comboNum       = document.getElementById('combo-num');
+const progressFill   = document.getElementById('progress-fill');
+const topicName      = document.getElementById('topic-name');
+const damageOverlay  = document.getElementById('damage-overlay');
+const levelToast     = document.getElementById('level-toast');
+const waveBadge      = document.getElementById('wave-badge');
+const startScreen    = document.getElementById('start-screen');
+const gameoverScreen = document.getElementById('gameover-screen');
+const libraryScreen  = document.getElementById('library-screen');
+const fieldScreen    = document.getElementById('field-screen');
+
+// ─────────────────────────────────────────────
+//  SCREEN NAVIGATION
+// ─────────────────────────────────────────────
+const ALL_SCREENS = [libraryScreen, fieldScreen, startScreen, gameoverScreen];
+
+function showScreen(name) {
+  ALL_SCREENS.forEach(s => s.style.display = 'none');
+  if (name === 'library') libraryScreen.style.display = 'flex';
+  if (name === 'field')   fieldScreen.style.display   = 'flex';
+  if (name === 'start')   startScreen.style.display   = 'flex';
+  if (name === 'gameover') gameoverScreen.style.display = 'flex';
+}
+
+// ─────────────────────────────────────────────
+//  LIBRARY SCREEN
+// ─────────────────────────────────────────────
+function renderLibrary() {
+  const grid = document.getElementById('library-grid');
+  grid.innerHTML = '';
+  LIBRARY.forEach(field => {
+    const totalWords = field.topics.reduce((n, t) => n + t.words.length, 0);
+    const card = document.createElement('div');
+    card.className = 'field-card';
+    card.innerHTML = `
+      <span class="field-card-icon">${field.icon}</span>
+      <div class="field-card-name">${field.name}</div>
+      <div class="field-card-vi">${field.vi}</div>
+      <div class="field-card-count">${totalWords} từ</div>
+    `;
+    card.addEventListener('click', () => openField(field));
+    grid.appendChild(card);
+  });
+}
+
+// ─────────────────────────────────────────────
+//  FIELD SCREEN
+// ─────────────────────────────────────────────
+function openField(field) {
+  state.selectedField = field;
+  document.getElementById('field-header-icon').textContent = field.icon;
+  document.getElementById('field-title').textContent = field.name;
+  document.getElementById('field-subdesc').textContent = field.desc;
+
+  const list = document.getElementById('topic-list');
+  list.innerHTML = '';
+  field.topics.forEach(topic => {
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.innerHTML = `
+      <div class="topic-card-left">
+        <div class="topic-card-name">${topic.name}</div>
+        <div class="topic-card-count">${topic.words.length} từ vựng</div>
+      </div>
+      <div class="topic-card-arrow">›</div>
+    `;
+    card.addEventListener('click', () => {
+      state.selectedTopics = [topic];
+      showScreen('start');
+    });
+    list.appendChild(card);
+  });
+
+  showScreen('field');
+}
+
+document.getElementById('field-back-btn').addEventListener('click', () => showScreen('library'));
+
+document.getElementById('field-play-all-btn').addEventListener('click', () => {
+  state.selectedTopics = state.selectedField ? state.selectedField.topics : null;
+  showScreen('start');
+});
+
+// ─────────────────────────────────────────────
+//  MODE SELECT
+// ─────────────────────────────────────────────
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.mode = btn.dataset.mode;
+  });
+});
+
+document.getElementById('mute-btn').addEventListener('click', () => {
+  sfxEnabled = !sfxEnabled;
+  if (!sfxEnabled) tts && tts.cancel();
+  document.getElementById('mute-btn').textContent = sfxEnabled ? '🔊' : '🔇';
+});
+
+document.getElementById('speak-btn').addEventListener('click', () => {
+  if (!state.currentTarget) return;
+  const text = definitionBox.textContent;
+  const lang = state.currentPromptLang || 'en-US';
+  tts.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang  = lang;
+  utt.rate  = 0.85;
+  utt.pitch = 1.05;
+  if (lang.startsWith('en') && enVoice) utt.voice = enVoice;
+  tts.speak(utt);
+  animateSpeaker();
+});
+
+document.getElementById('start-btn').addEventListener('click', startGame);
+document.getElementById('restart-btn').addEventListener('click', () => {
+  gameoverScreen.style.display = 'none';
+  startGame();
+});
+document.getElementById('menu-btn').addEventListener('click', () => {
+  showScreen('library');
+});
+
+// ─────────────────────────────────────────────
+//  HELPERS
+// ─────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getArenaH() { return arena.getBoundingClientRect().height; }
+function getArenaW() { return arena.getBoundingClientRect().width; }
+
+function getPrompt(wordObj) {
+  const mode = state.mode === 'mixed'
+    ? (Math.random() < 0.5 ? 'definition' : 'translation')
+    : state.mode;
+  if (mode === 'translation') {
+    state.currentPromptLang = 'vi-VN';
+    return wordObj.vi;
+  } else {
+    state.currentPromptLang = 'en-US';
+    return wordObj.def;
+  }
+}
+
+// ─────────────────────────────────────────────
+//  SPAWN BUBBLE
+// ─────────────────────────────────────────────
+function spawnBubble(word, isCorrect) {
+  const el = document.createElement('div');
+  el.className = 'word-bubble ' + (isCorrect ? 'correct' : 'wrong');
+  el.textContent = word;
+
+  const w = getArenaW();
+  const x = 20 + Math.random() * (w - 160);
+  el.style.left = x + 'px';
+
+  const speed = 0.6 + state.wave * 0.18 + Math.random() * 0.3; // px per tick
+  let y = -60;
+  el.style.top = y + 'px';
+
+  arena.appendChild(el);
+
+  const bubble = { el, y, speed, word, isCorrect, alive: true };
+  state.bubbles.push(bubble);
+
+  el.addEventListener('click', (e) => onBubbleClick(bubble, e));
+  return bubble;
+}
+
+// ─────────────────────────────────────────────
+//  SPAWN WAVE (correct + distractors)
+// ─────────────────────────────────────────────
+// Tạo flat queue xáo trộn từ toàn bộ từ vựng
+function buildQueue() {
+  const pool = state.selectedTopics || TOPICS;
+  const all = [];
+  pool.forEach(topic => {
+    topic.words.forEach(wordObj => {
+      all.push({ wordObj, topicName: topic.name, topicWords: topic.words });
+    });
+  });
+  return shuffle(all);
+}
+
+function getDistractors(correctWord, topicWords, count) {
+  // Ưu tiên distractor cùng topic, bổ sung từ topic khác nếu thiếu
+  const sameTopic = topicWords.map(w => w.word).filter(w => w !== correctWord);
+  const otherTopics = [];
+  TOPICS.forEach(t => {
+    if (!t.words.find(w => w.word === correctWord)) {
+      t.words.forEach(w => otherTopics.push(w.word));
+    }
+  });
+  const pool = shuffle([...sameTopic, ...shuffle(otherTopics)]);
+  return pool.slice(0, count);
+}
+
+function spawnQuestion() {
+  if (!state.running) return;
+
+  // Clear old bubbles
+  state.bubbles.forEach(b => b.el.remove());
+  state.bubbles = [];
+
+  // Lấy từ tiếp theo từ queue; reshuffle khi hết vòng
+  if (state.queueIndex >= state.wordQueue.length) {
+    state.wordQueue = buildQueue();
+    state.queueIndex = 0;
+    state.wave++;
+    showLevelToast('🔁 Vòng mới — từ xáo trộn lại!');
+    updateWaveInfo();
+  }
+
+  const { wordObj, topicName: tName, topicWords } = state.wordQueue[state.queueIndex];
+  state.currentTarget = wordObj;
+  document.getElementById('topic-name').textContent = tName;
+
+  // Prompt
+  const prompt = getPrompt(wordObj);
+  definitionBox.textContent = prompt;
+
+  // Enable speak button
+  const speakBtn = document.getElementById('speak-btn');
+  speakBtn.disabled = false;
+
+  // Distractor count based on wave
+  const distractorCount = Math.min(2 + Math.floor(state.wave / 2), 5);
+
+  const distractors = getDistractors(wordObj.word, topicWords, distractorCount);
+  const allWords = shuffle([wordObj.word, ...distractors]);
+
+  // Stagger spawn
+  allWords.forEach((word, i) => {
+    setTimeout(() => {
+      if (state.running) spawnBubble(word, word === wordObj.word);
+    }, i * 300);
+  });
+}
+
+// ─────────────────────────────────────────────
+//  TICK — move bubbles down
+// ─────────────────────────────────────────────
+function tick() {
+  const h = getArenaH();
+
+  state.bubbles.forEach(b => {
+    if (!b.alive) return;
+    b.y += b.speed;
+    b.el.style.top = b.y + 'px';
+
+    // Fell off screen
+    if (b.y > h) {
+      b.alive = false;
+      b.el.remove();
+
+      if (b.isCorrect) {
+        // Missed correct word
+        missedCorrect();
+      }
+    }
+  });
+
+  // Remove dead bubbles
+  state.bubbles = state.bubbles.filter(b => b.alive);
+}
+
+// ─────────────────────────────────────────────
+//  CLICK HANDLER
+// ─────────────────────────────────────────────
+function onBubbleClick(bubble, e) {
+  if (!bubble.alive || !state.running) return;
+  bubble.alive = false;
+
+  const cx = e ? e.clientX : window.innerWidth / 2;
+  const cy = e ? e.clientY : window.innerHeight / 2;
+
+  if (bubble.isCorrect) {
+    // ✅ Correct
+    state.combo++;
+    if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+    const pts = 10 * (1 + Math.floor(state.combo / 3));
+    state.score += pts;
+    state.answered++;
+
+    // Track từ đúng (tránh trùng)
+    const t = state.currentTarget;
+    if (t && !state.wordsCorrect.find(w => w.word === t.word))
+      state.wordsCorrect.push({ word: t.word, def: t.def, vi: t.vi });
+
+    sfxCorrect(state.combo);
+    showFeedback(cx, cy, true);
+    // Phát âm từ vừa trả lời đúng (delay nhỏ để không đè sfx)
+    const correctWord = state.currentTarget.word;
+    setTimeout(() => { speakWord(correctWord); animateSpeaker(); }, 320);
+
+    bubble.el.classList.add('pop-correct');
+    spawnStar(bubble.el, pts);
+    showCombo();
+    updateScore();
+    updateProgress();
+
+    // Kill remaining bubbles
+    setTimeout(() => {
+      state.bubbles.forEach(b => { b.alive = false; b.el.remove(); });
+      state.bubbles = [];
+      nextWord();
+    }, 350);
+
+  } else {
+    // ❌ Wrong
+    state.combo = 0;
+    // Track từ sai
+    const t = state.currentTarget;
+    if (t && !state.wordsWrong.find(w => w.word === t.word)
+           && !state.wordsCorrect.find(w => w.word === t.word))
+      state.wordsWrong.push({ word: t.word, def: t.def, vi: t.vi });
+    sfxWrong();
+    showFeedback(cx, cy, false);
+    bubble.el.classList.add('pop-wrong');
+    loseLife();
+    setTimeout(() => { bubble.alive = false; bubble.el.remove(); }, 400);
+  }
+}
+
+// ─────────────────────────────────────────────
+//  MISSED CORRECT WORD
+// ─────────────────────────────────────────────
+function missedCorrect() {
+  const stillHasCorrect = state.bubbles.some(b => b.isCorrect && b.alive);
+  if (stillHasCorrect) return;
+
+  state.combo = 0;
+  // Track từ bị bỏ qua (missed)
+  const t = state.currentTarget;
+  if (t && !state.wordsWrong.find(w => w.word === t.word)
+         && !state.wordsCorrect.find(w => w.word === t.word))
+    state.wordsWrong.push({ word: t.word, def: t.def, vi: t.vi });
+  loseLife();
+
+  if (state.running) {
+    setTimeout(nextWord, 400);
+  }
+}
+
+// ─────────────────────────────────────────────
+//  LIFE / DAMAGE
+// ─────────────────────────────────────────────
+function loseLife() {
+  state.lives--;
+  updateLives();
+  flashDamage();
+  sfxLoseLife();
+
+  if (state.lives <= 0) {
+    endGame();
+  }
+}
+
+function updateLives() {
+  const icons = ['❤️', '❤️', '❤️'];
+  const empties = ['🖤', '🖤', '🖤'];
+  let s = '';
+  for (let i = 0; i < 3; i++) {
+    s += i < state.lives ? icons[i] : empties[i];
+  }
+  livesEl.textContent = s;
+}
+
+function flashDamage() {
+  damageOverlay.style.opacity = '1';
+  damageOverlay.style.transition = 'none';
+  setTimeout(() => {
+    damageOverlay.style.transition = 'opacity 0.4s';
+    damageOverlay.style.opacity = '0';
+  }, 50);
+}
+
+// ─────────────────────────────────────────────
+//  NEXT WORD / NEXT TOPIC / LEVEL UP
+// ─────────────────────────────────────────────
+function nextWord() {
+  if (!state.running) return;
+  state.queueIndex++;
+  state.sessionSeen++;
+  updateProgress();
+  spawnQuestion();
+}
+
+// ─────────────────────────────────────────────
+//  UI UPDATES
+// ─────────────────────────────────────────────
+function updateScore() {
+  scoreEl.textContent = state.score;
+}
+
+function updateProgress() {
+  // Progress trong vòng hiện tại (queueIndex / tổng từ)
+  const pct = (state.queueIndex / state.wordQueue.length) * 100;
+  progressFill.style.width = pct + '%';
+}
+
+function updateWaveInfo() {
+  waveBadge.textContent = `Vòng ${state.wave}`;
+}
+
+function showCombo() {
+  if (state.combo < 2) return;
+  if (state.combo % 3 === 0) sfxCombo(state.combo);
+  comboNum.textContent = state.combo;
+  comboDisplay.style.opacity = '1';
+  comboDisplay.style.transition = 'none';
+  setTimeout(() => {
+    comboDisplay.style.transition = 'opacity 0.6s';
+    comboDisplay.style.opacity = '0';
+  }, 800);
+}
+
+function showLevelToast(msg) {
+  sfxLevelUp();
+  levelToast.textContent = msg;
+  levelToast.style.transition = 'none';
+  levelToast.style.opacity = '1';
+  levelToast.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => {
+    levelToast.style.transition = 'all 0.5s';
+    levelToast.style.opacity = '0';
+    levelToast.style.transform = 'translateX(-50%) translateY(-20px)';
+  }, 1800);
+}
+
+function spawnStar(refEl, pts) {
+  const rect = refEl.getBoundingClientRect();
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.textContent = '+' + pts;
+  star.style.left = rect.left + rect.width / 2 + 'px';
+  star.style.top  = rect.top + 'px';
+  star.style.color = '#facc15';
+  star.style.fontWeight = '800';
+  document.body.appendChild(star);
+  setTimeout(() => star.remove(), 800);
+}
+
+// ─────────────────────────────────────────────
+//  START / END
+// ─────────────────────────────────────────────
+function startGame() {
+  ALL_SCREENS.forEach(s => s.style.display = 'none');
+
+  // Reset state
+  state.score = 0;
+  state.lives = 3;
+  state.combo = 0;
+  state.bestCombo = 0;
+  state.wave = 1;
+  state.answered = 0;
+  state.running = true;
+  state.bubbles = [];
+  state.wordsCorrect = [];
+  state.wordsWrong = [];
+  state.wordQueue = buildQueue();
+  state.queueIndex = 0;
+  state.sessionSeen = 0;
+
+  updateScore();
+  updateLives();
+  updateWaveInfo();
+  progressFill.style.width = '0%';
+  topicName.textContent = state.wordQueue[0]?.topicName ?? '—';
+
+  clearInterval(state.tickTimer);
+  state.tickTimer = setInterval(tick, 16);
+
+  spawnQuestion();
+}
+
+function endGame() {
+  state.running = false;
+  clearInterval(state.tickTimer);
+  sfxGameOver();
+
+  state.bubbles.forEach(b => b.el.remove());
+  state.bubbles = [];
+
+  // ── Score & message ──
+  document.getElementById('final-score').textContent = state.score;
+
+  const msgs = [
+    [0,   "Thôi gg, mai cày lại nha! 😅"],
+    [50,  "Tạm được bro, nhưng còn phải cố lắm! 💪"],
+    [150, "Khá đấy! Vocab đang lên level rồi 📈"],
+    [300, "Đỉnh thật sự! Bạn đang on fire 🔥"],
+    [500, "Bạn là từ điển sống luôn rồi đó! 🏆✨"],
+  ];
+  let msg = msgs[0][1];
+  for (const [threshold, text] of msgs) {
+    if (state.score >= threshold) msg = text;
+  }
+  document.getElementById('gameover-msg').textContent = msg;
+
+  // ── Stats ──
+  const total = state.wordsCorrect.length + state.wordsWrong.length;
+  const acc   = total > 0 ? Math.round((state.wordsCorrect.length / total) * 100) : 0;
+  document.getElementById('stat-correct').textContent = state.wordsCorrect.length;
+  document.getElementById('stat-wrong').textContent   = state.wordsWrong.length;
+  document.getElementById('stat-acc').textContent     = acc + '%';
+  document.getElementById('stat-combo').textContent   = state.bestCombo;
+
+  // ── Word lists ──
+  function buildWordList(containerId, words) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    words.forEach(w => {
+      const syns = (w.synonyms || []).slice(0, 3).map(s => `<span class="word-tag tag-syn">≈ ${s}</span>`).join('');
+      const ants = (w.antonyms || []).slice(0, 2).map(s => `<span class="word-tag tag-ant">↔ ${s}</span>`).join('');
+
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      row.innerHTML = `
+        <div class="word-row-top">
+          <span class="word-badge">${w.word}</span>
+          <span class="word-ipa">${w.ipa || ''}</span>
+          <span class="word-level level-${w.level || 'B1'}">${w.level || 'B1'}</span>
+          <span class="word-speak" title="Nghe phát âm">🔈</span>
+        </div>
+        <div class="word-def">${w.def} — <em style="color:#15803d;font-style:normal;">${w.vi}</em></div>
+        ${w.example ? `<div class="word-example">"${w.example}"</div>` : ''}
+        <div class="word-tags">${syns}${ants}</div>
+      `;
+      row.querySelector('.word-speak').addEventListener('click', e => {
+        e.stopPropagation();
+        speakWord(w.word);
+      });
+      row.addEventListener('click', () => speakWord(w.word));
+      el.appendChild(row);
+    });
+  }
+
+  const reviewSection   = document.getElementById('review-section');
+  const masteredSection = document.getElementById('mastered-section');
+
+  if (state.wordsWrong.length > 0) {
+    buildWordList('review-list', state.wordsWrong);
+    reviewSection.style.display = 'block';
+  } else {
+    reviewSection.style.display = 'none';
+  }
+
+  if (state.wordsCorrect.length > 0) {
+    buildWordList('mastered-list', state.wordsCorrect);
+    masteredSection.style.display = 'block';
+  } else {
+    masteredSection.style.display = 'none';
+  }
+
+  gameoverScreen.style.display = 'flex';
+  gameoverScreen.scrollTop = 0;
+}
+
+// ─────────────────────────────────────────────
+//  KEYBOARD shortcut: Space = start/restart hint
+// ─────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && !state.running) {
+    if (startScreen.style.display !== 'none') document.getElementById('start-btn').click();
+  }
+});
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+renderLibrary();
+showScreen('library');
+</script>
+</body>
+</html>
