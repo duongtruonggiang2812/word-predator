@@ -683,6 +683,28 @@
       100% { opacity: 0;   transform: translateY(-55px) scale(0.85); }
     }
 
+    /* ── DESKTOP LAYOUT ── */
+    @media (min-width: 640px) {
+      html {
+        background: linear-gradient(135deg, #c2d6ff 0%, #e8f0ff 60%, #d0e8ff 100%);
+        min-height: 100vh;
+      }
+
+      body {
+        max-width: 430px;
+        min-width: 430px;
+        height: 100vh;
+        margin: 0 auto;
+        position: relative;
+        box-shadow: 0 0 80px rgba(0,87,255,0.25), 0 4px 30px rgba(0,0,0,0.12);
+      }
+
+      /* Screens anchor to body (relative) instead of viewport */
+      .screen {
+        position: absolute;
+      }
+    }
+
     /* ── LIBRARY SCREEN ── */
     #library-screen {
       overflow-y: auto;
@@ -1031,12 +1053,12 @@ function showFeedback(x, y, isCorrect) {
   el.textContent = text;
   document.body.appendChild(el);
 
-  // Center on click point
+  // Center on click point, clamped within viewport width
   el.style.left = '0px';
   el.style.top  = '0px';
-  document.body.appendChild(el);
-  const w = el.offsetWidth;
-  el.style.left = Math.max(8, Math.min(x - w / 2, window.innerWidth - w - 8)) + 'px';
+  const w   = el.offsetWidth;
+  const maxX = window.innerWidth - w - 8;
+  el.style.left = Math.max(8, Math.min(x - w / 2, maxX)) + 'px';
   el.style.top  = (y - 10) + 'px';
 
   el.addEventListener('animationend', () => el.remove());
@@ -2086,8 +2108,8 @@ function onBubbleClick(bubble, e) {
   if (!bubble.alive || !state.running) return;
   bubble.alive = false;
 
-  const cx = e ? e.clientX : window.innerWidth / 2;
-  const cy = e ? e.clientY : window.innerHeight / 2;
+  const cx = e ? e.clientX : document.body.clientWidth / 2;
+  const cy = e ? e.clientY : document.body.clientHeight / 2;
 
   if (bubble.isCorrect) {
     // ✅ Correct
